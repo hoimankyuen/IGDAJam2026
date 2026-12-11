@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class JamMachineButton : MonoBehaviour
 {
+    [Header("References")] 
+    [SerializeField] private JamMachine jamMachine;
+    
     [Header("Components")]
     [SerializeField] private SpriteRenderer buttonSpriteRenderer;
     [SerializeField] private SpriteRenderer coverSpriteRenderer;
@@ -15,6 +18,8 @@ public class JamMachineButton : MonoBehaviour
     [Space]
     [SerializeField] private bool defaultIsOn;
     [SerializeField] private bool defaultIsCovered;
+    
+    public JamMachine JamMachine { get; private set; }
     
     public bool IsOn { get; private set; }
     

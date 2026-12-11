@@ -388,8 +388,8 @@ MonoBehaviour:
   doneArea: {fileID: 3554189342463939229}
   overArea: {fileID: 1167023242448686874}
   angleRange:
-    min: -24
-    max: 24
+    min: 24
+    max: -24
 --- !u!1 &9158816510890433453
 GameObject:
   m_ObjectHideFlags: 0

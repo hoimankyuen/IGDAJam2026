@@ -13,14 +13,14 @@ public class JamMachineTemperatureDisplay : MonoBehaviour
     
     // ======== Appearance ========
 
-    public void SetProgress(float progress)
+    public void SetValue(float value)
     {
-        pin.transform.localPosition = Vector3.up * heightRange.Lerp(progress);
+        pin.transform.localPosition = Vector3.up * heightRange.Lerp(value);
     }
 
     public void SetPercentages(float hotPosition, float coldPosition)
     {
-        normalArea.transform.localScale = new Vector3(normalArea.transform.localScale.x, hotPosition, normalArea.transform.localScale.z);
-        coldArea.transform.localScale = new Vector3(coldArea.transform.localScale.x, coldPosition, coldArea.transform.localScale.z);
+        normalArea.transform.localScale = new Vector3(normalArea.transform.localScale.x, heightRange.Lerp(hotPosition), normalArea.transform.localScale.z);
+        coldArea.transform.localScale = new Vector3(coldArea.transform.localScale.x, heightRange.Lerp(coldPosition), coldArea.transform.localScale.z);
     }
 }

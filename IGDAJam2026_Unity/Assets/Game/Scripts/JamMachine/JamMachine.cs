@@ -3,6 +3,7 @@ using UnityEngine;
 public class JamMachine : MonoBehaviour
 {
     [Header("Components")]
+    [SerializeField] private JamMachineBlender blender;
     [SerializeField] private JamMachineButton blenderButton;
     [SerializeField] private JamMachineButton heaterButton;
     [SerializeField] private JamMachineButton freezerButton;
@@ -20,6 +21,10 @@ public class JamMachine : MonoBehaviour
     [SerializeField] private float simmeringFullDuration;
     [SerializeField] private float simmeringDonePercentage;
     [SerializeField] private float simmeringOverPercentage;
+
+    [Space]
+    [SerializeField] private float hotPercentage;
+    [SerializeField] private float coolPercentage;
     
     // ======== Unity Messages ========
 
@@ -30,6 +35,9 @@ public class JamMachine : MonoBehaviour
         
         simmerDisplay.SetPercentages(simmeringDonePercentage, simmeringOverPercentage);
         simmerDisplay.SetProgress(0f);
+        
+        temperatureDisplay.SetPercentages(hotPercentage, coolPercentage);
+        temperatureDisplay.SetValue(0f);
     }
     
     // ======== Functionalities ========
