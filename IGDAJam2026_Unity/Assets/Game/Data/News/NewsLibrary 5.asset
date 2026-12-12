@@ -10,10 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
-  m_Name: NewsLibrary
+  m_Name: NewsLibrary 5
   m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
   News:
-  - Breaking news 1
-  - Breaking news 2
-  - Breaking news 3
-  - Breaking news 4
+  - "JAM-a-LICIOUS stores will not close, because we care about our customer\u2019s nutrition!  "
+  - "Temperature Outside: -18\xB0 Celcius."
+  - "BREAKING NEWS: DSA psychosis \u2018incurable.\u2019 Scientific Commission on Destructive Sugar Addiction (DSA) says \u201CWe have not been and will not be compromised.\u2019"

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
+  m_Name: NewsLibrary 2
+  m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
+  News:
+  - Are you enjoying the Christmas Season? Here at JAM-a-LICIOUS we love to get cosy and treat ourselves to a delectable jam bonanza!
+  - "Temperature outside: -8\xB0 Celcius."
+  - "BREAKING NEWS: World Health Organisation - \u2018Containment is not possible or necessary. Resistant crops will emerge by natural selection. No side effects on human hosts. There is NO LINK between DSA and virus.\u2019"

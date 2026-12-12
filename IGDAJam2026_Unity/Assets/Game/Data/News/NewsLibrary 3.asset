@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
+  m_Name: NewsLibrary 3
+  m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
+  News:
+  - 'The Festive Season continues with our exciting CHRISTMAS RAFFLE. Ticket holders stand to win a LIFETIME membership to our JAM-a-LICIOUS DAILY DISCOUNTS subscription. '
+  - "Temperature outside: -13\xB0 Celcius."
+  - "BREAKING NEWS: Bulmer - \u2018There may be side effects. Search for vaccine is nation\u2019s highest priority.\u2019"
