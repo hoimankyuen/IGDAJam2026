@@ -10,13 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 424df924137ac2e4eb125899c9822ec8, type: 3}
-  m_Name: Ingredient_Strawberry
+  m_Name: Ingredient_Colouring_Red
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
-  Name: Strawberry
-  Type: 0
-  CauseSickness: 0
-  Colours: 01000000i
-  Flavours: 01000000i
-  Price: 100
+  Name: Red Colouring
+  Type: 3
+  Colour: 0
+  Price: 10
   Sprite: {fileID: 0}
   Prefab: {fileID: 0}

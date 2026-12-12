@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
-  m_Name: NewsLibrary
-  m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
-  News:
-  - Breaking news 1
-  - Breaking news 2
-  - Breaking news 3
-  - Breaking news 4
+  m_Script: {fileID: 11500000, guid: 424df924137ac2e4eb125899c9822ec8, type: 3}
+  m_Name: Ingredient_Apples
+  m_EditorClassIdentifier: Assembly-CSharp::IngredientData
+  Name: Apples
+  Type: 2
+  Colour: 3
+  Price: 10
+  Sprite: {fileID: 0}
+  Prefab: {fileID: 0}

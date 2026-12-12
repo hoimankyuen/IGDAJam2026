@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: Request_Sample
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue: Should contain <accent>strawberry</accent> in the jam.
-  Requirements:
-  - Type: 0
-    Colours: 
-    Flavours: 
-    Ingredients:
-    - {fileID: 11400000, guid: 6acd5771fcb7c364cbc0082b665abf37, type: 2}
+  IngredientColour: 0
+  RequireSouringAgent: 1
+  RequireSweetener: 1
+  RequireFruit: 1

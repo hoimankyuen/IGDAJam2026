@@ -1,34 +1,19 @@
-using System.Collections.Generic;
 using UnityEngine;
-
-public enum IngredientFlavour
-{
-    None,
-    Sweet,
-    Sour,
-    Salty,
-    Savoury,
-    Bitter
-}
 
 public enum IngredientColour
 {
-    Clear,
     Red,
-    Orange,
-    Yellow,
-    Green,
     Blue,
-    Purple,
-    White,
-    Black
+    Yellow,
+    Other
 }
 
 public enum IngredientType
 {
-    Food,
-    Junk,
-    Supplement
+    SouringAgent,
+    Sweetener,
+    Fruit,
+    Colouring
 }
 
 [CreateAssetMenu(menuName = "Data/IngredientData", fileName = "new IngredientData")]
@@ -36,9 +21,7 @@ public class IngredientData : ScriptableObject
 {
     public string Name;
     public IngredientType Type;
-    public bool CauseSickness;
-    public List<IngredientColour> Colours;
-    public List<IngredientFlavour> Flavours;
+    public IngredientColour Colour;
     public float Price;
     
     [Space]
