@@ -3,31 +3,38 @@ using System.Collections.Generic;
 
 public class DragDropManager : MonoBehaviour
 {
-    public List<DropTarget>AllDropTargets =  new List<DropTarget>();
+    [SerializeField] private List<DropTarget>AllDropTargets =  new List<DropTarget>();
+    private List<DraggableIngredient>AllIngredeints = new List<DraggableIngredient>();
 
-    void Start()
+    private void Start()
     {
-        DraggableIngredient[] AllIngredeints = FindObjectsOfType<DraggableIngredient>();
-        foreach(DraggableIngredient ingredient in AllIngredeints){
-            ingredient.OnDropped += HandleIngredientDropped;
-        }
+        DraggableIngredient.OnIngredientSpawned += RegisterIngredient;
+        
     }
 
-    void Update()
-    {  
+   
+    public void RegisterIngredient(DraggableIngredient ingredient){
+        AllIngredeints.Add(ingredient);
+        ingredient.OnDropped += HandleIngredientDropped ;
     }
 
-    void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
+    public void RegisterDropTarget(DropTarget target){
+        AllDropTargets.Add(target);
+    }
+
+    private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
         DropTarget landedIn = null;
         foreach(DropTarget target in AllDropTargets){
             bool isInside = target.IsPointAboveTarget(releasePoint);
             if(isInside){
                 landedIn = target;
+                Debug.Log("Landed on a target ");
                 break ;
             }
         }
 
         if(landedIn!=null){
+            Debug.Log("Checkinng which target ingredient landed on....") ;
 
         } else {
 
