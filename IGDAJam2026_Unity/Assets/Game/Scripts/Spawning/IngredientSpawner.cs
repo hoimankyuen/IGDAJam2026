@@ -7,13 +7,7 @@ public class IngredientSpawner : MonoBehaviour
     [SerializeField] private float spawnInterval = 3f;
 
     private float timer ; 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
     void Update()
     {
         timer += Time.deltaTime ; 
