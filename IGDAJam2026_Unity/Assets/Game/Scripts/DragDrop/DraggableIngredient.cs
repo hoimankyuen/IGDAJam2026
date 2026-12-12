@@ -16,6 +16,8 @@ public class DraggableIngredient : MonoBehaviour
     private Rigidbody2D rb ;
     private Collider2D thisCollider ;
 
+    public bool IsBeingDragged { get { return beingDragged; } }
+
    
     private void Start()
     {
