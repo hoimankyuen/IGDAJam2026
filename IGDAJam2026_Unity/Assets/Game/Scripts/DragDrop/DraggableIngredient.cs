@@ -57,4 +57,8 @@ public class DraggableIngredient : MonoBehaviour
         }
         
     }
+
+    public void Move(Vector3 movement) { // used only by conveyor belt
+        rb.MovePosition(transform.position + movement);
+    }
 }
