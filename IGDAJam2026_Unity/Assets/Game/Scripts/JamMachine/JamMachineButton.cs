@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-public class JamMachineButton : MonoBehaviour
+public class JamMachineButton : WorldPressableObject
 {
     [Header("References")] 
     [SerializeField] private JamMachine jamMachine;
@@ -16,20 +17,37 @@ public class JamMachineButton : MonoBehaviour
     [SerializeField] private Sprite coverOffSprite;
     
     [Space]
-    [SerializeField] private bool defaultIsOn;
     [SerializeField] private bool defaultIsCovered;
     
     public JamMachine JamMachine { get; private set; }
     
     public bool IsOn { get; private set; }
+    public event Action IsOnChanged;
     
     public bool IsCovered { get; private set; }
+    
+    public event Action IsCoveredChanged;
     
     // ======== Unity Message ========
 
     private void Awake()
     {
         SetToDefault();
+    }
+    
+    // ======== Pressable Overrides ========
+    
+    protected override void OnPressed()
+    {
+        if (IsCovered)
+            return;
+
+        SetIsOn(!IsOn);
+    }
+
+    protected override void OnReleased()
+    {
+        // do nothing as this is a toggle
     }
     
     // ======== Appearance ========
@@ -48,20 +66,34 @@ public class JamMachineButton : MonoBehaviour
     
     public void SetToDefault()
     {
-        IsOn = defaultIsOn;
+        IsOn = false;
+        IsOnChanged?.Invoke();
+        
         IsCovered = defaultIsCovered;
+        IsCoveredChanged?.Invoke();
+
         RefreshAppearance();
     }
 
     public void SetIsOn(bool isOn)
     {
         IsOn = isOn;
+        IsOnChanged?.Invoke();
+        
         RefreshAppearance();
     }
     
     public void SetCovered(bool covered)
     {
         IsCovered = covered;
+        IsCoveredChanged?.Invoke();
+
+        if (IsCovered && IsOn)
+        {
+            IsOn = false;
+            IsOnChanged?.Invoke();
+        }
+
         RefreshAppearance();
     }
 }

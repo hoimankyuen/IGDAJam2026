@@ -9,9 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2339616385101940270}
+  - component: {fileID: 5166501543600225083}
   - component: {fileID: 4772596648621506706}
   m_Layer: 0
-  m_Name: BeltPart
+  m_Name: BeltSection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32,6 +33,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5166501543600225083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7984468853592044821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
+  spriteRenderer: {fileID: 4772596648621506706}
+  sprites:
+  - {fileID: 21300000, guid: 1ffcdadcb2ebbda468febcca96b20e29, type: 3}
+  - {fileID: 21300000, guid: 0f17372126e8cfc44a2c70178b60c002, type: 3}
+  - {fileID: 21300000, guid: 5813bce03b1a7f14894ecb05f46ec525, type: 3}
+  - {fileID: 21300000, guid: 171c7a3a171c6d543848d91502dbacf9, type: 3}
+  beltAnimationSpeed: 12
 --- !u!212 &4772596648621506706
 SpriteRenderer:
   serializedVersion: 3

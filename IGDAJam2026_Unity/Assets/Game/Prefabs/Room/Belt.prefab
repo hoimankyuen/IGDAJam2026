@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4887920272014377242}
+  - component: {fileID: 1016228572449934188}
   m_Layer: 0
   m_Name: Belt
   m_TagString: Untagged
@@ -37,6 +38,26 @@ Transform:
   - {fileID: 7406406137942475133}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1016228572449934188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316727317584941690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7763ed8301f72294b85dc532f9434e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Belt
+  beltSections:
+  - {fileID: 2145154623748328629}
+  - {fileID: 4628524533575261076}
+  - {fileID: 3005027741351904826}
+  - {fileID: 7247850353496146257}
+  - {fileID: 3257565359713740087}
+  beltButton: {fileID: 8299688858065752225}
+  defaultIsMoving: 0
 --- !u!1 &2505841081065060963
 GameObject:
   m_ObjectHideFlags: 0
@@ -46,7 +67,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8512352266847615068}
+  - component: {fileID: 8299688858065752225}
   - component: {fileID: 6550502202815021968}
+  - component: {fileID: 7153055789276681824}
   m_Layer: 0
   m_Name: BeltButton
   m_TagString: Untagged
@@ -69,6 +92,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7406406137942475133}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8299688858065752225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2505841081065060963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a93ec8e9032f43a245e81d8fd1b09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltButton
+  buttonCollider: {fileID: 7153055789276681824}
+  buttonSpriteRenderer: {fileID: 6550502202815021968}
+  buttonOffSprite: {fileID: 21300000, guid: 70bf25edeca28de438f600a1e98d4ad9, type: 3}
+  buttonOnSprite: {fileID: 21300000, guid: c756c7c1b1399444090abb57be47dbe0, type: 3}
 --- !u!212 &6550502202815021968
 SpriteRenderer:
   serializedVersion: 3
@@ -129,6 +168,52 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!61 &7153055789276681824
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2505841081065060963}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.83, y: 0.76}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.83, y: 0.76}
+  m_EdgeRadius: 0
 --- !u!1 &2835604416735284498
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,7 +357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7984468853592044821, guid: d434c869819743541984a287997f2e89, type: 3}
       propertyPath: m_Name
-      value: BeltPart
+      value: BeltSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -284,6 +369,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2339616385101940270, guid: d434c869819743541984a287997f2e89, type: 3}
   m_PrefabInstance: {fileID: 542907288887976111}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4628524533575261076 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5166501543600225083, guid: d434c869819743541984a287997f2e89, type: 3}
+  m_PrefabInstance: {fileID: 542907288887976111}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
 --- !u!1001 &2532870965702933098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -334,7 +430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7984468853592044821, guid: d434c869819743541984a287997f2e89, type: 3}
       propertyPath: m_Name
-      value: BeltPart
+      value: BeltSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -346,6 +442,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2339616385101940270, guid: d434c869819743541984a287997f2e89, type: 3}
   m_PrefabInstance: {fileID: 2532870965702933098}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7247850353496146257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5166501543600225083, guid: d434c869819743541984a287997f2e89, type: 3}
+  m_PrefabInstance: {fileID: 2532870965702933098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
 --- !u!1001 &6518405224913319822
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -396,13 +503,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7984468853592044821, guid: d434c869819743541984a287997f2e89, type: 3}
       propertyPath: m_Name
-      value: BeltPart
+      value: BeltSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d434c869819743541984a287997f2e89, type: 3}
+--- !u!114 &2145154623748328629 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5166501543600225083, guid: d434c869819743541984a287997f2e89, type: 3}
+  m_PrefabInstance: {fileID: 6518405224913319822}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
 --- !u!4 &8791584684253213088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2339616385101940270, guid: d434c869819743541984a287997f2e89, type: 3}
@@ -458,13 +576,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7984468853592044821, guid: d434c869819743541984a287997f2e89, type: 3}
       propertyPath: m_Name
-      value: BeltPart
+      value: BeltSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d434c869819743541984a287997f2e89, type: 3}
+--- !u!114 &3257565359713740087 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5166501543600225083, guid: d434c869819743541984a287997f2e89, type: 3}
+  m_PrefabInstance: {fileID: 7675870618265755148}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
 --- !u!4 &5400333945587488802 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2339616385101940270, guid: d434c869819743541984a287997f2e89, type: 3}
@@ -520,13 +649,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7984468853592044821, guid: d434c869819743541984a287997f2e89, type: 3}
       propertyPath: m_Name
-      value: BeltPart
+      value: BeltSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d434c869819743541984a287997f2e89, type: 3}
+--- !u!114 &3005027741351904826 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5166501543600225083, guid: d434c869819743541984a287997f2e89, type: 3}
+  m_PrefabInstance: {fileID: 7928333194963057921}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027a8e2467b389a47b5faff5d46e625e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltSection
 --- !u!4 &5652270128941415215 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2339616385101940270, guid: d434c869819743541984a287997f2e89, type: 3}
