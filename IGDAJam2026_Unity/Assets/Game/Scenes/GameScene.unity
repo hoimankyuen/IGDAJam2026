@@ -197,8 +197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2657bbf35d0bc49ad808607bb7824cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DragDropManager
-  AllDropTargets:
-  - {fileID: 0}
+  AllDropTargets: []
 --- !u!1001 &160655403
 PrefabInstance:
   m_ObjectHideFlags: 0
