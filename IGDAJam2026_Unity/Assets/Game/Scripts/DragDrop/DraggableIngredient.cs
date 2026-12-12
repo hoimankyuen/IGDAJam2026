@@ -11,7 +11,6 @@ public class DraggableIngredient : MonoBehaviour
     public event  Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
     public static event Action<DraggableIngredient> OnIngredientSpawned;
 
-    private Camera MainCamera ;
     private bool beingDragged ;
     private Rigidbody2D rb ;
     private Collider2D thisCollider ;
@@ -24,7 +23,6 @@ public class DraggableIngredient : MonoBehaviour
         OnIngredientSpawned?.Invoke(this);
         thisCollider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
-        MainCamera = Camera.main ;
 
         PointerInput.Instance.OnPointerDown += HandleDown ;
         PointerInput.Instance.OnPointerUp += HandleUp ; 
@@ -36,18 +34,13 @@ public class DraggableIngredient : MonoBehaviour
     {
        if(!beingDragged){return;}
         if(beingDragged){
-            Vector3 WorldPointerPos =  MainCamera.ScreenToWorldPoint(PointerInput.Instance.PointerPosition);
-            WorldPointerPos.z = 0f ;
-            transform.position = WorldPointerPos ;
+            transform.position = PointerInput.Instance.PointerWorldPosition;
         } 
     }
 
     private void HandleDown (){
         if(beingDragged){return;}
-        Vector3 p =  MainCamera.ScreenToWorldPoint(PointerInput.Instance.PointerPosition);
-        p.z = 0f ;
-        Collider2D pointerCollider = Physics2D.OverlapPoint(p);
-        if(pointerCollider != null && pointerCollider == thisCollider){
+        if(PointerInput.Instance.PointedCollider == thisCollider){
             beingDragged  = true ;
             rb.bodyType = RigidbodyType2D.Kinematic;
         }
