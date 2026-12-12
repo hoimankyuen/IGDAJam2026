@@ -25,6 +25,18 @@ public class JamMachine : MonoBehaviour
     [Space]
     [SerializeField] private float hotPercentage;
     [SerializeField] private float coolPercentage;
+
+    [Space]
+    [Header("Blending Minigame Settings")] 
+    [SerializeField] private float baseSpeed = 0.5f;
+    [SerializeField] private float speedIncreasePerBounce = 0.5f ;
+    [SerializeField] private float maxSpeed = 2.0f ;
+
+    private bool isBlending = false ; 
+    private float pointerPostion = 0f ; 
+    private int direction = 1; 
+    private float currentSpeed ;
+
     
     // ======== Unity Messages ========
 
@@ -43,4 +55,62 @@ public class JamMachine : MonoBehaviour
     // ======== Functionalities ========
 
     // TODO: We need the core jam machine mini-games logic here
+
+    // Blending mini game 
+    private void Start(){
+        blenderButton.IsOnChanged += StartBlendingIfOn;
+    }
+
+    private void StartBlendingIfOn(){
+        if(blenderButton.IsOn && !isBlending){
+            StartBlending();
+        }
+    }
+
+
+    private void StartBlending(){
+        isBlending = true ;
+        pointerPostion = 0f; 
+        direction = 1 ;
+        currentSpeed = baseSpeed ;
+    }
+
+    private void Update(){
+
+        if(!isBlending){return;}
+
+        pointerPostion = pointerPostion + (direction * currentSpeed * Time.deltaTime);
+
+        if(pointerPostion >= 1f){
+            pointerPostion = 1f;
+            direction = -1 ;
+            IncreaseDiffculty();
+        } else if (pointerPostion <=0f){
+            pointerPostion = 0f ;
+            direction = 1 ;
+            IncreaseDiffculty();
+        }
+
+        blenderDisplay.SetProgress(pointerPostion);
+
+        if(!blenderButton.IsOn){
+           StopBledning();
+        }
+    }
+
+    private void StopBledning(){
+        isBlending = false ; 
+        if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
+            //Debug.Log("perfect blend");
+        } else {
+            //Debug.Log("bad blend jam quality affected...");
+        }
+    }
+
+    private void IncreaseDiffculty(){
+        currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
+    }
+
+
+
 }
