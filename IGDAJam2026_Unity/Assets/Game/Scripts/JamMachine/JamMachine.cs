@@ -32,10 +32,17 @@ public class JamMachine : DraggableObject
     [SerializeField] private float speedIncreasePerBounce = 0.5f ;
     [SerializeField] private float maxSpeed = 2.0f ;
 
+    [Header("Dispense Settings")]
+    [SerializeField] private Transform dispensePosition;
+    [SerializeField] private float dispenseJamRate;
+
     private bool isBlending = false ; 
-    private float pointerPostion = 0f ; 
+    private float pointerPosition = 0f ; 
     private int direction = 1; 
     private float currentSpeed ;
+
+    private bool _dispensingJam;
+    private float _lastDespenseTime = 0;
 
     
     // ======== Unity Messages ========
@@ -60,6 +67,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged += StartBlendingIfOn;
         }
+
+        if (lever != null)
+        {
+            lever.IsOnChanged += LeverIsOnChanged;
+        }
     }
 
     protected override void OnDestroy()
@@ -70,6 +82,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged -= StartBlendingIfOn;
         }
+        
+        if (lever != null)
+        {
+            lever.IsOnChanged -= LeverIsOnChanged;
+        }
     }
     
     protected override void Update()
@@ -77,9 +94,10 @@ public class JamMachine : DraggableObject
         base.Update();
 
         BlendingUpdate();
+        DispenseJam();
     }
     
-    // ======== Functionalities ========
+    // ======== Blending Minigame ========
 
     // TODO: We need the core jam machine mini-games logic here
 
@@ -95,19 +113,19 @@ public class JamMachine : DraggableObject
         if(!isBlending)
             return;
 
-        pointerPostion += (direction * currentSpeed * Time.deltaTime);
+        pointerPosition += (direction * currentSpeed * Time.deltaTime);
 
-        if(pointerPostion >= 1f){
-            pointerPostion = 1f;
+        if(pointerPosition >= 1f){
+            pointerPosition = 1f;
             direction = -1 ;
             IncreaseDifficulty();
-        } else if (pointerPostion <=0f){
-            pointerPostion = 0f ;
+        } else if (pointerPosition <=0f){
+            pointerPosition = 0f ;
             direction = 1 ;
             IncreaseDifficulty();
         }
 
-        blenderDisplay.SetProgress(pointerPostion);
+        blenderDisplay.SetProgress(pointerPosition);
 
         if(!blenderButton.IsOn){
             StopBlending();
@@ -116,14 +134,14 @@ public class JamMachine : DraggableObject
 
     private void StartBlending(){
         isBlending = true ;
-        pointerPostion = 0f; 
+        pointerPosition = 0f; 
         direction = 1 ;
         currentSpeed = baseSpeed ;
     }
 
     private void StopBlending(){
         isBlending = false ; 
-        if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
+        if( pointerPosition >= blendingDonePercentage && pointerPosition <= blendingOverPercentage){
             //Debug.Log("perfect blend");
         } else {
             //Debug.Log("bad blend jam quality affected...");
@@ -134,6 +152,22 @@ public class JamMachine : DraggableObject
         currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
     }
 
+    // ======== Dispensing ========
 
+    private void LeverIsOnChanged()
+    {
+        _dispensingJam = lever.IsOn;
+    }
 
+    private void DispenseJam()
+    {
+        if (!_dispensingJam)
+            return;
+        
+        if (Time.time - _lastDespenseTime < 1 / dispenseJamRate)
+            return;
+        
+        JamManager.Instance.SpawnJam(dispensePosition.position);
+        _lastDespenseTime = Time.time;
+    }
 }

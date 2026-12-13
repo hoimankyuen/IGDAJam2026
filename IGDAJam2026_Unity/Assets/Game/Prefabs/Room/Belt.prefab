@@ -58,7 +58,7 @@ MonoBehaviour:
   - {fileID: 7247850353496146257}
   - {fileID: 3257565359713740087}
   beltButton: {fileID: 8299688858065752225}
-  objectMovingSpeed: 14
+  objectMovingSpeed: 1.5
 --- !u!61 &7546309412378594255
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -93,7 +93,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0075502396, y: -0.3207556}
+  m_Offset: {x: 0.072054386, y: -0.3207556}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -103,7 +103,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 20.106009, y: 1.2184889}
+  m_Size: {x: 20.235016, y: 1.2184889}
   m_EdgeRadius: 0
 --- !u!1 &2505841081065060963
 GameObject:

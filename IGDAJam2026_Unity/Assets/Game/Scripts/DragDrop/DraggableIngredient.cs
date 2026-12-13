@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class DraggableIngredient : DraggableObject
 {
@@ -8,13 +9,14 @@ public class DraggableIngredient : DraggableObject
     public event Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
     public static event Action<DraggableIngredient> OnIngredientSpawned;
    
+    private bool _despawning;
+    
     protected override void Start()
     {
         base.Start();
         OnIngredientSpawned?.Invoke(this);
     }
-
-
+    
     protected override void OnEndDrag(Vector3 releasePosition)
     {
         base.OnEndDrag(releasePosition);
@@ -22,6 +24,34 @@ public class DraggableIngredient : DraggableObject
         OnDropped?.Invoke(this, releasePosition, IngredientData);
     }
 
+    public void DespawnIngredient()
+    {
+        if (_despawning)
+            return;
+
+        _despawning = true;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.angularVelocity = 0;
+        rb.linearVelocity = Vector2.zero;
+        EnableDrag(false);
+
+        StartCoroutine(DespawnSequence());
+    }
+    
+    private IEnumerator DespawnSequence()
+    {
+        float startTime = Time.time;
+        float duration = 0.7f;
+        while (Time.time - startTime < duration)
+        {
+            transform.localScale = Vector3.Lerp(Vector3.one, Vector3.zero, (Time.time - startTime)/ duration);
+            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, transform.localEulerAngles.y, transform.localEulerAngles.z + 360 * Time.deltaTime);
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+
+    
     public void Move(Vector3 movement) { // used only by conveyor belt
         rb.MovePosition(transform.position + movement);
     }
