@@ -1494,7 +1494,9 @@ MonoBehaviour:
   hand: {fileID: 4676200675451229144}
   requestDataPerDays:
   - {fileID: 11400000, guid: 11c7ef371ecd9914eaf7ad89874cb7a2, type: 2}
+  - {fileID: 11400000, guid: 715330ba0e46112449d6505b624d0ce3, type: 2}
   maxCustomerInQueue: 3
+  shuffleCustomerRequests: 0
 --- !u!4 &1975860664
 Transform:
   m_ObjectHideFlags: 0

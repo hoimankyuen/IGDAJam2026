@@ -12,9 +12,12 @@ public class CustomerManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] List<RequestDataPerDay> requestDataPerDays = new List<RequestDataPerDay>();
     [SerializeField] private int maxCustomerInQueue;
+    [SerializeField] private bool shuffleCustomerRequests;
     
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
+
+    private int indexForTesting;
     
     // ======== Unity Events ========
 
@@ -32,6 +35,12 @@ public class CustomerManager : MonoBehaviour
         {
             ExitFirstCustomer();
         }
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            indexForTesting++;
+            SetupRequestData(indexForTesting);
+        }
     }
     
     // ======== Functionalities ========
@@ -40,7 +49,7 @@ public class CustomerManager : MonoBehaviour
     {
         _requestDatas.Clear();
         _requestDatas.AddRange(requestDataPerDays[day].RequestDatas);
-        _requestDatas.Shuffle();
+        if (shuffleCustomerRequests) _requestDatas.Shuffle();
     }
     
     private void FillCustomerToCapacity()

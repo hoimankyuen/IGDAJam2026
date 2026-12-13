@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
-  m_Name: Request_Sample
+  m_Name: Request_0_0
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - 
+  - I want Strawberry Jam.
   IngredientColour: 0
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 0}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: 639d5add7f53b5c4d86b8e6ddc4e458d, type: 3}

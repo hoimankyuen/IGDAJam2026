@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
-  m_Name: Request_Sample2
+  m_Name: Request_0_1
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - 
-  IngredientColour: 0
+  - Girl, you look TOO cute. Like, actually, STOPP.
+  - "So Marty wants Blueberry Jam again.\r\nI\u2019m like \u2018Babes, you had it yesterday.\u2019\r\n"
+  - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?\r\n"
+  IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 3978167909002975575, guid: 639d5add7f53b5c4d86b8e6ddc4e458d, type: 3}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: d60c918aac7950e45a95fd534507f0a9, type: 3}
