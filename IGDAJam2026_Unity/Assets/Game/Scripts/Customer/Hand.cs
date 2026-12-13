@@ -1,9 +1,11 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Hand : MonoBehaviour
 {
     [Header("Components")] 
+    [SerializeField] private Rigidbody2D rigidbody;
     [SerializeField] private SpriteRenderer frontRenderer;
     [SerializeField] private SpriteRenderer backRenderer;
 
@@ -12,6 +14,18 @@ public class Hand : MonoBehaviour
     private void Start()
     {
         SetAlpha(0f);
+    }
+
+    private void FixedUpdate()
+    {
+        if (Keyboard.current.aKey.isPressed)
+        {
+            rigidbody.MovePosition(transform.position + Vector3.right * (-2f * Time.fixedDeltaTime));
+        }
+        else if (Keyboard.current.dKey.isPressed)
+        {
+            rigidbody.MovePosition(transform.position + Vector3.right * (2f * Time.fixedDeltaTime));
+        }
     }
     
     // ======== Appearance ========

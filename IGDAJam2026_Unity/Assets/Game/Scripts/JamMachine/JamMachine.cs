@@ -31,12 +31,28 @@ public class JamMachine : DraggableObject
     [SerializeField] private float baseSpeed = 0.5f;
     [SerializeField] private float speedIncreasePerBounce = 0.5f ;
     [SerializeField] private float maxSpeed = 2.0f ;
+    
+    [Space]
+    [Header("Simmering Minigame Settings")]
+    private float heatRate = 0.2f;
+    private float freezeRate = 0.5f;
+    private float coolRate = 0.05f;
+
+    private bool isSimmering = false ;
+    private float currentTemperature = 0.5f ; 
+    private float simmeringProgress = 0f ; 
+
+    private bool _dispensingJam;
+    private float _lastDespenseTime = 0;
+
+    [Header("Dispense Settings")]
+    [SerializeField] private Transform dispensePosition;
+    [SerializeField] private float dispenseJamRate;
 
     private bool isBlending = false ; 
-    private float pointerPostion = 0f ; 
+    private float pointerPosition = 0f ; 
     private int direction = 1; 
     private float currentSpeed ;
-
     
     // ======== Unity Messages ========
 
@@ -60,6 +76,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged += StartBlendingIfOn;
         }
+
+        if (lever != null)
+        {
+            lever.IsOnChanged += LeverIsOnChanged;
+        }
     }
 
     protected override void OnDestroy()
@@ -70,6 +91,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged -= StartBlendingIfOn;
         }
+        
+        if (lever != null)
+        {
+            lever.IsOnChanged -= LeverIsOnChanged;
+        }
     }
     
     protected override void Update()
@@ -77,13 +103,16 @@ public class JamMachine : DraggableObject
         base.Update();
 
         BlendingUpdate();
+        DispenseJam();
     }
     
-    // ======== Functionalities ========
+    // ======== Blending Minigame ========
 
     // TODO: We need the core jam machine mini-games logic here
 
-    // Blending mini game 
+    
+    //Minigames 
+    //Blending mini game 
     private void StartBlendingIfOn(){
         if(blenderButton.IsOn && !isBlending){
             StartBlending();
@@ -92,41 +121,47 @@ public class JamMachine : DraggableObject
 
     private void BlendingUpdate()
     {
-        if(!isBlending)
-            return;
+        
+        if(isBlending){
+            pointerPosition = pointerPosition + (direction * currentSpeed * Time.deltaTime);
 
-        pointerPostion += (direction * currentSpeed * Time.deltaTime);
+            if(pointerPosition >= 1f){
+                pointerPosition = 1f;
+                direction = -1 ;
+                IncreaseDifficulty();
+            } else if (pointerPosition <=0f){
+                pointerPosition = 0f ;
+                direction = 1 ;
+                IncreaseDifficulty();
+            }
 
-        if(pointerPostion >= 1f){
-            pointerPostion = 1f;
-            direction = -1 ;
-            IncreaseDifficulty();
-        } else if (pointerPostion <=0f){
-            pointerPostion = 0f ;
-            direction = 1 ;
-            IncreaseDifficulty();
+            blenderDisplay.SetProgress(pointerPosition);
+            if(!blenderButton.IsOn){
+                StopBlending();
+            }
+       
         }
-
-        blenderDisplay.SetProgress(pointerPostion);
-
-        if(!blenderButton.IsOn){
-            StopBlending();
+       
+        if(isSimmering){
+            Simmering();
         }
     }
 
     private void StartBlending(){
         isBlending = true ;
-        pointerPostion = 0f; 
+        pointerPosition = 0f; 
         direction = 1 ;
         currentSpeed = baseSpeed ;
     }
 
     private void StopBlending(){
+         if (!isBlending){ return; }
         isBlending = false ; 
-        if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
-            //Debug.Log("perfect blend");
+        if( pointerPosition >= blendingDonePercentage && pointerPosition <= blendingOverPercentage){
+            blenderButton.SetCovered(true);
+            StartSimmering();
         } else {
-            //Debug.Log("bad blend jam quality affected...");
+           // Jam not edible 
         }
     }
 
@@ -134,6 +169,93 @@ public class JamMachine : DraggableObject
         currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
     }
 
+    //Simmering mini game 
+    
+    public void StartSimmering(){
+        isSimmering = true ;
+        currentTemperature = 0.5f;
+        simmeringProgress = 0f;
+    }
 
+    private void Simmering(){
+        UpdateTemperature();
+        UpdateSimmeringProgress();
+        CheckLever();
+    }
 
+    private void UpdateTemperature(){
+        currentTemperature -= coolRate * Time.deltaTime ;
+
+        if(heaterButton.IsOn){
+            currentTemperature += heatRate * Time.deltaTime ;
+        }
+
+        if(freezerButton.IsOn){
+            currentTemperature -= freezeRate * Time.deltaTime;
+        }
+
+        currentTemperature = Mathf.Clamp01(currentTemperature);
+        temperatureDisplay.SetValue(currentTemperature);
+    }
+
+    private void UpdateSimmeringProgress(){
+        bool isTempOptimal =(currentTemperature >= coolPercentage && currentTemperature <= hotPercentage);
+        float speed = 1f/simmeringFullDuration;
+
+        if(isTempOptimal){
+            simmeringProgress += speed * Time.deltaTime;
+        } else {
+            simmeringProgress -= (speed * 0.5f) * Time.deltaTime;
+        }
+        simmeringProgress = Mathf.Clamp01(simmeringProgress);
+        simmerDisplay.SetProgress(simmeringProgress);
+
+    }
+
+    private void CheckLever(){
+        if(lever.IsOn){
+            bool isJamEdible = ( simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage);
+
+            if(isJamEdible){
+                StopSimmering(true);
+            
+            } else{
+                StopSimmering(false);
+            }
+        }
+    }
+
+    private void StopSimmering(bool perfectSimmer)
+    {
+        isSimmering = false;
+        lever.SetIsOn(false);
+
+        if (perfectSimmer)
+        {
+            // TO DO: Handle edible jam 
+        }
+        else
+        {
+            // TO DO: Handle inedible jam 
+        }
+    }
+    
+    // ======== Dispensing ========
+
+    private void LeverIsOnChanged()
+    {
+        _dispensingJam = lever.IsOn;
+    }
+
+    private void DispenseJam()
+    {
+        if (!_dispensingJam)
+            return;
+        
+        if (Time.time - _lastDespenseTime < 1 / dispenseJamRate)
+            return;
+        
+        JamManager.Instance.SpawnJam(dispensePosition.position);
+        _lastDespenseTime = Time.time;
+    }
 }
