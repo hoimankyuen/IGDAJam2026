@@ -36,6 +36,17 @@ public class JamMachine : MonoBehaviour
     private float pointerPostion = 0f ; 
     private int direction = 1; 
     private float currentSpeed ;
+   
+
+    [Space]
+    [Header("Simmering Minigame Settings")]
+    private float heatRate = 0.2f;
+    private float freezeRate = 0.5f;
+    private float coolRate = 0.05f;
+
+    private bool isSimmering = false ;
+    private float currentTemperature = 0.5f ; 
+    private float simmeringProgress = 0f ; 
 
     
     // ======== Unity Messages ========
@@ -56,11 +67,42 @@ public class JamMachine : MonoBehaviour
 
     // TODO: We need the core jam machine mini-games logic here
 
-    // Blending mini game 
+    //Minigames 
+
     private void Start(){
         blenderButton.IsOnChanged += StartBlendingIfOn;
+
     }
 
+
+    private void Update(){
+
+        if(isBlending){
+            pointerPostion = pointerPostion + (direction * currentSpeed * Time.deltaTime);
+
+            if(pointerPostion >= 1f){
+                pointerPostion = 1f;
+                direction = -1 ;
+                IncreaseDiffculty();
+            } else if (pointerPostion <=0f){
+                pointerPostion = 0f ;
+                direction = 1 ;
+                IncreaseDiffculty();
+            }
+
+            blenderDisplay.SetProgress(pointerPostion);
+            if(!blenderButton.IsOn){
+                StopBledning();
+            }
+       
+        }
+       
+        if(isSimmering){
+            Simmering();
+        }
+    }
+
+    //Blending mini game 
     private void StartBlendingIfOn(){
         if(blenderButton.IsOn && !isBlending){
             StartBlending();
@@ -75,35 +117,14 @@ public class JamMachine : MonoBehaviour
         currentSpeed = baseSpeed ;
     }
 
-    private void Update(){
-
-        if(!isBlending){return;}
-
-        pointerPostion = pointerPostion + (direction * currentSpeed * Time.deltaTime);
-
-        if(pointerPostion >= 1f){
-            pointerPostion = 1f;
-            direction = -1 ;
-            IncreaseDiffculty();
-        } else if (pointerPostion <=0f){
-            pointerPostion = 0f ;
-            direction = 1 ;
-            IncreaseDiffculty();
-        }
-
-        blenderDisplay.SetProgress(pointerPostion);
-
-        if(!blenderButton.IsOn){
-           StopBledning();
-        }
-    }
-
     private void StopBledning(){
+        if (!isBlending){ return; }
         isBlending = false ; 
         if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
-            //Debug.Log("perfect blend");
+            blenderButton.SetCovered(true);
+            StartSimmering();
         } else {
-            //Debug.Log("bad blend jam quality affected...");
+           // Jam not edible 
         }
     }
 
@@ -111,6 +132,71 @@ public class JamMachine : MonoBehaviour
         currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
     }
 
+    //Simmering mini game 
+    
+    public void StartSimmering(){
+        isSimmering = true ;
+        currentTemperature = 0.5f;
+        simmeringProgress = 0f;
+    }
 
+    private void Simmering(){
+        UpdateTemperature();
+        UpdateSimmeringProgress();
+        CheckLever();
+    }
+
+    private void UpdateTemperature(){
+        currentTemperature -= coolRate * Time.deltaTime ;
+
+        if(heaterButton.IsOn){
+            currentTemperature += heatRate * Time.deltaTime ;
+        }
+
+        if(freezerButton.IsOn){
+            currentTemperature -= freezeRate * Time.deltaTime;
+        }
+
+        currentTemperature = Mathf.Clamp01(currentTemperature);
+        temperatureDisplay.SetValue(currentTemperature);
+    }
+
+    private void UpdateSimmeringProgress(){
+        bool isTempOptimal =(currentTemperature >= coolPercentage && currentTemperature <= hotPercentage);
+        float speed = 1f/simmeringFullDuration;
+
+        if(isTempOptimal){
+            simmeringProgress += speed * Time.deltaTime;
+        } else {
+            simmeringProgress -= (speed * 0.5f) * Time.deltaTime;
+        }
+        simmeringProgress = Mathf.Clamp01(simmeringProgress);
+        simmerDisplay.SetProgress(simmeringProgress);
+
+    }
+
+    private void CheckLever(){
+        if(lever.IsOn){
+            bool isJamEdible = ( simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage);
+
+            if(isJamEdible){
+                StopSimmering(true);
+            
+            } else{
+                StopSimmering(false);
+            }
+        }
+    }
+
+    private void StopSimmering(bool perefectSimmer){
+        isSimmering = false ;
+        lever.SetIsOn(false);
+
+        if(perefectSimmer){
+            // TO DO: Handle edible jam 
+        } else {
+            // TO DO: Handle inedible jam 
+        }
+    }
 
 }
