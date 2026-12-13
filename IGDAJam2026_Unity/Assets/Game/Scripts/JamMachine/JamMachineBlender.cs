@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class JamMachineBlender : DropTarget
+public class JamMachineBlender : IngredientDropTarget
 {
     [Header("References")] 
     [SerializeField] private JamMachine jamMachine;
