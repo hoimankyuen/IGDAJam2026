@@ -1616,6 +1616,9 @@ MonoBehaviour:
   requestDataPerDays:
   - {fileID: 11400000, guid: 11c7ef371ecd9914eaf7ad89874cb7a2, type: 2}
   - {fileID: 11400000, guid: 715330ba0e46112449d6505b624d0ce3, type: 2}
+  - {fileID: 11400000, guid: 110d1f9e57fe5af498d0ebaf89f5a3f9, type: 2}
+  - {fileID: 11400000, guid: 051860308fa80a14996cedec29d9940d, type: 2}
+  - {fileID: 11400000, guid: a51dc049c1f5ca148b45033d74f6276e, type: 2}
   maxCustomerInQueue: 3
   shuffleCustomerRequests: 0
 --- !u!4 &1975860664

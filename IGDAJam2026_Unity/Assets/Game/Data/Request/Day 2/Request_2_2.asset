@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
+  m_Name: Request_2_2
+  m_EditorClassIdentifier: Assembly-CSharp::RequestData
+  Dialogue:
+  - 'Apricot! Can you get that in your thick little skull? '
+  - "I\u2019ve got hammers in the back of my car."
+  - You know what I like to do with them?
+  IngredientColour: 2
+  RequireSouringAgent: 1
+  RequireSweetener: 1
+  RequireFruit: 1
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: e76c1e1f9a353a346a8181b1d7bd1bc9, type: 3}
