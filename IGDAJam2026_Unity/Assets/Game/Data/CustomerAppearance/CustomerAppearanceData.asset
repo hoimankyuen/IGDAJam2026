@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b007525de069544c8ba7bdaeb736fd4, type: 3}
+  m_Name: CustomerAppearanceData
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerAppearanceData
+  Bodies:
+  - Value: {fileID: 21300000, guid: 344d67b03a2b3c74d915d6bdcdd0a63b, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 0d842911a15e7b9448db2238bfaffe54, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 1c4703d718fa7d544a4e48bf227981b4, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 1c4703d718fa7d544a4e48bf227981b4, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 8639110a336639b4db327ac99d755bc4, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: a8e5692ed19a3a3419fae75cd152c4a2, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 16ecbd4845112444583a98a5b37014d3, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 8fff0f03b49d8d44c9f30cda5a5f606d, type: 3}
+    Weight: 2
+  - Value: {fileID: 21300000, guid: 0a882ca59450285498972047cfcc3a1e, type: 3}
+    Weight: 2
+  Heads:
+  - Value: {fileID: 21300000, guid: 659db46bae4040547884ff38364197a2, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: d0c1d63caeae5c04693db17d6f0c1eae, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: dd08eafadfdca094f937cdbbd2c25edf, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 432ee8b1172c58447b45157ad4e6b860, type: 3}
+    Weight: 1
+  Eyes:
+  - Value: {fileID: 21300000, guid: fedbef675c4c8554e9e541d6a5ecd372, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 4ca4ae305484b7249b12892359bfa2c9, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 0e15c8d573ddbf14aa159755d4d27f84, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: b95296bcf10342c468597d6547f2a2da, type: 3}
+    Weight: 1
+  HairFronts:
+  - Value: {fileID: 21300000, guid: cff99e4728a75fb4397f7fa481871a5f, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 7f1e60b2032db9f439bddfc98eb756a9, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 8674f403eae621b489b753ce03061aed, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 829285830a8e8eb4c8949cea3866223f, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: cc4fb0fcaf599a246a8d29747fdf7b89, type: 3}
+    Weight: 1
+  - Value: {fileID: 0}
+    Weight: 1
+  HairBacks:
+  - Value: {fileID: 21300000, guid: 63d80f12bcdb4b6408f08233b9cecd13, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: a1ee20c9df8aa8f4e897adbd81c8b879, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: edc31992f40c74c478ff88dfe56caed2, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 7552d5ae478d5a24da98abaa7ff00a96, type: 3}
+    Weight: 1
+  - Value: {fileID: 0}
+    Weight: 4
+  Accessories:
+  - Value: {fileID: 21300000, guid: 4372ca1a95ff2ca4ca094c0ce28b8d1c, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 3867993faf15c91488493a42c8bc2622, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 20d0e27cbea15854999ab72007c9fd49, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: d7c3ffd653eff1e41927cae2951a1518, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: aad7148d18e66f24a88300d594f4f048, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 4c1c864aa4cf19a47b7417c1260c5c6a, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 53fbbe2abca67444e98720e04b9803cb, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: 4a61667c35cd44b4e9748ba585d169b4, type: 3}
+    Weight: 1
+  - Value: {fileID: 21300000, guid: e016bee21a72f924eb51ed003384c6ea, type: 3}
+    Weight: 1
+  - Value: {fileID: 0}
+    Weight: 4

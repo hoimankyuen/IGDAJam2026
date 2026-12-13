@@ -51,7 +51,7 @@ MonoBehaviour:
   textCharacterCount: 28
   textDotCount: 6
   spacesBetweenNews: 8
-  textMoveSpeed: 16
+  textMoveSpeed: 32
 --- !u!212 &4970495120418330765
 SpriteRenderer:
   serializedVersion: 3
