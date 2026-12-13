@@ -14,6 +14,7 @@ public class Belt : MonoBehaviour
     private bool _isMoving;
     
     private readonly HashSet<DraggableIngredient> _collidingIngredients = new HashSet<DraggableIngredient>();
+    private readonly HashSet<Jam> _collidingJams = new HashSet<Jam>();
     
     // ======== Unity Message ========
 
@@ -38,7 +39,7 @@ public class Belt : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         MoveAllCollidingObjects();
     }
@@ -49,7 +50,12 @@ public class Belt : MonoBehaviour
         if(ingredient != null)
         {
             _collidingIngredients.Add(ingredient);
-            //Debug.Log("Added");
+        }
+        
+        Jam jam = other.GetComponentInParent<Jam>();
+        if(jam != null)
+        {
+            _collidingJams.Add(jam);
         }
     }
 
@@ -59,7 +65,12 @@ public class Belt : MonoBehaviour
         if(ingredient != null)
         {
             _collidingIngredients.Remove(ingredient);
-            //Debug.Log("Removed");
+        }
+        
+        Jam jam = other.GetComponentInParent<Jam>();
+        if(jam != null)
+        {
+            _collidingJams.Remove(jam);
         }
     }
 
@@ -91,10 +102,15 @@ public class Belt : MonoBehaviour
     {
         if (!_isMoving)
             return;
-        
+
+        Vector3 movement = Vector3.right * (objectMovingSpeed * Time.fixedDeltaTime);
         foreach (DraggableIngredient ingredient in _collidingIngredients)
         {
-            ingredient.Move(Vector3.right * objectMovingSpeed * Time.deltaTime);
+            ingredient.Move(movement);
+        }
+        foreach (Jam jam in _collidingJams)
+        {
+            jam.Move(movement);
         }
     }
 }

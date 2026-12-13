@@ -31,13 +31,7 @@ public class JamMachine : DraggableObject
     [SerializeField] private float baseSpeed = 0.5f;
     [SerializeField] private float speedIncreasePerBounce = 0.5f ;
     [SerializeField] private float maxSpeed = 2.0f ;
-
-    private bool isBlending = false ; 
-    private float pointerPosition = 0f ; 
-    private int direction = 1; 
-    private float currentSpeed ;
-   
-
+    
     [Space]
     [Header("Simmering Minigame Settings")]
     private float heatRate = 0.2f;
@@ -48,6 +42,17 @@ public class JamMachine : DraggableObject
     private float currentTemperature = 0.5f ; 
     private float simmeringProgress = 0f ; 
 
+    private bool _dispensingJam;
+    private float _lastDespenseTime = 0;
+
+    [Header("Dispense Settings")]
+    [SerializeField] private Transform dispensePosition;
+    [SerializeField] private float dispenseJamRate;
+
+    private bool isBlending = false ; 
+    private float pointerPosition = 0f ; 
+    private int direction = 1; 
+    private float currentSpeed ;
     
     // ======== Unity Messages ========
 
@@ -71,6 +76,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged += StartBlendingIfOn;
         }
+
+        if (lever != null)
+        {
+            lever.IsOnChanged += LeverIsOnChanged;
+        }
     }
 
     protected override void OnDestroy()
@@ -81,6 +91,11 @@ public class JamMachine : DraggableObject
         {
             blenderButton.IsOnChanged -= StartBlendingIfOn;
         }
+        
+        if (lever != null)
+        {
+            lever.IsOnChanged -= LeverIsOnChanged;
+        }
     }
     
     protected override void Update()
@@ -88,9 +103,10 @@ public class JamMachine : DraggableObject
         base.Update();
 
         BlendingUpdate();
+        DispenseJam();
     }
     
-    // ======== Functionalities ========
+    // ======== Blending Minigame ========
 
     // TODO: We need the core jam machine mini-games logic here
 
@@ -209,15 +225,37 @@ public class JamMachine : DraggableObject
         }
     }
 
-    private void StopSimmering(bool perfectSimmer){
-        isSimmering = false ;
+    private void StopSimmering(bool perfectSimmer)
+    {
+        isSimmering = false;
         lever.SetIsOn(false);
 
-        if(perfectSimmer){
+        if (perfectSimmer)
+        {
             // TO DO: Handle edible jam 
-        } else {
+        }
+        else
+        {
             // TO DO: Handle inedible jam 
         }
     }
+    
+    // ======== Dispensing ========
 
+    private void LeverIsOnChanged()
+    {
+        _dispensingJam = lever.IsOn;
+    }
+
+    private void DispenseJam()
+    {
+        if (!_dispensingJam)
+            return;
+        
+        if (Time.time - _lastDespenseTime < 1 / dispenseJamRate)
+            return;
+        
+        JamManager.Instance.SpawnJam(dispensePosition.position);
+        _lastDespenseTime = Time.time;
+    }
 }

@@ -8,8 +8,11 @@ public class DraggableObject : MonoBehaviour
     protected Rigidbody2D rb;
     protected Collider2D thisCollider;
 
+    public bool DragEnabled { get; private set; }
     public bool IsBeingDragged => beingDragged;
-    
+        
+    // ======== Unity Messages ========
+        
     protected virtual void Start()
     {
         thisCollider = GetComponent<Collider2D>();
@@ -32,6 +35,22 @@ public class DraggableObject : MonoBehaviour
     }
     
     protected virtual void Update()
+    {
+        HandleDrag();
+    }
+    
+    // ========= Dragging ========
+
+    public void EnableDrag(bool enable)
+    {
+        DragEnabled = enabled;
+        if (beingDragged && !DragEnabled)
+        {
+            HandleUp();
+        }
+    }
+
+    private void HandleDrag()
     {
         if(!beingDragged)
             return;
