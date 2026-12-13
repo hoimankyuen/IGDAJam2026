@@ -1492,6 +1492,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomerManager
   customerPrefab: {fileID: 665306161}
   hand: {fileID: 4676200675451229144}
+  requestDataPerDays:
+  - {fileID: 11400000, guid: 11c7ef371ecd9914eaf7ad89874cb7a2, type: 2}
   maxCustomerInQueue: 3
 --- !u!4 &1975860664
 Transform:

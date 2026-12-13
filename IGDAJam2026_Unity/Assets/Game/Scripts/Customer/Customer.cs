@@ -17,6 +17,8 @@ public class Customer : MonoBehaviour
     [SerializeField] private float queuePositionScaleOffset;
 
     private CustomerManager _manager;
+
+    private RequestData _requestData;
     
     private Vector3 _startingPosition;
     private Vector3 _startingScale;
@@ -26,7 +28,6 @@ public class Customer : MonoBehaviour
 
     private void Start()
     {
-        RandomiseAppearance();
     }
 
     // ======== Appearance ========
@@ -69,11 +70,18 @@ public class Customer : MonoBehaviour
 
     // ======== Functionalities ========
 
-    public void Setup(CustomerManager manager)
+    public void Setup(CustomerManager manager, Vector3 position, Vector3 scale,  RequestData requestData, bool randomise)
     {
         _manager = manager;
-        _startingPosition = transform.position;
-        _startingScale = transform.localScale;
+        _startingPosition = position;
+        _startingScale = scale;
+
+        _requestData = requestData;
+        
+        if (randomise)
+        {
+            RandomiseAppearance();
+        }
     }
 
     private Vector3 GetPositionForQueuePosition(int position)

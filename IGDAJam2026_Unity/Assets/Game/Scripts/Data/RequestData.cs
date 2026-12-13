@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -5,9 +6,11 @@ using UnityEngine;
 public class RequestData : ScriptableObject
 {
     [TextArea, Tooltip("Show accent using <accent></accent>")]
-    public string Dialogue;
+    public List<string> Dialogue;
     public IngredientColour IngredientColour;
     public bool RequireSouringAgent = true;
     public bool RequireSweetener = true;
     public bool RequireFruit = true;
+    [Space]
+    public GameObject AssociatedCustomer;
 }

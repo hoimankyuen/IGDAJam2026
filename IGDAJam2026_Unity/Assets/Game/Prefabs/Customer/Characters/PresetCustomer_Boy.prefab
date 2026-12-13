@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 5738525596880258631}
   - component: {fileID: -3197475862213918854}
   m_Layer: 0
-  m_Name: Boy
+  m_Name: PresetCustomer_Boy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

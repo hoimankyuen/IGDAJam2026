@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fedbef675c4c8554e9e541d6a5ecd372, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4ca4ae305484b7249b12892359bfa2c9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -173,7 +173,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a1ee20c9df8aa8f4e897adbd81c8b879, type: 3}
+  m_Sprite: {fileID: 21300000, guid: edc31992f40c74c478ff88dfe56caed2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 5738525596880258631}
   - component: {fileID: -3197475862213918854}
   m_Layer: 0
-  m_Name: Woman
+  m_Name: PresetCustomer_Mysterious_girl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -324,7 +324,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8fff0f03b49d8d44c9f30cda5a5f606d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5f60dd8f098b92d43bfb3281da3a659b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -416,7 +416,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7f1e60b2032db9f439bddfc98eb756a9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cc4fb0fcaf599a246a8d29747fdf7b89, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -600,7 +600,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3867993faf15c91488493a42c8bc2622, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 53fbbe2abca67444e98720e04b9803cb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
