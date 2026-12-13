@@ -24,11 +24,21 @@ public class DraggableIngredient : MonoBehaviour
         thisCollider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
 
-        PointerInput.Instance.OnPointerDown += HandleDown ;
-        PointerInput.Instance.OnPointerUp += HandleUp ; 
-        
+        if (PointerInput.Instance != null)
+        {
+            PointerInput.Instance.OnPointerDown += HandleDown;
+            PointerInput.Instance.OnPointerUp += HandleUp;
+        }
     }
 
+    private void OnDestroy()
+    {
+        if (PointerInput.Instance != null)
+        {
+            PointerInput.Instance.OnPointerDown -= HandleDown;
+            PointerInput.Instance.OnPointerUp -= HandleUp;
+        }
+    }
     
     private void Update()
     {
