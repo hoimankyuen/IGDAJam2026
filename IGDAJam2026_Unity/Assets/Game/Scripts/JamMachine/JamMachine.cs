@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class JamMachine : MonoBehaviour
+public class JamMachine : DraggableObject
 {
     [Header("Components")]
     [SerializeField] private JamMachineBlender blender;
@@ -52,21 +52,67 @@ public class JamMachine : MonoBehaviour
         temperatureDisplay.SetValue(0f);
     }
     
+    protected override void Start()
+    {
+        base.Start();
+
+        if (blenderButton != null)
+        {
+            blenderButton.IsOnChanged += StartBlendingIfOn;
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        
+        if (blenderButton != null)
+        {
+            blenderButton.IsOnChanged -= StartBlendingIfOn;
+        }
+    }
+    
+    protected override void Update()
+    {
+        base.Update();
+
+        BlendingUpdate();
+    }
+    
     // ======== Functionalities ========
 
     // TODO: We need the core jam machine mini-games logic here
 
     // Blending mini game 
-    private void Start(){
-        blenderButton.IsOnChanged += StartBlendingIfOn;
-    }
-
     private void StartBlendingIfOn(){
         if(blenderButton.IsOn && !isBlending){
             StartBlending();
         }
     }
 
+    private void BlendingUpdate()
+    {
+        if(!isBlending)
+            return;
+
+        pointerPostion += (direction * currentSpeed * Time.deltaTime);
+
+        if(pointerPostion >= 1f){
+            pointerPostion = 1f;
+            direction = -1 ;
+            IncreaseDifficulty();
+        } else if (pointerPostion <=0f){
+            pointerPostion = 0f ;
+            direction = 1 ;
+            IncreaseDifficulty();
+        }
+
+        blenderDisplay.SetProgress(pointerPostion);
+
+        if(!blenderButton.IsOn){
+            StopBlending();
+        }
+    }
 
     private void StartBlending(){
         isBlending = true ;
@@ -75,30 +121,7 @@ public class JamMachine : MonoBehaviour
         currentSpeed = baseSpeed ;
     }
 
-    private void Update(){
-
-        if(!isBlending){return;}
-
-        pointerPostion = pointerPostion + (direction * currentSpeed * Time.deltaTime);
-
-        if(pointerPostion >= 1f){
-            pointerPostion = 1f;
-            direction = -1 ;
-            IncreaseDiffculty();
-        } else if (pointerPostion <=0f){
-            pointerPostion = 0f ;
-            direction = 1 ;
-            IncreaseDiffculty();
-        }
-
-        blenderDisplay.SetProgress(pointerPostion);
-
-        if(!blenderButton.IsOn){
-           StopBledning();
-        }
-    }
-
-    private void StopBledning(){
+    private void StopBlending(){
         isBlending = false ; 
         if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
             //Debug.Log("perfect blend");
@@ -107,7 +130,7 @@ public class JamMachine : MonoBehaviour
         }
     }
 
-    private void IncreaseDiffculty(){
+    private void IncreaseDifficulty(){
         currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
     }
 

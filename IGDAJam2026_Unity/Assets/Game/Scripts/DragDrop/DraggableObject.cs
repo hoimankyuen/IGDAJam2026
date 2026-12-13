@@ -51,8 +51,11 @@ public class DraggableObject : MonoBehaviour
             return;
         
         beingDragged = true;
-        rb.bodyType = RigidbodyType2D.Kinematic;
         draggingOffset = PointerInput.Instance.PointerWorldPosition - transform.position;
+        if (rb != null)
+        {
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
     }
 
     private void HandleUp()
@@ -61,8 +64,12 @@ public class DraggableObject : MonoBehaviour
             return;
         
         beingDragged = false;
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        Vector3 ReleasePosition = transform.position;
+        if (rb != null)
+        {
+            rb.bodyType = RigidbodyType2D.Dynamic;
+        }
+
+        Vector3 ReleasePosition = PointerInput.Instance.PointerWorldPosition;
         ReleasePosition.z = 0f;
         OnEndDrag(ReleasePosition);
     }
