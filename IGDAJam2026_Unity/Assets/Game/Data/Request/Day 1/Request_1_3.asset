@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Request_1_3
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - I need more jam.
-  - Blueberry.
+  - I need more jam. Blueberry.
   - High quality.
   IngredientColour: 1
   RequireSouringAgent: 1

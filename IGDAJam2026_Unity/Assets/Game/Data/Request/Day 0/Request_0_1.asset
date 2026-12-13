@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
   - Girl, you look TOO cute. Like, actually, STOPP.
-  - "So Marty wants Blueberry Jam again.\r\nI\u2019m like \u2018Babes, you had it yesterday.\u2019\r\n"
-  - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?\r\n"
+  - "So Marty wants Blueberry Jam again.\r\nI\u2019m like \u2018Babes, you had it yesterday.\u2019"
+  - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?"
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

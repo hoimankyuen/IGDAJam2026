@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
   - "I\u2019m all about that Apricot Jam. "
-  - "You use actual apricots, right? I\u2019m not about those sketchy ingredients they use these days.\r\n"
-  - "In my day you could buy it in the supermarket. You probably don\u2019t know what a supermarket is, do ya?\r\n\r\n"
+  - "You use actual apricots, right? I\u2019m not about those sketchy ingredients..."
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

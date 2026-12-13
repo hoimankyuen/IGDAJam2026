@@ -113,6 +113,7 @@ public class Customer : MonoBehaviour
             if (_queuePosition == 0)
             {
                 _manager.ShowHand();
+                _manager.ShowSpeech(_requestData.Dialogue);
             }
         });
     }
@@ -122,6 +123,7 @@ public class Customer : MonoBehaviour
         if (_queuePosition == 0)
         {
             _manager.HideHand();
+            _manager.HideSpeech();
         }
         
         transform.DOJump(_startingPosition + Vector3.right * -5f, 0.25f, 4, 1.5f);

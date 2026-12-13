@@ -13,13 +13,8 @@ MonoBehaviour:
   m_Name: Request_1_2
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "I don\u2019t think you gave me Apricot, yesterday. "
-  - "I want Apricot. \r\n"
-  - 'It had some gritty flavour.
-
-
-
-'
+  - "I don\u2019t think you gave me Apricot, yesterday. I want Apricot.  "
+  - It had some gritty flavour.
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

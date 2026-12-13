@@ -16,13 +16,14 @@ public class CustomerManager : MonoBehaviour
     
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
-
+    private SpeechManager _speechManager;
     private int indexForTesting;
     
     // ======== Unity Events ========
 
     private void Start()
     {
+        _speechManager = GetComponentInChildren<SpeechManager>();
         SetupRequestData(0);
     }
 
@@ -92,5 +93,15 @@ public class CustomerManager : MonoBehaviour
     public void HideHand()
     {
         hand.Hide();
+    }
+
+    public void ShowSpeech(List<string> speech)
+    {
+        _speechManager.ShowSpeech(speech);
+    }
+
+    public void HideSpeech()
+    {
+        _speechManager.HideSpeech();
     }
 }
