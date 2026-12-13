@@ -83,11 +83,11 @@ public class JamMachine : MonoBehaviour
             if(pointerPostion >= 1f){
                 pointerPostion = 1f;
                 direction = -1 ;
-                IncreaseDiffculty();
+                IncreaseDifficulty();
             } else if (pointerPostion <=0f){
                 pointerPostion = 0f ;
                 direction = 1 ;
-                IncreaseDiffculty();
+                IncreaseDifficulty();
             }
 
             blenderDisplay.SetProgress(pointerPostion);
@@ -128,7 +128,7 @@ public class JamMachine : MonoBehaviour
         }
     }
 
-    private void IncreaseDiffculty(){
+    private void IncreaseDifficulty(){
         currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
     }
 
@@ -188,11 +188,11 @@ public class JamMachine : MonoBehaviour
         }
     }
 
-    private void StopSimmering(bool perefectSimmer){
+    private void StopSimmering(bool perfectSimmer){
         isSimmering = false ;
         lever.SetIsOn(false);
 
-        if(perefectSimmer){
+        if(perfectSimmer){
             // TO DO: Handle edible jam 
         } else {
             // TO DO: Handle inedible jam 
