@@ -96,15 +96,16 @@ public class JamMachine : DraggableObject
 
     
     //Minigames 
-
-    private void Start(){
-        blenderButton.IsOnChanged += StartBlendingIfOn;
-
+    //Blending mini game 
+    private void StartBlendingIfOn(){
+        if(blenderButton.IsOn && !isBlending){
+            StartBlending();
+        }
     }
 
-
-    private void Update(){
-
+    private void BlendingUpdate()
+    {
+        
         if(isBlending){
             pointerPosition = pointerPosition + (direction * currentSpeed * Time.deltaTime);
 
@@ -120,44 +121,13 @@ public class JamMachine : DraggableObject
 
             blenderDisplay.SetProgress(pointerPosition);
             if(!blenderButton.IsOn){
-                StopBledning();
+                StopBlending();
             }
        
         }
        
         if(isSimmering){
             Simmering();
-        }
-    }
-
-    //Blending mini game 
-    private void StartBlendingIfOn(){
-        if(blenderButton.IsOn && !isBlending){
-            StartBlending();
-        }
-    }
-
-    private void BlendingUpdate()
-    {
-        if(!isBlending)
-            return;
-
-        pointerPosition += (direction * currentSpeed * Time.deltaTime);
-
-        if(pointerPosition >= 1f){
-            pointerPosition = 1f;
-            direction = -1 ;
-            IncreaseDifficulty();
-        } else if (pointerPosition <=0f){
-            pointerPosition = 0f ;
-            direction = 1 ;
-            IncreaseDifficulty();
-        }
-
-        blenderDisplay.SetProgress(pointerPosition);
-
-        if(!blenderButton.IsOn){
-            StopBlending();
         }
     }
 
