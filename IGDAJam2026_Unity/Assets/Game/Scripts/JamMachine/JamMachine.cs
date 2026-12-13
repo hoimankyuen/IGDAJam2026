@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class JamMachine : MonoBehaviour
+public class JamMachine : DraggableObject
 {
     [Header("Components")]
     [SerializeField] private JamMachineBlender blender;
@@ -33,7 +33,7 @@ public class JamMachine : MonoBehaviour
     [SerializeField] private float maxSpeed = 2.0f ;
 
     private bool isBlending = false ; 
-    private float pointerPostion = 0f ; 
+    private float pointerPosition = 0f ; 
     private int direction = 1; 
     private float currentSpeed ;
    
@@ -63,10 +63,38 @@ public class JamMachine : MonoBehaviour
         temperatureDisplay.SetValue(0f);
     }
     
+    protected override void Start()
+    {
+        base.Start();
+
+        if (blenderButton != null)
+        {
+            blenderButton.IsOnChanged += StartBlendingIfOn;
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        
+        if (blenderButton != null)
+        {
+            blenderButton.IsOnChanged -= StartBlendingIfOn;
+        }
+    }
+    
+    protected override void Update()
+    {
+        base.Update();
+
+        BlendingUpdate();
+    }
+    
     // ======== Functionalities ========
 
     // TODO: We need the core jam machine mini-games logic here
 
+    
     //Minigames 
 
     private void Start(){
@@ -78,19 +106,19 @@ public class JamMachine : MonoBehaviour
     private void Update(){
 
         if(isBlending){
-            pointerPostion = pointerPostion + (direction * currentSpeed * Time.deltaTime);
+            pointerPosition = pointerPosition + (direction * currentSpeed * Time.deltaTime);
 
-            if(pointerPostion >= 1f){
-                pointerPostion = 1f;
+            if(pointerPosition >= 1f){
+                pointerPosition = 1f;
                 direction = -1 ;
                 IncreaseDifficulty();
-            } else if (pointerPostion <=0f){
-                pointerPostion = 0f ;
+            } else if (pointerPosition <=0f){
+                pointerPosition = 0f ;
                 direction = 1 ;
                 IncreaseDifficulty();
             }
 
-            blenderDisplay.SetProgress(pointerPostion);
+            blenderDisplay.SetProgress(pointerPosition);
             if(!blenderButton.IsOn){
                 StopBledning();
             }
@@ -109,18 +137,41 @@ public class JamMachine : MonoBehaviour
         }
     }
 
+    private void BlendingUpdate()
+    {
+        if(!isBlending)
+            return;
+
+        pointerPosition += (direction * currentSpeed * Time.deltaTime);
+
+        if(pointerPosition >= 1f){
+            pointerPosition = 1f;
+            direction = -1 ;
+            IncreaseDifficulty();
+        } else if (pointerPosition <=0f){
+            pointerPosition = 0f ;
+            direction = 1 ;
+            IncreaseDifficulty();
+        }
+
+        blenderDisplay.SetProgress(pointerPosition);
+
+        if(!blenderButton.IsOn){
+            StopBlending();
+        }
+    }
 
     private void StartBlending(){
         isBlending = true ;
-        pointerPostion = 0f; 
+        pointerPosition = 0f; 
         direction = 1 ;
         currentSpeed = baseSpeed ;
     }
 
-    private void StopBledning(){
-        if (!isBlending){ return; }
+    private void StopBlending(){
+         if (!isBlending){ return; }
         isBlending = false ; 
-        if( pointerPostion >= blendingDonePercentage && pointerPostion <= blendingOverPercentage){
+        if( pointerPosition >= blendingDonePercentage && pointerPosition <= blendingOverPercentage){
             blenderButton.SetCovered(true);
             StartSimmering();
         } else {
