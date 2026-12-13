@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5695486112352907799}
   - component: {fileID: 1339538483000241863}
   - component: {fileID: 4564395496086067246}
+  - component: {fileID: 8342867975411071480}
   m_Layer: 0
   m_Name: JamMachine
   m_TagString: Untagged
@@ -54,7 +55,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 791234c13a7258a45ab9f64a032eb74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JamMachine
-  blender: {fileID: 0}
+  blender: {fileID: 8631398207412816802}
   blenderButton: {fileID: 3496342023828501596}
   heaterButton: {fileID: 5836806909165666752}
   freezerButton: {fileID: 7182432086156382104}
@@ -70,6 +71,9 @@ MonoBehaviour:
   simmeringOverPercentage: 0.9
   hotPercentage: 0.67
   coolPercentage: 0.33
+  baseSpeed: 0.5
+  speedIncreasePerBounce: 0.5
+  maxSpeed: 2
 --- !u!212 &1339538483000241863
 SpriteRenderer:
   serializedVersion: 3
@@ -143,6 +147,52 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &8342867975411071480
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7526214557541512374}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.37, y: 6.66}
+    newSize: {x: 2.37, y: 6.66}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.37, y: 6.66}
+  m_EdgeRadius: 0
 --- !u!1001 &291194900150740394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -509,6 +559,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8990523445774387691, guid: 895bfa3a151d22141b629bbf6c28881a, type: 3}
   m_PrefabInstance: {fileID: 6545382358014648780}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8631398207412816802 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3250820902523939438, guid: 895bfa3a151d22141b629bbf6c28881a, type: 3}
+  m_PrefabInstance: {fileID: 6545382358014648780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98debde9414349e4186813af935d6bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineBlender
 --- !u!1001 &6775158215233985709
 PrefabInstance:
   m_ObjectHideFlags: 0

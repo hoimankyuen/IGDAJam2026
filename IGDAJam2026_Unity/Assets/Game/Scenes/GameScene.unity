@@ -197,69 +197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2657bbf35d0bc49ad808607bb7824cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DragDropManager
-  AllDropTargets: []
---- !u!1001 &160655403
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 960153884}
-    m_Modifications:
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.82
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7526214557541512374, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: m_Name
-      value: JamMachine
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
---- !u!4 &160655404 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-  m_PrefabInstance: {fileID: 160655403}
-  m_PrefabAsset: {fileID: 0}
+  AllIngredientDropTargets: []
 --- !u!1001 &255593253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -787,7 +725,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.2
+      value: 7.69
       objectReference: {fileID: 0}
     - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_LocalPosition.y
@@ -883,7 +821,6 @@ Transform:
   - {fileID: 1808635236}
   - {fileID: 388587298}
   - {fileID: 863540736}
-  - {fileID: 160655404}
   - {fileID: 1723308187}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

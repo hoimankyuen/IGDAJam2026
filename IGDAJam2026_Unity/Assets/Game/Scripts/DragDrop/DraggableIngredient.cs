@@ -1,61 +1,25 @@
 using UnityEngine;
-using System; 
-using UnityEngine.InputSystem ;
+using System;
 
-public class DraggableIngredient : MonoBehaviour
+public class DraggableIngredient : DraggableObject
 {
     [SerializeField] private IngredientData  IngredientData ;
-
-   
-
-    public event  Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
-    public static event Action<DraggableIngredient> OnIngredientSpawned;
-
-    private bool beingDragged ;
-    private Rigidbody2D rb ;
-    private Collider2D thisCollider ;
-
-    public bool IsBeingDragged { get { return beingDragged; } }
-
-   
-    private void Start()
-    {
-        OnIngredientSpawned?.Invoke(this);
-        thisCollider = GetComponent<Collider2D>();
-        rb = GetComponent<Rigidbody2D>();
-
-        PointerInput.Instance.OnPointerDown += HandleDown ;
-        PointerInput.Instance.OnPointerUp += HandleUp ; 
-        
-    }
-
     
-    private void Update()
+    public event Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
+    public static event Action<DraggableIngredient> OnIngredientSpawned;
+   
+    protected override void Start()
     {
-       if(!beingDragged){return;}
-        if(beingDragged){
-            transform.position = PointerInput.Instance.PointerWorldPosition;
-        } 
+        base.Start();
+        OnIngredientSpawned?.Invoke(this);
     }
 
-    private void HandleDown (){
-        if(beingDragged){return;}
-        if(PointerInput.Instance.PointedCollider == thisCollider){
-            beingDragged  = true ;
-            rb.bodyType = RigidbodyType2D.Kinematic;
-        }
 
-    }
-
-    private void HandleUp (){
-        if(beingDragged){
-            beingDragged = false;
-            rb.bodyType =  RigidbodyType2D.Dynamic;
-            Vector3 ReleasePosition = transform.position;
-            ReleasePosition.z = 0f ;
-            OnDropped?.Invoke(this,ReleasePosition,IngredientData);
-        }
+    protected override void OnEndDrag(Vector3 releasePosition)
+    {
+        base.OnEndDrag(releasePosition);
         
+        OnDropped?.Invoke(this, releasePosition, IngredientData);
     }
 
     public void Move(Vector3 movement) { // used only by conveyor belt

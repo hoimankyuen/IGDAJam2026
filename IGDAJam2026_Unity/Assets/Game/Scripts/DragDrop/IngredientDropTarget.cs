@@ -1,17 +1,16 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 // A drop target being a blender, bin, etc.
-public class DropTarget : MonoBehaviour 
+public class IngredientDropTarget : MonoBehaviour 
 {
     private  Collider2D TargetCollider ;
-    private DragDropManager Manager ;
+    private IngredientManager Manager ;
 
     private readonly Collider2D[] colliders = new Collider2D[10];
     
     private void Start()
     {
-        Manager = GetComponent<DragDropManager>();
+        Manager = IngredientManager.Instance;
         if (Manager != null ){
             Manager.RegisterDropTarget(this);
         }

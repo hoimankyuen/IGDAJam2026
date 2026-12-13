@@ -1,30 +1,29 @@
 using UnityEngine;
 using System.Collections.Generic;
+using MoonlightTools.GeneralTools;
 
-public class DragDropManager : MonoBehaviour
+public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
 {
-    [SerializeField] private List<DropTarget>AllDropTargets =  new List<DropTarget>();
-    private List<DraggableIngredient>AllIngredeints = new List<DraggableIngredient>();
+    [SerializeField] private List<IngredientDropTarget> AllIngredientDropTargets =  new List<IngredientDropTarget>();
+    private List<DraggableIngredient> AllIngredients = new List<DraggableIngredient>();
 
     private void Start()
     {
         DraggableIngredient.OnIngredientSpawned += RegisterIngredient;
-        
     }
-
    
     public void RegisterIngredient(DraggableIngredient ingredient){
-        AllIngredeints.Add(ingredient);
+        AllIngredients.Add(ingredient);
         ingredient.OnDropped += HandleIngredientDropped ;
     }
 
-    public void RegisterDropTarget(DropTarget target){
-        AllDropTargets.Add(target);
+    public void RegisterDropTarget(IngredientDropTarget target){
+        AllIngredientDropTargets.Add(target);
     }
 
     private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
-        DropTarget landedIn = null;
-        foreach(DropTarget target in AllDropTargets){
+        IngredientDropTarget landedIn = null;
+        foreach(IngredientDropTarget target in AllIngredientDropTargets){
             bool isInside = target.IsPointAboveTarget(releasePoint);
             if(isInside){
                 landedIn = target;
