@@ -29,16 +29,22 @@ public class JamMachine : DraggableObject
     [Space]
     [Header("Blending Minigame Settings")] 
     [SerializeField] private float baseSpeed = 0.5f;
-    [SerializeField] private float speedIncreasePerBounce = 0.5f ;
-    [SerializeField] private float maxSpeed = 2.0f ;
+ 
+    
+
+    private bool isBlending = false ; 
+    private float pointerPosition = 0f ; 
+    private float currentSpeed ;
+    private bool isOverBlended = false ;
     
     [Space]
     [Header("Simmering Minigame Settings")]
     private float heatRate = 0.08f;
     private float freezeRate = 0.15f;
-    private float coolRate = 0.03f;
+   
 
     private bool isSimmering = false ;
+    private bool isBurnt = false ;
     private float currentTemperature = 0.5f ; 
     private float simmeringProgress = 0f ; 
 
@@ -49,10 +55,10 @@ public class JamMachine : DraggableObject
     [SerializeField] private Transform dispensePosition;
     [SerializeField] private float dispenseJamRate;
 
-    private bool isBlending = false ; 
-    private float pointerPosition = 0f ; 
-    private int direction = 1; 
-    private float currentSpeed ;
+    // private bool isBlending = false ; 
+    // private float pointerPosition = 0f ; 
+    // private int direction = 1; 
+    // private float currentSpeed ;
     
     // ======== Unity Messages ========
 
@@ -124,17 +130,9 @@ public class JamMachine : DraggableObject
     {
         
         if(isBlending){
-            pointerPosition = pointerPosition + (direction * currentSpeed * Time.deltaTime);
 
-            if(pointerPosition >= 1f){
-                pointerPosition = 1f;
-                direction = -1 ;
-                IncreaseDifficulty();
-            } else if (pointerPosition <=0f){
-                pointerPosition = 0f ;
-                direction = 1 ;
-                IncreaseDifficulty();
-            }
+            pointerPosition = pointerPosition + ( currentSpeed * Time.deltaTime);
+            pointerPosition = Mathf.Clamp01(pointerPosition);
 
             blenderDisplay.SetProgress(pointerPosition);
             if(!blenderButton.IsOn){
@@ -149,36 +147,38 @@ public class JamMachine : DraggableObject
     }
 
     private void StartBlending(){
+
         isBlending = true ;
         pointerPosition = 0f; 
-        direction = 1 ;
         currentSpeed = baseSpeed ;
     }
 
     private void StopBlending(){
-         if (!isBlending){ return; }
+
+        if (!isBlending){ return; }
         isBlending = false ; 
-        if( pointerPosition >= blendingDonePercentage && pointerPosition <= blendingOverPercentage){
-            blenderButton.SetCovered(true);
-            StartSimmering();
+        if( pointerPosition >= blendingDonePercentage){
+        } else if(pointerPosition >= blendingOverPercentage){
+            isOverBlended = true ;
         } else {
-           // Jam not edible 
+
         }
+        blenderButton.SetCovered(true);
+        StartSimmering();
     }
 
-    private void IncreaseDifficulty(){
-        currentSpeed = Mathf.Min(currentSpeed + speedIncreasePerBounce , maxSpeed);
-    }
-
+    
     //Simmering mini game 
     
     public void StartSimmering(){
+
         isSimmering = true ;
         currentTemperature = 0.5f;
         simmeringProgress = 0f;
     }
 
     private void Simmering(){
+
         UpdateTemperature();
         UpdateSimmeringProgress();
     }
@@ -214,14 +214,14 @@ public class JamMachine : DraggableObject
     
        
         if(!heaterButton.IsOn && !freezerButton){
+
             if(simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage){
                 StopSimmering();
-                // TO DO: Handle edible jam 
             } else if (simmeringProgress >= simmeringOverPercentage){
+                isBurnt = true ;
                 StopSimmering();
-                // TO DO: Handle burn jam 
             } else {
-                // TO DO: Handle under simmered jam ?
+
             }
         }
 
@@ -245,7 +245,6 @@ public class JamMachine : DraggableObject
 
     private void DispenseJam()
     {
-        Debug.Log("Jam dispensed");
         if (!_dispensingJam)
             return;
         
