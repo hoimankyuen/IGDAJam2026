@@ -81,13 +81,13 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
             bool isInside = target.IsPointAboveTarget(releasePoint);
             if(isInside){
                 landedIn = target;
-                Debug.Log("Landed on a target ");
                 break ;
             }
         }
 
         if(landedIn!=null){
-            Debug.Log("Checkinng which target ingredient landed on....") ;
+            
+            landedIn.IngredientReceived(ingredient);
 
         } else {
 
