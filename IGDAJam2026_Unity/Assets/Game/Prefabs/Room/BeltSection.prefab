@@ -47,10 +47,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeltSection
   spriteRenderer: {fileID: 4772596648621506706}
   sprites:
-  - {fileID: 21300000, guid: 1ffcdadcb2ebbda468febcca96b20e29, type: 3}
+  - {fileID: 21300000, guid: fae18c385982ca54089e1fda2c9d82dd, type: 3}
   - {fileID: 21300000, guid: 0f17372126e8cfc44a2c70178b60c002, type: 3}
   - {fileID: 21300000, guid: 5813bce03b1a7f14894ecb05f46ec525, type: 3}
-  - {fileID: 21300000, guid: 171c7a3a171c6d543848d91502dbacf9, type: 3}
+  - {fileID: 21300000, guid: 04a916f0b2abcfb458142360dd7274d6, type: 3}
   distancePerFrame: 0.11
 --- !u!212 &4772596648621506706
 SpriteRenderer:
@@ -109,6 +109,6 @@ SpriteRenderer:
   m_Size: {x: 24, y: 10.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
