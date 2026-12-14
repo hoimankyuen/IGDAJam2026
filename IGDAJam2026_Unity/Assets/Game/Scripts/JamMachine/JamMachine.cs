@@ -11,6 +11,8 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineProgressDisplay blenderDisplay;
     [SerializeField] private JamMachineProgressDisplay simmerDisplay;
     [SerializeField] private JamMachineTemperatureDisplay temperatureDisplay;
+    [SerializeField] private JamMachineOverlay upperOverlay;
+    [SerializeField] private JamMachineOverlay lowerOverlay;
 
     [Header("Settings")] 
     [SerializeField] private float blendingFullDuration;
@@ -53,6 +55,8 @@ public class JamMachine : DraggableObject
     private float pointerPosition = 0f ; 
     private int direction = 1; 
     private float currentSpeed ;
+
+    private bool _isJamEdible;
     
     // ======== Unity Messages ========
 
@@ -161,7 +165,8 @@ public class JamMachine : DraggableObject
             blenderButton.SetCovered(true);
             StartSimmering();
         } else {
-           // Jam not edible 
+            upperOverlay.StartBlinking();
+            _isJamEdible = false;
         }
     }
 
@@ -181,6 +186,11 @@ public class JamMachine : DraggableObject
         UpdateTemperature();
         UpdateSimmeringProgress();
         CheckLever();
+        
+        if (simmeringProgress > simmeringOverPercentage)
+        {
+            lowerOverlay.StartBlinking();
+        }
     }
 
     private void UpdateTemperature(){
@@ -215,13 +225,7 @@ public class JamMachine : DraggableObject
     private void CheckLever(){
         if(lever.IsOn){
             bool isJamEdible = ( simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage);
-
-            if(isJamEdible){
-                StopSimmering(true);
-            
-            } else{
-                StopSimmering(false);
-            }
+            StopSimmering(isJamEdible);
         }
     }
 
@@ -236,8 +240,18 @@ public class JamMachine : DraggableObject
         }
         else
         {
+            _isJamEdible = false;
             // TO DO: Handle inedible jam 
         }
+    }
+    
+    private void ResetBlending()
+    {
+        blender.SetCovered(false);
+        blenderButton.SetCovered(false);
+        upperOverlay.StopBlinking();
+        lowerOverlay.StopBlinking();
+        _isJamEdible = true;
     }
     
     // ======== Dispensing ========
@@ -245,6 +259,12 @@ public class JamMachine : DraggableObject
     private void LeverIsOnChanged()
     {
         _dispensingJam = lever.IsOn;
+        
+        // need to move this to when stop dispensing
+        if (!lever.IsOn)
+        {
+            ResetBlending();
+        }
     }
 
     private void DispenseJam()
