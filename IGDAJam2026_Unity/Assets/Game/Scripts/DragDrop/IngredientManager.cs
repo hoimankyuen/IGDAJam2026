@@ -4,32 +4,77 @@ using MoonlightTools.GeneralTools;
 
 public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
 {
+    [Header("Components")] 
+    [SerializeField] private Transform newSpawningPoint;
+    [SerializeField] private List<Transform> defaultSpawningPoints = new List<Transform>();
+    
+    [Header("Settings")]
+    [SerializeField] private List<IngredientDataPerDay> ingredientDatasPerDay = new List<IngredientDataPerDay>();
+    
     private readonly List<IngredientDropTarget> _ingredientDropTargets =  new List<IngredientDropTarget>();
     private readonly List<DraggableIngredient> _ingredients = new List<DraggableIngredient>();
 
-    protected override void Awake()
-    {
-        base.Awake();
-        
-        DraggableIngredient.OnIngredientSpawned += RegisterIngredient;
-    }
+    private int _currentDay;
+    
+    // ======== Unity Messages ========
 
-    protected override void OnDestroy()
+    private void Start()
     {
-        base.OnDestroy();
-        
-        DraggableIngredient.OnIngredientSpawned -= RegisterIngredient;
+        foreach (Transform defaultSpawningPoint in defaultSpawningPoints)
+        {
+            SpawnIngredient(defaultSpawningPoint);
+        }
     }
-   
-    public void RegisterIngredient(DraggableIngredient ingredient){
+    
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(newSpawningPoint.position, 0.5f);
+        foreach (Transform defaultSpawningPoint in defaultSpawningPoints)
+        {
+            Gizmos.DrawWireSphere(defaultSpawningPoint.position, 0.5f);
+        }
+    }
+    
+    // ======== Registering ========
+    
+    public void RegisterIngredient(DraggableIngredient ingredient)
+    {
+        if (_ingredients.Contains(ingredient))
+            return;
+        
         _ingredients.Add(ingredient);
         ingredient.OnDropped += HandleIngredientDropped ;
     }
 
-    public void RegisterDropTarget(IngredientDropTarget target){
-        _ingredientDropTargets.Add(target);
+    public void DeregisterIngredient(DraggableIngredient ingredient)
+    {
+        if (!_ingredients.Contains(ingredient))
+            return;
+        
+        _ingredients.Remove(ingredient);
+        ingredient.OnDropped -= HandleIngredientDropped ;
+
     }
 
+    public void RegisterDropTarget(IngredientDropTarget target)
+    {
+        _ingredientDropTargets.Add(target);
+    }
+    
+    // ======== Ingredient Functionalities ========
+
+    public void SpawnNewIngredient()
+    {
+        SpawnIngredient(newSpawningPoint);
+    }
+    
+    private void SpawnIngredient(Transform spawningPoint)
+    {
+        IngredientData ingredientData = ingredientDatasPerDay[_currentDay].GetNextIngredientData();
+        Instantiate(ingredientData.Prefab, spawningPoint.position, spawningPoint.rotation, transform);
+    }
+    
     private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
         IngredientDropTarget landedIn = null;
         foreach(IngredientDropTarget target in _ingredientDropTargets){

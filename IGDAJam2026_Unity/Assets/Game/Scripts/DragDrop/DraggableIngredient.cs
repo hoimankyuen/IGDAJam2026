@@ -7,15 +7,14 @@ public class DraggableIngredient : DraggableObject
     [SerializeField] private IngredientData  IngredientData ;
     
     public event Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
-    public static event Action<DraggableIngredient> OnIngredientSpawned;
    
     private bool _despawning;
     
     protected override void Start()
     {
         base.Start();
-        
-        OnIngredientSpawned?.Invoke(this);
+
+        IngredientManager.Instance.RegisterIngredient(this);
     }
     
     protected override void OnEndDrag(Vector3 releasePosition)
@@ -46,9 +45,10 @@ public class DraggableIngredient : DraggableObject
         while (Time.time - startTime < duration)
         {
             transform.localScale = Vector3.Lerp(Vector3.one, Vector3.zero, (Time.time - startTime)/ duration);
-            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, transform.localEulerAngles.y, transform.localEulerAngles.z + 360 * Time.deltaTime);
+            transform.localEulerAngles = new Vector3(transform.localEulerAngles.x, transform.localEulerAngles.y, transform.localEulerAngles.z - 360 * Time.deltaTime);
             yield return null;
         }
+        IngredientManager.Instance.DeregisterIngredient(this);
         Destroy(gameObject);
     }
 
