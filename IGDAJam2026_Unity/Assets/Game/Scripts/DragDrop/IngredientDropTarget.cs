@@ -30,4 +30,9 @@ public class IngredientDropTarget : MonoBehaviour
     }
 
 
+    public virtual void IngredientReceived(DraggableIngredient ingredient){
+        ingredient.DespawnIngredient();
+    }
+
+
 }

@@ -42,4 +42,9 @@ public class JamMachineBlender : IngredientDropTarget
         IsCovered = covered;
         RefreshAppearance();
     }
+
+
+    public override void IngredientReceived(DraggableIngredient ingredient ){
+        ingredient.DespawnIngredient();
+    }
 }

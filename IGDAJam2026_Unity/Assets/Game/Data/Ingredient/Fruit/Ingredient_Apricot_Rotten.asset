@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 424df924137ac2e4eb125899c9822ec8, type: 3}
   m_Name: Ingredient_Apricot_Rotten
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
-  Name: Rotten_Apricot
+  Name: Rotten Apricot
   Type: 2
   Colour: 2
   Price: 10

@@ -4,7 +4,9 @@ using System.Collections;
 
 public class DraggableIngredient : DraggableObject
 {
-    [SerializeField] private IngredientData  IngredientData ;
+    [SerializeField] private IngredientData ingredientData;
+    
+    public IngredientData Data => ingredientData;
     
     public event Action<DraggableIngredient,Vector3,IngredientData>  OnDropped;
    
@@ -21,7 +23,7 @@ public class DraggableIngredient : DraggableObject
     {
         base.OnEndDrag(releasePosition);
         
-        OnDropped?.Invoke(this, releasePosition, IngredientData);
+        OnDropped?.Invoke(this, releasePosition, ingredientData);
     }
 
     public void DespawnIngredient()
@@ -52,9 +54,9 @@ public class DraggableIngredient : DraggableObject
         IngredientManager.Instance.DeregisterIngredient(this);
         Destroy(gameObject);
     }
-
     
-    public void Move(Vector3 movement) { // used only by conveyor belt
+    public void Move(Vector3 movement)
+    { // used only by conveyor belt
         rb.MovePosition(transform.position + movement);
     }
 }
