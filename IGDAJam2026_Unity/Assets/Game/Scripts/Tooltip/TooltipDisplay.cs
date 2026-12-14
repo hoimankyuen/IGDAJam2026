@@ -1,0 +1,152 @@
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+
+public class TooltipDisplay : MonoBehaviour
+{
+    [Header("References")] 
+    [SerializeField] private RectTransform canvasRectTransform;
+    
+    [Header("Components")]
+    [SerializeField] private RectTransform rectTransform;
+    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private TMP_Text titleText;
+    [SerializeField] private GameObject titleSpacer;
+    
+    [Space]
+    [SerializeField] private GameObject volumeGroup;
+    
+    [Space]
+    [SerializeField] private GameObject colourGroup;
+    [SerializeField] private TMP_Text colourText;
+
+    [Space]
+    [SerializeField] private GameObject sweeteningGroup;
+    [SerializeField] private TMP_Text sweeteningText;
+    
+    [Space]
+    [SerializeField] private GameObject souringButton;
+    [SerializeField] private TMP_Text souringText;
+
+    [Space]
+    [SerializeField] private GameObject priceGroup;
+    [SerializeField] private TMP_Text priceText;
+    [SerializeField] private GameObject priceSpacer;
+
+    private int _xFlip = 1;
+    private int _yFlip = 1;
+    
+    private Collider2D _lastDetectedCollider;
+    
+    // ======== Unity Messages ========
+    
+    private void Update()
+    {
+        MoveTooltipDisplay();
+        DetectTooltipEnabledObjects();
+    }
+    
+    // ======== Functionalities ========
+
+    private void MoveTooltipDisplay()
+    {
+        Vector2 pointerPosition = PointerInput.Instance.PointerScreenPosition;
+        pointerPosition.x /= canvasRectTransform.localScale.x;
+        pointerPosition.y /= canvasRectTransform.localScale.y;
+        pointerPosition -= new Vector2(canvasRectTransform.rect.width / 2f, canvasRectTransform.rect.height / 2f);
+        
+        if (pointerPosition.x > canvasRectTransform.rect.width / 4f)
+        {
+            _xFlip = -1;
+        }
+        else if (pointerPosition.x < -canvasRectTransform.rect.width / 4f)
+        {
+            _xFlip = 1;
+        }
+        
+        if (pointerPosition.y > canvasRectTransform.rect.height / 4f)
+        {
+            _yFlip = -1;
+        }
+        else if (pointerPosition.y < -canvasRectTransform.rect.height / 4f)
+        {
+            _yFlip = 1;
+        }
+        
+        rectTransform.anchoredPosition = pointerPosition + new Vector2((rectTransform.rect.width / 2f - 50f) * _xFlip, (rectTransform.rect.height / 2f - 50f) * _yFlip);
+
+    }
+    
+    private void DetectTooltipEnabledObjects()
+    {
+        if (_lastDetectedCollider == PointerInput.Instance.PointedCollider)
+            return;
+        
+        _lastDetectedCollider = PointerInput.Instance.PointedCollider;
+
+        if (_lastDetectedCollider == null)
+        {
+            ShowTooltip(false);
+            return;
+        }
+        
+        DraggableIngredient ingredient = _lastDetectedCollider.gameObject.GetComponentInParent<DraggableIngredient>();
+        if (ingredient != null)
+        {
+            PopulateTooltip(ingredient);
+            ShowTooltip(true);
+            return;
+        }
+        
+        JamMachine jamMachine = _lastDetectedCollider.gameObject.GetComponentInParent<JamMachine>();
+        if (jamMachine != null)
+        {
+            PopulateTooltip(jamMachine);
+            ShowTooltip(false);
+            return;
+        }
+        
+        ShowTooltip(false);
+    }
+
+    private void ShowTooltip(bool show)
+    {
+        canvasGroup.DOFade(show ? 1f : 0f, 0.3f);
+    }
+
+    private void PopulateTooltip(DraggableIngredient ingredient)
+    {
+        IngredientData data = ingredient.Data;
+
+        titleText.gameObject.SetActive(true);
+        titleText.text = data.Name;
+        titleSpacer.gameObject.SetActive(true);
+        
+        volumeGroup.gameObject.SetActive(data.Type == IngredientType.Fruit);
+        
+        colourGroup.gameObject.SetActive(data.Colour != IngredientColour.Other);
+        colourText.text = data.Colour switch
+        {
+            IngredientColour.Red => "Red",
+            IngredientColour.Blue => "Blue",
+            IngredientColour.Yellow => "Yellow",
+            _ => "None"
+        };
+        
+        sweeteningGroup.gameObject.SetActive(data.Type == IngredientType.Sweetener);
+        sweeteningText.text = "Is sweetening";
+        
+        souringButton.gameObject.SetActive(data.Type == IngredientType.SouringAgent);
+        souringText.text = "Is souring";
+        
+        priceGroup.gameObject.SetActive(true);
+        priceText.text = data.Price.ToString();
+        priceSpacer.gameObject.SetActive(true);
+
+    }
+
+    private void PopulateTooltip(JamMachine jamMachine)
+    {
+        // TODO
+    }
+}
