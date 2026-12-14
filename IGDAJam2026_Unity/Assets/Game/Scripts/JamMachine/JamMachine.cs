@@ -124,7 +124,9 @@ public class JamMachine : DraggableObject
     //Blending mini game 
     private void StartBlendingIfOn(){
         if(blenderButton.IsOn && !isBlending){
+            blender.SetCovered(true);
             StartBlending();
+
         }
     }
 
@@ -169,6 +171,8 @@ public class JamMachine : DraggableObject
         }
         blenderButton.SetCovered(true);
         StartSimmering();
+
+
     }
 
     
@@ -284,6 +288,8 @@ public class JamMachine : DraggableObject
     //Resting Jam Machine
 
     private void ResetMachine(){
+        blender.SetCovered(false);
+
         isBlending = false ;
         pointerPosition = 0f ;
         blenderDisplay.SetProgress(0f);
