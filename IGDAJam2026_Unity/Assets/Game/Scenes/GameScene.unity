@@ -446,6 +446,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: simmeringFullDuration
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7526214557541512374, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_Name
       value: JamMachine
@@ -808,6 +812,10 @@ PrefabInstance:
     - target: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: simmeringFullDuration
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7526214557541512374, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_Name
