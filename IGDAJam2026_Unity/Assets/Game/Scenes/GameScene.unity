@@ -366,6 +366,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: LowerOverlay
+      value: 
+      objectReference: {fileID: 1487496185}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: UpperOverlay
+      value: 
+      objectReference: {fileID: 1070451969}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: dispenseDuration
       value: 3
       objectReference: {fileID: 0}
@@ -387,6 +395,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5195094013098399279, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
   m_PrefabInstance: {fileID: 388587297}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &484341141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2089060922446592137, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+  m_PrefabInstance: {fileID: 863540735}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +700,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: LowerOverlay
+      value: 
+      objectReference: {fileID: 1195260292}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+      propertyPath: UpperOverlay
+      value: 
+      objectReference: {fileID: 484341141}
+    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: dispenseDuration
       value: 3
       objectReference: {fileID: 0}
@@ -749,6 +776,17 @@ Transform:
   - {fileID: 1723308187}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1070451969 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2089060922446592137, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+  m_PrefabInstance: {fileID: 388587297}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1001 &1100718543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -815,6 +853,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 983268394744040940, guid: 88b9a7246fde59e4d97c08dafd4f673f, type: 3}
   m_PrefabInstance: {fileID: 1100718543}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1195260292 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2038137462550110209, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+  m_PrefabInstance: {fileID: 863540735}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!4 &1287363480 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4887920272014377242, guid: 22849569c4ef200429a7fcfa00dee8ea, type: 3}
@@ -897,6 +946,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 070daf741b6577d439b1a6d75e655fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &1487496185 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2038137462550110209, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
+  m_PrefabInstance: {fileID: 388587297}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1 &1630331621
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,10 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineProgressDisplay blenderDisplay;
     [SerializeField] private JamMachineProgressDisplay simmerDisplay;
     [SerializeField] private JamMachineTemperatureDisplay temperatureDisplay;
+    [SerializeField] private JamMachineOverlay UpperOverlay ;
+    [SerializeField] private JamMachineOverlay LowerOverlay ;
+
+
 
     [Header("Settings")] 
     [SerializeField] private float blendingFullDuration;
@@ -139,6 +143,10 @@ public class JamMachine : DraggableObject
             pointerPosition = Mathf.Clamp01(pointerPosition);
 
             blenderDisplay.SetProgress(pointerPosition);
+
+            if(pointerPosition >= blendingOverPercentage){
+                UpperOverlay.StartBlinking();
+            }
             if(!blenderButton.IsOn){
                 StopBlending();
             }
@@ -164,8 +172,9 @@ public class JamMachine : DraggableObject
         isBlending = false ; 
         if( pointerPosition >= blendingOverPercentage){
             isOverBlended = true ;
+            UpperOverlay.StopBlinking();
         } else if(pointerPosition >= blendingDonePercentage){
-
+            //blender.StartBlinking();
         } else {
 
         }
@@ -220,14 +229,20 @@ public class JamMachine : DraggableObject
         } else if ( freezerButton.IsOn){
             simmeringProgress -=speed * Time.deltaTime ;
         }
+
+        if(simmeringProgress >= simmeringOverPercentage){
+            LowerOverlay.StartBlinking();
+        }
     
        
         if(!heaterButton.IsOn && !freezerButton.IsOn){
 
             if(simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage){
+                LowerOverlay.StopBlinking();
                 StopSimmering();
             } else if (simmeringProgress >= simmeringOverPercentage){
                 isBurnt = true ;
+                LowerOverlay.StopBlinking();
                 StopSimmering();
             } 
         }
