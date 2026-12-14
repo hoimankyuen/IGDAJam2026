@@ -30,8 +30,6 @@ public class JamMachine : DraggableObject
     [Header("Blending Minigame Settings")] 
     [SerializeField] private float baseSpeed = 0.5f;
  
-    
-
     private bool isBlending = false ; 
     private float pointerPosition = 0f ; 
     private float currentSpeed ;
@@ -45,6 +43,7 @@ public class JamMachine : DraggableObject
 
     private bool isSimmering = false ;
     private bool isBurnt = false ;
+    private bool isJamDone = false ;
     private float currentTemperature = 0.5f ; 
     private float simmeringProgress = 0f ; 
 
@@ -54,11 +53,11 @@ public class JamMachine : DraggableObject
     [Header("Dispense Settings")]
     [SerializeField] private Transform dispensePosition;
     [SerializeField] private float dispenseJamRate;
+    [SerializeField] private float dispenseDuration ;
+    private float dispenseTimer = 0f ;
 
-    // private bool isBlending = false ; 
-    // private float pointerPosition = 0f ; 
-    // private int direction = 1; 
-    // private float currentSpeed ;
+
+    
     
     // ======== Unity Messages ========
 
@@ -109,7 +108,10 @@ public class JamMachine : DraggableObject
         base.Update();
 
         BlendingUpdate();
-        DispenseJam();
+        DispensingTimer();
+
+
+
     }
     
     // ======== Blending Minigame ========
@@ -144,6 +146,7 @@ public class JamMachine : DraggableObject
         if(isSimmering){
             Simmering();
         }
+
     }
 
     private void StartBlending(){
@@ -157,9 +160,10 @@ public class JamMachine : DraggableObject
 
         if (!isBlending){ return; }
         isBlending = false ; 
-        if( pointerPosition >= blendingDonePercentage){
-        } else if(pointerPosition >= blendingOverPercentage){
+        if( pointerPosition >= blendingOverPercentage){
             isOverBlended = true ;
+        } else if(pointerPosition >= blendingDonePercentage){
+
         } else {
 
         }
@@ -181,6 +185,7 @@ public class JamMachine : DraggableObject
 
         UpdateTemperature();
         UpdateSimmeringProgress();
+
     }
 
     private void UpdateTemperature(){
@@ -213,16 +218,14 @@ public class JamMachine : DraggableObject
         }
     
        
-        if(!heaterButton.IsOn && !freezerButton){
+        if(!heaterButton.IsOn && !freezerButton.IsOn){
 
             if(simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage){
                 StopSimmering();
             } else if (simmeringProgress >= simmeringOverPercentage){
                 isBurnt = true ;
                 StopSimmering();
-            } else {
-
-            }
+            } 
         }
 
         simmeringProgress = Mathf.Clamp01(simmeringProgress);
@@ -233,7 +236,13 @@ public class JamMachine : DraggableObject
     
     private void StopSimmering()
     {
-        //isSimmering = false;
+        isSimmering = false;
+        isJamDone = true ; 
+
+        heaterButton.SetIsOn(false);
+        freezerButton.SetIsOn(false);
+
+       
     }
     
     // ======== Dispensing ========
@@ -253,5 +262,42 @@ public class JamMachine : DraggableObject
         
         JamManager.Instance.SpawnJam(dispensePosition.position);
         _lastDespenseTime = Time.time;
+    }
+
+    private void DispensingTimer(){
+        if(!isJamDone){ return; }
+        if(!lever.IsOn){ return; }
+        DispenseJam();
+       
+        
+        dispenseTimer += Time.deltaTime ;
+        if(dispenseTimer >= dispenseDuration ){
+            
+            lever.SetIsOn(false);
+            dispenseTimer = 0f;
+            ResetMachine();
+        }
+
+        
+    }
+
+    //Resting Jam Machine
+
+    private void ResetMachine(){
+        isBlending = false ;
+        pointerPosition = 0f ;
+        blenderDisplay.SetProgress(0f);
+        blenderButton.SetCovered(false);
+
+        isSimmering = false ;
+        simmeringProgress = 0f ;
+        currentTemperature = 0.5f;
+        simmeringProgress = 0f ;
+        simmerDisplay.SetProgress(0f);
+        temperatureDisplay.SetValue(0.5f);
+
+        isJamDone = false ; 
+
+        
     }
 }
