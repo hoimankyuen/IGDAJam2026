@@ -33,6 +33,7 @@ public class DraggableIngredient : DraggableObject
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.angularVelocity = 0;
         rb.linearVelocity = Vector2.zero;
+        thisCollider.enabled = false;
         EnableDrag(false);
 
         StartCoroutine(DespawnSequence());

@@ -8,10 +8,13 @@ public class Belt : MonoBehaviour
     [SerializeField] private List<BeltSection> beltSections;
     [SerializeField] private BeltButton beltButton;
 
-    [Header("Components")]
-    [SerializeField] private float objectMovingSpeed;
+    [Header("Components")] 
+    [SerializeField] private float slowMovingSpeed;
+    [SerializeField] private float fastMovingSpeed;
+    [SerializeField] private float spawningDistance;
     
-    private bool _isMoving;
+    private bool _isFast;
+    private float _remainingDistanceToSpawn;
     
     private readonly HashSet<DraggableIngredient> _collidingIngredients = new HashSet<DraggableIngredient>();
     private readonly HashSet<Jam> _collidingJams = new HashSet<Jam>();
@@ -20,7 +23,7 @@ public class Belt : MonoBehaviour
 
     private void Awake()
     {
-        _isMoving = false;
+        _isFast = false;
         StartSectionsMoving(false);
 
         if (beltButton != null)
@@ -41,7 +44,8 @@ public class Belt : MonoBehaviour
 
     private void FixedUpdate()
     {
-        MoveAllCollidingObjects();
+        SpawnIngredientPerDistance();
+        MoveAllCollidingObjects(_isFast);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -78,39 +82,49 @@ public class Belt : MonoBehaviour
 
     private void OnButtonPressed()
     {
-        _isMoving = true;
-        StartSectionsMoving(_isMoving);
+        _isFast = true;
+        StartSectionsMoving(_isFast);
     }
 
     private void OnButtonReleased()
     {
-        _isMoving = false;
-        StartSectionsMoving(_isMoving);
+        _isFast = false;
+        StartSectionsMoving(_isFast);
     }
     
     // ======= Functionalities =======
 
-    private void StartSectionsMoving(bool moving)
+    private void SpawnIngredientPerDistance()
+    {
+        if (_remainingDistanceToSpawn <= 0)
+        {
+            _remainingDistanceToSpawn = spawningDistance;
+            IngredientManager.Instance.SpawnNewIngredient();
+        }
+    }
+    
+    private void StartSectionsMoving(bool isFast)
     {
         foreach (BeltSection beltSection in beltSections)
         {
-            beltSection.StartMoving(moving);
+            beltSection.SetMovingSpeed(isFast ? fastMovingSpeed : slowMovingSpeed);
         }
     }
 
-    private void MoveAllCollidingObjects()
+    private void MoveAllCollidingObjects(bool isFast)
     {
-        if (!_isMoving)
-            return;
-
-        Vector3 movement = Vector3.right * (objectMovingSpeed * Time.fixedDeltaTime);
+        float movement = (isFast ? fastMovingSpeed : slowMovingSpeed) * Time.fixedDeltaTime;
+        _remainingDistanceToSpawn -= movement;
         foreach (DraggableIngredient ingredient in _collidingIngredients)
         {
-            ingredient.Move(movement);
+            if (ingredient.IsBeingDragged)
+                continue;
+            
+            ingredient.Move(Vector3.right * movement);
         }
         foreach (Jam jam in _collidingJams)
         {
-            jam.Move(movement);
+            jam.Move(Vector3.right * movement);
         }
     }
 }

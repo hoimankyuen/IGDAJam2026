@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jam
   rigidBody: {fileID: 2502190321712447961}
+  collider: {fileID: 7102497824765374462}
   initialScale: 0.4
 --- !u!212 &2585855792742879014
 SpriteRenderer:

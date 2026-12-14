@@ -7,10 +7,10 @@ public class BeltSection : MonoBehaviour
     
     [Header("Settings")]
     [SerializeField] private Sprite[] sprites;
-    [SerializeField] private float beltAnimationSpeed;
+    [SerializeField] private float distancePerFrame;
 
-    private bool _isMoving;
-
+    private float _movingSpeed;
+    
     private int _spriteIndex;
     private float _lastFrameTime;
     
@@ -18,7 +18,7 @@ public class BeltSection : MonoBehaviour
 
     private void Awake()
     {
-        SetRandomStartingIndex();
+        SetStartingIndex();
     }
 
     private void Update()
@@ -28,25 +28,24 @@ public class BeltSection : MonoBehaviour
 
     // ======== Functionalities ========
 
-    public void StartMoving(bool moving)
+    public void SetMovingSpeed(float speed)
     {
-        _isMoving = moving;
+        _movingSpeed = speed;
     }
     
     // ======== Appearance ========
 
-    private void SetRandomStartingIndex()
+    private void SetStartingIndex()
     {
-        _spriteIndex = Random.Range(0, sprites.Length);
-        spriteRenderer.sprite = sprites[_spriteIndex];
+        _spriteIndex = 0;
+        spriteRenderer.sprite = sprites[0];
     }
     
     private void AnimateBelt()
     {
-        if (!_isMoving)
-            return;
+        float nextFrameTime = _movingSpeed <= 0 ? float.PositiveInfinity : distancePerFrame / _movingSpeed;
         
-        if (Time.time - _lastFrameTime < 1f / beltAnimationSpeed)
+        if (Time.time - _lastFrameTime < nextFrameTime)
             return;
 
         _spriteIndex++;

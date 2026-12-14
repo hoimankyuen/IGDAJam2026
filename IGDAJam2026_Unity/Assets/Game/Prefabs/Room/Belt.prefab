@@ -58,7 +58,9 @@ MonoBehaviour:
   - {fileID: 7247850353496146257}
   - {fileID: 3257565359713740087}
   beltButton: {fileID: 8299688858065752225}
-  objectMovingSpeed: 1.5
+  slowMovingSpeed: 0.5
+  fastMovingSpeed: 5
+  spawningDistance: 3.2
 --- !u!61 &7546309412378594255
 BoxCollider2D:
   m_ObjectHideFlags: 0

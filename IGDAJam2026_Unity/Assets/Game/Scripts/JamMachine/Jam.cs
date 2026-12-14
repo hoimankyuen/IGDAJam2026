@@ -7,6 +7,7 @@ public class Jam : ManagedPooledObject<JamManager>
 {
     [Header("Components")]
     [SerializeField] private Rigidbody2D rigidBody;
+    [SerializeField] private CircleCollider2D collider;
 
     [Header("Settings")]
     [SerializeField] private float initialScale;
@@ -17,6 +18,7 @@ public class Jam : ManagedPooledObject<JamManager>
     {
         _despawning = false;
         rigidBody.bodyType = RigidbodyType2D.Dynamic;
+        collider.enabled = true;
         transform.localScale = Vector3.one * initialScale;
     }
     
@@ -29,6 +31,7 @@ public class Jam : ManagedPooledObject<JamManager>
         rigidBody.bodyType = RigidbodyType2D.Kinematic;
         rigidBody.angularVelocity = 0;
         rigidBody.linearVelocity = Vector2.zero;
+        collider.enabled = false;
         StartCoroutine(DespawnSequence());
     }
 
