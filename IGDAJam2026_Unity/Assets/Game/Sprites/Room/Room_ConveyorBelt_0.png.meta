@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0f17372126e8cfc44a2c70178b60c002
+guid: c16221a8a425d114789f2458758c2090
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1615616456115199285
-    second: Scene_Belt_1_0
+      213: -2088083502688795828
+    second: Room_ConveyorBelt_0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Scene_Belt_1_0
+      name: Room_ConveyorBelt_0_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bc26aff946d2499e0800000000000000
-      internalID: -1615616456115199285
+      spriteID: c4381e01e13a503e0800000000000000
+      internalID: -2088083502688795828
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Scene_Belt_1_0: -1615616456115199285
+      Room_ConveyorBelt_0_0: -2088083502688795828
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
