@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: IngredientData
       value: 
       objectReference: {fileID: 11400000, guid: 21f4cc8ee066b26458022e7d3312e84f, type: 2}
+    - target: {fileID: 1258998200165273707, guid: 0698d3e10a158074f8b626ebdcb31238, type: 3}
+      propertyPath: ingredientData
+      value: 
+      objectReference: {fileID: 11400000, guid: 21f4cc8ee066b26458022e7d3312e84f, type: 2}
+    - target: {fileID: 1258998200165273707, guid: 0698d3e10a158074f8b626ebdcb31238, type: 3}
+      propertyPath: IngredientData2
+      value: 
+      objectReference: {fileID: 11400000, guid: 21f4cc8ee066b26458022e7d3312e84f, type: 2}
     - target: {fileID: 3757044660430820021, guid: 0698d3e10a158074f8b626ebdcb31238, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -94,7 +102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7274422254156950579, guid: 0698d3e10a158074f8b626ebdcb31238, type: 3}
       propertyPath: m_Name
-      value: Ingredient_AlgeaBlock Variant
+      value: Ingredient_TomatoRotten
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
