@@ -16,5 +16,5 @@ MonoBehaviour:
   Type: 3
   Colour: 0
   Price: 10
-  Sprite: {fileID: 0}
-  Prefab: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: 4faa1490360f862478efc8a55075c5ba, type: 3}
+  Prefab: {fileID: 467080385942161282, guid: b65aea157a081bd4bb1af9d41fad5d88, type: 3}

@@ -4,26 +4,35 @@ using MoonlightTools.GeneralTools;
 
 public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
 {
-    [SerializeField] private List<IngredientDropTarget> AllIngredientDropTargets =  new List<IngredientDropTarget>();
-    private List<DraggableIngredient> AllIngredients = new List<DraggableIngredient>();
+    private readonly List<IngredientDropTarget> _ingredientDropTargets =  new List<IngredientDropTarget>();
+    private readonly List<DraggableIngredient> _ingredients = new List<DraggableIngredient>();
 
-    private void Start()
+    protected override void Awake()
     {
+        base.Awake();
+        
         DraggableIngredient.OnIngredientSpawned += RegisterIngredient;
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        
+        DraggableIngredient.OnIngredientSpawned -= RegisterIngredient;
     }
    
     public void RegisterIngredient(DraggableIngredient ingredient){
-        AllIngredients.Add(ingredient);
+        _ingredients.Add(ingredient);
         ingredient.OnDropped += HandleIngredientDropped ;
     }
 
     public void RegisterDropTarget(IngredientDropTarget target){
-        AllIngredientDropTargets.Add(target);
+        _ingredientDropTargets.Add(target);
     }
 
     private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
         IngredientDropTarget landedIn = null;
-        foreach(IngredientDropTarget target in AllIngredientDropTargets){
+        foreach(IngredientDropTarget target in _ingredientDropTargets){
             bool isInside = target.IsPointAboveTarget(releasePoint);
             if(isInside){
                 landedIn = target;

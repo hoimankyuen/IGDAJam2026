@@ -14,6 +14,7 @@ public class DraggableIngredient : DraggableObject
     protected override void Start()
     {
         base.Start();
+        
         OnIngredientSpawned?.Invoke(this);
     }
     

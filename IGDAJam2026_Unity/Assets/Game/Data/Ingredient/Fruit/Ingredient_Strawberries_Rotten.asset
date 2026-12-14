@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   Name: Rotten Strawberries
   Type: 2
-  Colour: 3
+  Colour: 0
   Price: 10
-  Sprite: {fileID: 0}
-  Prefab: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: c2a8f0dac1b77ba4fa80f06170c7ad75, type: 3}
+  Prefab: {fileID: 6321092127609897558, guid: 8da130099f2abcc459dbabd78eebe9dd, type: 3}
