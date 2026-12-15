@@ -16,6 +16,9 @@ MonoBehaviour:
   - Girl, you look TOO cute. Like, actually, STOPP.
   - "So Marty wants Blueberry Jam again.\r\nI\u2019m like \u2018Babes, you had it yesterday.\u2019"
   - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?"
+  SatisfiedResponse: Thanks, babes!
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this???
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

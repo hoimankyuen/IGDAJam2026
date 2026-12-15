@@ -15,6 +15,9 @@ MonoBehaviour:
   Dialogue:
   - "I don\u2019t have DSA. What the hell? "
   - "Give me my Blueberry Jam or I\u2019ll fucking strangle you. "
+  SatisfiedResponse: uhhhgn that's good, oh
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

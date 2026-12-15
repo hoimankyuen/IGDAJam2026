@@ -7,6 +7,9 @@ public class RequestData : ScriptableObject
 {
     [TextArea, Tooltip("Show accent using <accent></accent>")]
     public List<string> Dialogue;
+    public string SatisfiedResponse = "...";
+    public string HotResponse = "OWWW! That's hot!";
+    public string DissatisfiedResponse = "What is this trash?";
     public IngredientColour IngredientColour;
     public bool RequireSouringAgent = true;
     public bool RequireSweetener = true;

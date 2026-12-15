@@ -16,6 +16,9 @@ MonoBehaviour:
   - "I\u2019ve got to get Marty some Strawberry Jam. "
   - "He's so skinny it\u2019s honestly creeping me out."
   - "Something\u2019s wrong with him."
+  SatisfiedResponse: Take care, hun.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 0
   RequireSouringAgent: 1
   RequireSweetener: 1

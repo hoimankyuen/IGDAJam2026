@@ -16,6 +16,9 @@ MonoBehaviour:
   - "Did you see the news?\r\nI don\u2019t know. My dad says DSA is made up. "
   - "I left Marty at home. He\u2019ll be fine."
   - "Can I get some Blueberry Jam? You know Marty. He\u2019s the Blueberry boy, haha."
+  SatisfiedResponse: Marty will love it!
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

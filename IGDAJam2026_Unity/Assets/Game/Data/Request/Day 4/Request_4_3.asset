@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
   - "Straaaaawberrrryyyyyy\u2026"
+  SatisfiedResponse: '*stuffs face in jam*'
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 0
   RequireSouringAgent: 1
   RequireSweetener: 1

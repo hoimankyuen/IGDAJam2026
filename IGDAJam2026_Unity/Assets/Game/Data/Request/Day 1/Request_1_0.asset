@@ -15,6 +15,9 @@ MonoBehaviour:
   Dialogue:
   - My customers want Blueberry jam.
   - Use the good stuff.
+  SatisfiedResponse: Ok.
+  HotResponse: That's hot. You burnt my hands.
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

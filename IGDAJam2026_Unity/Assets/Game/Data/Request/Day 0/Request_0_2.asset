@@ -15,6 +15,9 @@ MonoBehaviour:
   Dialogue:
   - "I\u2019m all about that Apricot Jam. "
   - "You use actual apricots, right? I\u2019m not about those sketchy ingredients..."
+  SatisfiedResponse: Nice.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

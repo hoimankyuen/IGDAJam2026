@@ -16,6 +16,9 @@ MonoBehaviour:
   - 'Give me Blueberry. '
   - "You don\u2019t give me good product. You are disappointing my customer. "
   - 'I know where you live. '
+  SatisfiedResponse: Fine.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

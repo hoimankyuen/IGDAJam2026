@@ -16,6 +16,9 @@ MonoBehaviour:
   - I want the Apricot. Give it to me. I need it.
   - "I know you\u2019re poisoning me, You all want to kill me."
   - "You\u2019re all selfish. That\u2019s why this world\u2019s gone down the drain. You want to make money off me."
+  SatisfiedResponse: '*gorges on jam*'
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1
