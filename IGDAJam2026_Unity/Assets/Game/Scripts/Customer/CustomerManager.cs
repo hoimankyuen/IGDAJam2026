@@ -191,6 +191,7 @@ public class CustomerManager : MonoBehaviour
         } else
         {
             response.Add(request.SatisfiedResponse);
+            CreditManager.Instance.ReceiveCredits(50);
         }
 
         speechManager.ShowSpeech(response);
