@@ -137,6 +137,7 @@ public class JamMachine : DraggableObject
         jamIngredients.Add(data);
         blender.SetFilled(true);
         DetermineCurrentColour();
+        CreditManager.Instance.ConsumeCredits((int)data.Price);
     }
 
     private void DetermineCurrentColour()

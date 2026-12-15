@@ -2561,6 +2561,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2733205543892217530, guid: 47f14dcf7a9ebf04b9eba4b578aa44ba, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 1391165462}
+    - target: {fileID: 2733205543892217530, guid: 47f14dcf7a9ebf04b9eba4b578aa44ba, type: 3}
+      propertyPath: creditManager
+      value: 
+      objectReference: {fileID: 392559347}
+    - target: {fileID: 2733205543892217530, guid: 47f14dcf7a9ebf04b9eba4b578aa44ba, type: 3}
+      propertyPath: customerManager
+      value: 
+      objectReference: {fileID: 1100718545}
     - target: {fileID: 4690295640516791590, guid: 47f14dcf7a9ebf04b9eba4b578aa44ba, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

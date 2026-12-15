@@ -82,6 +82,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         while (!creditManager.NoEnoughCredits && !customerManager.NoMoreCustomersInQueue)
         {
             TimeElapsed += Time.deltaTime;
+            TimeElapsedChanged?.Invoke();
             yield return null;
         }
         _isPauseAllowed = false;
