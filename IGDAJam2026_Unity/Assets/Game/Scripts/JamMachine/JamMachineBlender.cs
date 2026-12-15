@@ -7,13 +7,19 @@ public class JamMachineBlender : IngredientDropTarget
     
     [Header("Components")]
     [SerializeField] private SpriteRenderer coverSpriteRenderer;
-    
-    [Space]
+    [SerializeField] private SpriteRenderer bodySpriteRenderer;
+
+    [Header("Settings")]
+    [SerializeField] private Sprite emptySprite;
+    [SerializeField] private Sprite filledSprite;
     [SerializeField] private bool defaultIsCovered;
+    [SerializeField] private bool defaultIsFilled;
 
     public JamMachine JamMachine { get; private set; }
 
     public bool IsCovered { get; private set; }
+    
+    public bool IsFilled { get; private set; }
     
     // ======== Unity Message ========
 
@@ -27,6 +33,7 @@ public class JamMachineBlender : IngredientDropTarget
     private void RefreshAppearance()
     {
         coverSpriteRenderer.enabled = IsCovered;
+        bodySpriteRenderer.sprite = IsFilled ? filledSprite : emptySprite;
     }
     
     // ======== Functionalities ========
@@ -34,6 +41,13 @@ public class JamMachineBlender : IngredientDropTarget
     public void SetToDefault()
     {
         IsCovered = defaultIsCovered;
+        IsFilled = defaultIsFilled;
+        RefreshAppearance();
+    }
+
+    public void SetFilled(bool filled)
+    {
+        IsFilled = filled;
         RefreshAppearance();
     }
     
@@ -42,7 +56,6 @@ public class JamMachineBlender : IngredientDropTarget
         IsCovered = covered;
         RefreshAppearance();
     }
-
 
     public override void IngredientReceived(DraggableIngredient ingredient ){
         jamMachine.AddIngredient(ingredient.Data);

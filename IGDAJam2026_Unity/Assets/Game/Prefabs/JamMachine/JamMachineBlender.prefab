@@ -47,10 +47,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98debde9414349e4186813af935d6bd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JamMachineBlender
-  TargetCollider: {fileID: 0}
   jamMachine: {fileID: 0}
   coverSpriteRenderer: {fileID: 4724135150485125663}
+  bodySpriteRenderer: {fileID: 902928718760294868}
+  emptySprite: {fileID: 21300000, guid: 2a89ccd49d0dc1f48b72b7bb2cf74a7f, type: 3}
+  filledSprite: {fileID: 21300000, guid: 7a9e3ef7ecd93ac4db7100ef706bfcd0, type: 3}
   defaultIsCovered: 0
+  defaultIsFilled: 0
 --- !u!212 &902928718760294868
 SpriteRenderer:
   serializedVersion: 3

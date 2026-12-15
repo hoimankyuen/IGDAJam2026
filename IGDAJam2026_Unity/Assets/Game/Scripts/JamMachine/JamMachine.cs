@@ -128,6 +128,7 @@ public class JamMachine : DraggableObject
 
     public void AddIngredient(IngredientData data){
         jamIngredients.Add(data);
+        blender.SetFilled(true);
         DetermineCurrentColour();
     }
 
@@ -140,7 +141,7 @@ public class JamMachine : DraggableObject
         
         foreach (IngredientData ingredient in jamIngredients)
         {
-            if (ingredient.Colour != IngredientColour.Other)
+            if (ingredient.Colour != IngredientColour.None)
             {
                 CurrentIngredientColour = CurrentIngredientColour == IngredientColour.None ? ingredient.Colour : IngredientColour.Other;
             }
