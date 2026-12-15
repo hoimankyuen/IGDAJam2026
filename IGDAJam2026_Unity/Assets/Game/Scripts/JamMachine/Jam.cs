@@ -1,5 +1,4 @@
 using System.Collections;
-using DG.Tweening;
 using MoonlightTools.GeneralTools;
 using UnityEngine;
 
@@ -11,8 +10,14 @@ public class Jam : ManagedPooledObject<JamManager>
 
     [Header("Settings")]
     [SerializeField] private float initialScale;
-
+    
+    public bool IsHot { get; private set; }
+    public bool IsCompleted { get; private set; }
+    public IngredientColour Colour { get; private set; }
+    
     private bool _despawning;
+    
+    // ======== Spawning & Despawning ========
     
     public void Setup()
     {
@@ -48,6 +53,8 @@ public class Jam : ManagedPooledObject<JamManager>
 
         _manager.DespawnJam(this);
     }
+    
+    // ======== Movement ========
     
     public void Move(Vector3 movement)  // used only by conveyor belt
     {

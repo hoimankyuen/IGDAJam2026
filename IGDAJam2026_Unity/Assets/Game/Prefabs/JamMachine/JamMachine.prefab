@@ -511,6 +511,8 @@ MonoBehaviour:
   blenderDisplay: {fileID: 8745773586154291283}
   simmerDisplay: {fileID: 2527212452794091399}
   temperatureDisplay: {fileID: 3480567197846958438}
+  UpperOverlay: {fileID: 0}
+  LowerOverlay: {fileID: 0}
   blendingFullDuration: 5
   blendingDonePercentage: 0.65
   blendingOverPercentage: 0.9
@@ -521,8 +523,8 @@ MonoBehaviour:
   coolPercentage: 0.33
   baseSpeed: 0.5
   dispensePosition: {fileID: 4481736413346313534}
-  dispenseJamRate: 10
-  dispenseDuration: 0
+  dispenseJamRate: 15
+  dispenseDuration: 3
 --- !u!61 &8342867975411071480
 BoxCollider2D:
   m_ObjectHideFlags: 0

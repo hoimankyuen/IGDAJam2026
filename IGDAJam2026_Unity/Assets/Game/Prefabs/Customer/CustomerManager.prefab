@@ -56,6 +56,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a51dc049c1f5ca148b45033d74f6276e, type: 2}
   maxCustomerInQueue: 3
   shuffleCustomerRequests: 0
+  jamCheckDelay: 2
+  requiredJams: 35
+  requiredCorrectJams: 25
 --- !u!1 &3800561753189682321
 GameObject:
   m_ObjectHideFlags: 0

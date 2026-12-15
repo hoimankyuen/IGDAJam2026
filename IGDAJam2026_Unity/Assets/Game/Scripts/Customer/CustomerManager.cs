@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using MoonlightTools.MathTools;
 using UnityEngine;
@@ -13,18 +15,41 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] List<RequestDataPerDay> requestDataPerDays = new List<RequestDataPerDay>();
     [SerializeField] private int maxCustomerInQueue;
     [SerializeField] private bool shuffleCustomerRequests;
+
+    [Space] // can move these to customer later if we want per customer behaviour
+    [SerializeField] private float jamCheckDelay;
+    [SerializeField] private int requiredJams;
+    [SerializeField] private int requiredCorrectJams;
     
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
     private SpeechManager _speechManager;
     private int indexForTesting;
+
+    private Coroutine _jamCheckCoroutine;
     
     // ======== Unity Events ========
 
+    private void Awake()
+    {
+        if (hand != null)
+        {
+            hand.JamCollected += OnJamCollected;
+        }
+    }
+    
     private void Start()
     {
         _speechManager = GetComponentInChildren<SpeechManager>();
         SetupRequestData(0);
+    }
+
+    private void OnDestroy()
+    {
+        if (hand != null)
+        {
+            hand.JamCollected -= OnJamCollected;
+        }
     }
 
     private void Update()
@@ -84,6 +109,9 @@ public class CustomerManager : MonoBehaviour
             customer.MoveForward();
         }
     }
+    
+    // ======== Hands ========
+
 
     public void ShowHand()
     {
@@ -94,7 +122,38 @@ public class CustomerManager : MonoBehaviour
     {
         hand.Hide();
     }
+    
+    // ======== Jam Detection ========
+    
+    private void OnJamCollected()
+    {
+        if (hand.CollectedJams.Count >= requiredJams)
+        {
+            if (_jamCheckCoroutine != null)
+                return;
 
+            _jamCheckCoroutine = StartCoroutine(JamCheckSequence());
+        }
+        else
+        {
+            if (_jamCheckCoroutine == null)
+                return;
+            
+            StopCoroutine(_jamCheckCoroutine);
+            _jamCheckCoroutine = null;
+        }
+    }
+
+    private IEnumerator JamCheckSequence()
+    {
+        yield return new WaitForSeconds(jamCheckDelay);
+        
+        ExitFirstCustomer();
+        _jamCheckCoroutine = null;
+    }
+
+    // ======== Speech ========
+    
     public void ShowSpeech(List<string> speech)
     {
         _speechManager.ShowSpeech(speech);
@@ -104,4 +163,5 @@ public class CustomerManager : MonoBehaviour
     {
         _speechManager.HideSpeech();
     }
+    
 }
