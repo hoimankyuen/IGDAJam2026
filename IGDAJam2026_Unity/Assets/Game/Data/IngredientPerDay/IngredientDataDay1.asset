@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientDataPerDay
   IngredientDatas:
   - Value: {fileID: 11400000, guid: 31ebcce6b0a6dfb4ca6a844b57d314cc, type: 2}
-    Weight: 0.5
+    Weight: 1
   - Value: {fileID: 11400000, guid: 634fe89199d006747a080255f73d15ab, type: 2}
-    Weight: 0.5
+    Weight: 1
   - Value: {fileID: 11400000, guid: e0ed62afed30ed54c8f2a06e0fc2922b, type: 2}
-    Weight: 0.5
+    Weight: 1
   - Value: {fileID: 11400000, guid: 79ce48c2861b9cf48a6970a38309cf6a, type: 2}
     Weight: 1
   - Value: {fileID: 11400000, guid: 6acd5771fcb7c364cbc0082b665abf37, type: 2}
-    Weight: 0.5
+    Weight: 1
   - Value: {fileID: 11400000, guid: ce268c083957a194db51cc84103cd111, type: 2}
     Weight: 1
   - Value: {fileID: 11400000, guid: e61f903174f98d142ae3ffc1062100c7, type: 2}
@@ -40,14 +40,14 @@ MonoBehaviour:
   - Value: {fileID: 11400000, guid: b1ec09c01fe6d924a99cc975cc825a50, type: 2}
     Weight: 3
   - Value: {fileID: 11400000, guid: 21f4cc8ee066b26458022e7d3312e84f, type: 2}
-    Weight: 0.3
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 792fdc05a5b4c5847bed1e509d831643, type: 2}
-    Weight: 0.3
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 7b0a0b506637db445a4f25aff6ef2549, type: 2}
-    Weight: 0.3
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: f3f68310b56fff5459cf2298918e7d17, type: 2}
-    Weight: 0.3
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: d3ab90ab5664b3c45a1cc67a549060da, type: 2}
-    Weight: 0.3
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 2137790886ccdf14394f0974bf599cae, type: 2}
-    Weight: 0.3
+    Weight: 0.5

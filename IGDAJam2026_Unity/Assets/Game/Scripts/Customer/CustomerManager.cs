@@ -185,7 +185,7 @@ public class CustomerManager : MonoBehaviour
             response.Add(request.HotResponse);
             
         }
-        else if (lastJam.IsOverBlended || lastJam.IsBurnt || !lastJam.IsCompleted)
+        else if (lastJam.IsOverBlended || lastJam.IsBurnt || !lastJam.IsCompleted || lastJam.Colour != request.IngredientColour)
         {
             response.Add(request.DissatisfiedResponse);
         } else
