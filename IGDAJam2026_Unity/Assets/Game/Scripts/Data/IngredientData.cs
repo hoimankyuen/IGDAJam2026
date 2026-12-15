@@ -5,7 +5,8 @@ public enum IngredientColour
     Red,
     Blue,
     Yellow,
-    Other
+    Other,
+    None
 }
 
 public enum IngredientType

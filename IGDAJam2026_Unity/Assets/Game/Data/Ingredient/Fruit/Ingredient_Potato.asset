@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   Name: Potato
   Type: 2
-  Colour: 3
+  Colour: 4
   Price: 10
   Sprite: {fileID: 21300000, guid: bd3baa688cfeced4494f37be1cb9b0cd, type: 3}
   Prefab: {fileID: 1402426071912868196, guid: ce2b5862a2df0c04d9794485bd0c5ba7, type: 3}

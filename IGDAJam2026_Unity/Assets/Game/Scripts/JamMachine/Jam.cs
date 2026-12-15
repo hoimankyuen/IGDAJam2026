@@ -7,24 +7,47 @@ public class Jam : ManagedPooledObject<JamManager>
     [Header("Components")]
     [SerializeField] private Rigidbody2D rigidBody;
     [SerializeField] private CircleCollider2D collider;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Settings")]
     [SerializeField] private float initialScale;
+    [SerializeField] private Color redColour;
+    [SerializeField] private Color blueColour;
+    [SerializeField] private Color yellowColour;
+    [SerializeField] private Color mixedColour;
+    [SerializeField] private Color burntColour;
     
     public bool IsHot { get; private set; }
     public bool IsCompleted { get; private set; }
+    public bool IsOverBlended { get; private set; }
+    public bool IsBurnt { get; private set; }
     public IngredientColour Colour { get; private set; }
     
     private bool _despawning;
     
     // ======== Spawning & Despawning ========
     
-    public void Setup()
+    public void Setup(bool isHot, bool isCompleted, bool isOverBlended, bool isBurnt, IngredientColour colour)
     {
         _despawning = false;
         rigidBody.bodyType = RigidbodyType2D.Dynamic;
         collider.enabled = true;
         transform.localScale = Vector3.one * initialScale;
+        
+        IsHot = isHot;
+        IsCompleted = isCompleted;
+        IsOverBlended = isOverBlended;
+        IsBurnt = isBurnt;
+        Colour = colour;
+
+        spriteRenderer.color = !IsBurnt ? burntColour : Colour switch
+            {
+                IngredientColour.Red => redColour,
+                IngredientColour.Blue => blueColour,
+                IngredientColour.Yellow => yellowColour,
+                IngredientColour.Other => mixedColour,
+                _ => mixedColour
+            };
     }
     
     public void DespawnJam()

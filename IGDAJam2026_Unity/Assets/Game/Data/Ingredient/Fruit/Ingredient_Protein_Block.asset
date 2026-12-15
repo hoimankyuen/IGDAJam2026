@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
   Name: Protein Block
   Type: 2
-  Colour: 3
+  Colour: 4
   Price: 10
   Sprite: {fileID: 21300000, guid: efe3e910d6402f247a9a5e56400d85bd, type: 3}
   Prefab: {fileID: 4271318203372458099, guid: 314b6171700d5144998b86c7448bed9c, type: 3}

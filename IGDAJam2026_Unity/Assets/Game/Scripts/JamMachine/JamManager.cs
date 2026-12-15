@@ -20,15 +20,14 @@ public class JamManager : MonoBehaviourSingleton<JamManager>
     
     // ======== Functionalities ========
 
-    public Jam SpawnJam(Vector3 position)
+    public void SpawnJam(Vector3 position, bool isHot, bool isCompleted, bool isOverBlended, bool isBurnt, IngredientColour colour)
     {
         Jam jam = _jamPool.Spawn(position);
         Vector3 localPosition = jam.transform.localPosition;
         localPosition.z = 0;
         localPosition.x += Random.Range(-0.005f, 0.005f);
         jam.transform.localPosition = localPosition;
-        jam.Setup();
-        return jam;
+        jam.Setup(isHot, isCompleted, isOverBlended, isBurnt, colour);
     }
 
     public void DespawnJam(Jam jam)

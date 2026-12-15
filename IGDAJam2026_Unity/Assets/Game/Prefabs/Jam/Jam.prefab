@@ -49,7 +49,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Jam
   rigidBody: {fileID: 2502190321712447961}
   collider: {fileID: 7102497824765374462}
+  spriteRenderer: {fileID: 2585855792742879014}
   initialScale: 0.4
+  redColour: {r: 0.6784314, g: 0.3647059, b: 0.3529412, a: 1}
+  blueColour: {r: 0.26666668, g: 0.48627454, b: 0.6627451, a: 1}
+  yellowColour: {r: 0.6666667, g: 0.4666667, b: 0.30980393, a: 1}
+  mixedColour: {r: 0.3490566, g: 0.28601453, b: 0.23544855, a: 1}
+  burntColour: {r: 0.23137257, g: 0.2509804, b: 0.33333334, a: 1}
 --- !u!212 &2585855792742879014
 SpriteRenderer:
   serializedVersion: 3
