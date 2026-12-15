@@ -1,4 +1,5 @@
 using UnityEngine;
+using  System.Collections.Generic;
 
 public class JamMachine : DraggableObject
 {
@@ -61,6 +62,9 @@ public class JamMachine : DraggableObject
     private float dispenseTimer = 0f ;
 
 
+    private List<IngredientData> jamIngredients = new List<IngredientData>();
+
+
     
     
     // ======== Unity Messages ========
@@ -117,6 +121,13 @@ public class JamMachine : DraggableObject
 
 
     }
+
+    //Jam ingredients 
+
+    public void AddIngredient(IngredientData data){
+        jamIngredients.Add(data);
+
+    }
     
     // ======== Blending Minigame ========
 
@@ -136,7 +147,8 @@ public class JamMachine : DraggableObject
 
     private void BlendingUpdate()
     {
-        
+
+
         if(isBlending){
 
             pointerPosition = pointerPosition + ( currentSpeed * Time.deltaTime);
@@ -160,10 +172,13 @@ public class JamMachine : DraggableObject
     }
 
     private void StartBlending(){
-
         isBlending = true ;
         pointerPosition = 0f; 
         currentSpeed = baseSpeed ;
+        foreach (IngredientData data in jamIngredients){
+            Debug.Log($"Blending: {data.name}");
+        }
+
     }
 
     private void StopBlending(){
@@ -284,6 +299,10 @@ public class JamMachine : DraggableObject
     }
 
     private void DispensingTimer(){
+        if(jamIngredients.Count == 0){ 
+            ResetMachine();
+            return; 
+        }
         if(!isJamDone){ return; }
         if(!lever.IsOn){ return; }
         DispenseJam();
@@ -309,6 +328,7 @@ public class JamMachine : DraggableObject
         pointerPosition = 0f ;
         blenderDisplay.SetProgress(0f);
         blenderButton.SetCovered(false);
+        blenderButton.SetIsOn(false);
 
         isSimmering = false ;
         simmeringProgress = 0f ;
@@ -316,8 +336,10 @@ public class JamMachine : DraggableObject
         simmeringProgress = 0f ;
         simmerDisplay.SetProgress(0f);
         temperatureDisplay.SetValue(0.5f);
+        
 
         isJamDone = false ; 
+        jamIngredients.Clear();
 
         
     }
