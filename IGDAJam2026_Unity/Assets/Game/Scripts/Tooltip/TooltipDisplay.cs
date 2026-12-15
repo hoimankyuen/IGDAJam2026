@@ -147,6 +147,30 @@ public class TooltipDisplay : MonoBehaviour
 
     private void PopulateTooltip(JamMachine jamMachine)
     {
-        // TODO
+        titleText.gameObject.SetActive(true);
+        titleText.text = "Jam in progress";
+        titleSpacer.gameObject.SetActive(true);
+        
+        volumeGroup.gameObject.SetActive(jamMachine.CurrentHasVolume);
+        
+        colourGroup.gameObject.SetActive(jamMachine.CurrentIngredientColour != IngredientColour.None);
+        colourText.text = jamMachine.CurrentIngredientColour switch
+        {
+            IngredientColour.Red => "Red",
+            IngredientColour.Blue => "Blue",
+            IngredientColour.Yellow => "Yellow",
+            IngredientColour.Other => "Mixed",
+            _ => "None"
+        };
+        
+        sweeteningGroup.gameObject.SetActive(jamMachine.CurrentHasSweetening);
+        sweeteningText.text = "Has sweetening";
+        
+        souringButton.gameObject.SetActive(jamMachine.CurrentHasSouring);
+        souringText.text = "Has souring";
+        
+        priceGroup.gameObject.SetActive(false);
+        priceText.text = "0";
+        priceSpacer.gameObject.SetActive(false);
     }
 }
