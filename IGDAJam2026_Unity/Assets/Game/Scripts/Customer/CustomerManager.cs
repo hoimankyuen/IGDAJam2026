@@ -27,7 +27,6 @@ public class CustomerManager : MonoBehaviour
     
     public bool NoMoreCustomersInQueue { get; private set; }
     
-    private SpeechManager _speechManager;
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
     private bool _customerEntering;
@@ -184,12 +183,11 @@ public class CustomerManager : MonoBehaviour
     
     public void ShowSpeech(List<string> speech)
     {
-        _speechManager.ShowSpeech(speech);
+        speechManager.ShowSpeech(speech);
     }
 
     public void HideSpeech()
     {
-        _speechManager.HideSpeech();
+        speechManager.HideSpeech();
     }
-    
 }

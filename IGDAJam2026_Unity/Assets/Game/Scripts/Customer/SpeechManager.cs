@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
@@ -26,8 +27,15 @@ public class SpeechManager : MonoBehaviour
         }
 
         AnimateSpeech(speech);
+        //StartCoroutine(DelayedAnimateSpeech(speech));
     }
 
+    private IEnumerator DelayedAnimateSpeech(List<string> speech)
+    {
+        yield return null;
+        AnimateSpeech(speech);
+    }
+    
     private void AnimateSpeech(List<string> speech)
     {
         if (_sequence != null) _sequence.Kill();
@@ -40,17 +48,14 @@ public class SpeechManager : MonoBehaviour
             Sequence show = DOTween.Sequence();
 
             TextMeshProUGUI text = bubble.GetComponentInChildren<TextMeshProUGUI>();
-            Image[] imgs = bubble.GetComponentsInChildren<Image>();
+            CanvasGroup canvasGroup = bubble.GetComponent<CanvasGroup>();
             RectTransform rectTransform = bubble.GetComponent<RectTransform>();
 
             bubble.gameObject.SetActive(true);
             bubble.localPosition = new Vector3(0f, -rectTransform.rect.height / 2f * usedBubbles.Count, 0f);
             
             show.Insert(0, text.DOFade(1, 0.2f).From(0f));
-            foreach (Image img in imgs)
-            {
-                show.Insert(0, img.DOFade(1, 0.2f).From(0f));
-            }
+            show.Insert(0, canvasGroup.DOFade(1, 0.2f).From(0f));
             show.Insert(0, bubble.DOScale(1.1f, 0.2f)
                 .SetEase(Ease.InOutSine).SetLoops(2, LoopType.Yoyo));
 

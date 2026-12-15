@@ -49,9 +49,6 @@ public class PointerInput : MonoBehaviour
         if(Pointer.current == null ){
             return;
         }
-
-        if (EventSystem.current.IsPointerOverGameObject())
-            return;
         
         PointerScreenPosition = Pointer.current.position.ReadValue();
         Vector3 WorldPointerPos = mainCamera.ScreenToWorldPoint(PointerScreenPosition);
@@ -61,7 +58,7 @@ public class PointerInput : MonoBehaviour
         PointedCollider = colliderArray2D.Length == 0 ? null : colliderArray2D[0];
         IsPointerDown = Pointer.current.press.isPressed;
 
-        if(Pointer.current.press.wasPressedThisFrame){
+        if(!EventSystem.current.IsPointerOverGameObject() && Pointer.current.press.wasPressedThisFrame){
             OnPointerDown?.Invoke();
         }
 
