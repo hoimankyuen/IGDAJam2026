@@ -15,6 +15,6 @@ MonoBehaviour:
   Name: Algea Block
   Type: 2
   Colour: 4
-  Price: 10
+  Price: 2
   Sprite: {fileID: 21300000, guid: 402b485e295ca2a4c8958bd40445a0c5, type: 3}
   Prefab: {fileID: 7845092679945899835, guid: 12e2bcee8169b024bb38330f19730a6e, type: 3}

@@ -15,6 +15,6 @@ MonoBehaviour:
   Name: Strawberries
   Type: 2
   Colour: 0
-  Price: 10
+  Price: 20
   Sprite: {fileID: 21300000, guid: 143fe9c82a890054585eb0427bcd8470, type: 3}
   Prefab: {fileID: 5999944406976831428, guid: f6d5ec17bed78f64c8dadacd4f9158b4, type: 3}
