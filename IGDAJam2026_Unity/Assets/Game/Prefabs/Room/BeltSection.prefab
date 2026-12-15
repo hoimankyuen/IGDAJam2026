@@ -47,10 +47,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeltSection
   spriteRenderer: {fileID: 4772596648621506706}
   sprites:
-  - {fileID: 21300000, guid: 1ffcdadcb2ebbda468febcca96b20e29, type: 3}
-  - {fileID: 21300000, guid: 0f17372126e8cfc44a2c70178b60c002, type: 3}
-  - {fileID: 21300000, guid: 5813bce03b1a7f14894ecb05f46ec525, type: 3}
-  - {fileID: 21300000, guid: 171c7a3a171c6d543848d91502dbacf9, type: 3}
+  - {fileID: 21300000, guid: c16221a8a425d114789f2458758c2090, type: 3}
+  - {fileID: 21300000, guid: 435ba5518a734d14281b4b28dd165836, type: 3}
+  - {fileID: 21300000, guid: ec6aa3c66ec88f8469f256f34861c495, type: 3}
+  - {fileID: 21300000, guid: 99392226dd8d241479332bd94fb5acbc, type: 3}
   distancePerFrame: 0.11
 --- !u!212 &4772596648621506706
 SpriteRenderer:
@@ -101,12 +101,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 2
-  m_Sprite: {fileID: 21300000, guid: 1ffcdadcb2ebbda468febcca96b20e29, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c16221a8a425d114789f2458758c2090, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 24, y: 10.8}
+  m_Size: {x: 3.9, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

@@ -40,22 +40,23 @@ public class SpeechManager : MonoBehaviour
             Sequence show = DOTween.Sequence();
 
             TextMeshProUGUI text = bubble.GetComponentInChildren<TextMeshProUGUI>();
-            Image img = bubble.GetComponentInChildren<Image>();
-            RectTransform imgRect = img.GetComponent<RectTransform>();
+            Image[] imgs = bubble.GetComponentsInChildren<Image>();
+            RectTransform rectTransform = bubble.GetComponent<RectTransform>();
 
             bubble.gameObject.SetActive(true);
-            bubble.localPosition = Vector3.zero;
-
-            int bubbleIndex = bubble.GetSiblingIndex() - 1;
-
+            bubble.localPosition = new Vector3(0f, -rectTransform.rect.height / 2f * usedBubbles.Count, 0f);
+            
             show.Insert(0, text.DOFade(1, 0.2f).From(0f));
-            show.Insert(0, img.DOFade(1, 0.2f).From(0f));
+            foreach (Image img in imgs)
+            {
+                show.Insert(0, img.DOFade(1, 0.2f).From(0f));
+            }
             show.Insert(0, bubble.DOScale(1.1f, 0.2f)
                 .SetEase(Ease.InOutSine).SetLoops(2, LoopType.Yoyo));
 
             foreach (Transform b in usedBubbles)
             {
-                show.Insert(0, b.DOLocalMoveY(b.position.y + imgRect.rect.height, 0.3f)
+                show.Insert(0, b.DOLocalMoveY(b.position.y + rectTransform.rect.height / 2f, 0.3f)
                     .SetRelative().SetEase(Ease.InOutQuad));
             }
 
