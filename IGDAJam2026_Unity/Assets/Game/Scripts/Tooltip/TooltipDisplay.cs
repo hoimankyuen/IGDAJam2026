@@ -37,6 +37,7 @@ public class TooltipDisplay : MonoBehaviour
     private int _yFlip = 1;
     
     private Collider2D _lastDetectedCollider;
+    private bool _tooltipAvailable;
     
     // ======== Unity Messages ========
     
@@ -44,6 +45,7 @@ public class TooltipDisplay : MonoBehaviour
     {
         MoveTooltipDisplay();
         DetectTooltipEnabledObjects();
+        ResolveTooltipDisplay();
     }
     
     // ======== Functionalities ========
@@ -86,7 +88,7 @@ public class TooltipDisplay : MonoBehaviour
 
         if (_lastDetectedCollider == null)
         {
-            ShowTooltip(false);
+            _tooltipAvailable = false;
             return;
         }
         
@@ -94,7 +96,7 @@ public class TooltipDisplay : MonoBehaviour
         if (ingredient != null)
         {
             PopulateTooltip(ingredient);
-            ShowTooltip(true);
+            _tooltipAvailable = true;
             return;
         }
         
@@ -102,13 +104,18 @@ public class TooltipDisplay : MonoBehaviour
         if (jamMachine != null)
         {
             PopulateTooltip(jamMachine);
-            ShowTooltip(false);
+            _tooltipAvailable = true;
             return;
         }
         
-        ShowTooltip(false);
+        _tooltipAvailable = false;
     }
 
+    private void ResolveTooltipDisplay()
+    {
+        ShowTooltip(_tooltipAvailable && !PointerInput.Instance.IsPointerDown);
+    }
+    
     private void ShowTooltip(bool show)
     {
         canvasGroup.DOFade(show ? 1f : 0f, 0.3f);
@@ -148,8 +155,8 @@ public class TooltipDisplay : MonoBehaviour
     private void PopulateTooltip(JamMachine jamMachine)
     {
         titleText.gameObject.SetActive(true);
-        titleText.text = "Jam in progress";
-        titleSpacer.gameObject.SetActive(true);
+        titleText.text = jamMachine.IsEmpty ? "Empty" : "Jam in progress";
+        titleSpacer.gameObject.SetActive(!jamMachine.IsEmpty);
         
         volumeGroup.gameObject.SetActive(jamMachine.CurrentHasVolume);
         

@@ -63,6 +63,7 @@ public class JamMachine : DraggableObject
     
     private readonly List<IngredientData> jamIngredients = new List<IngredientData>();
 
+    public bool IsEmpty => jamIngredients.Count == 0 ;
     public IngredientColour CurrentIngredientColour { get; private set; }
     public bool CurrentHasVolume { get; private set; }
     public bool CurrentHasSweetening { get; private set; }
