@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -13,6 +14,12 @@ public class TV : MonoBehaviour
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private TMP_Text customerText;
     [SerializeField] private TMP_Text creditText;
+
+    [Space] 
+    [SerializeField] private GameObject popupPrefab;
+    [SerializeField] private Transform popupContainer;
+
+    private int _previousCredits;
     
     // ======== Unity Messages ========
 
@@ -32,6 +39,8 @@ public class TV : MonoBehaviour
         if (creditManager != null)
         {
             creditManager.CreditsChanged += OnCreditChanged;
+            creditManager.CreditsChangedSilent += OnCreditChangedSilent;
+
         }
 
         OnDayChanged();
@@ -56,6 +65,8 @@ public class TV : MonoBehaviour
         if (creditManager != null)
         {
             creditManager.CreditsChanged -= OnCreditChanged;
+            creditManager.CreditsChangedSilent -= OnCreditChangedSilent;
+
         }
     }
     
@@ -79,6 +90,32 @@ public class TV : MonoBehaviour
 
     private void OnCreditChanged()
     {
+        int difference = creditManager.Credits - _previousCredits;
+
+        if (difference != 0)
+        {
+            GameObject popup = Instantiate(popupPrefab, popupContainer);
+            popup.GetComponentInChildren<TMP_Text>().text = $"{(Mathf.Sign(difference) > 0 ? '+' : '-')}{Mathf.Abs(difference)}";
+            popup.gameObject.SetActive(true);
+            RectTransform rectTransform = (RectTransform)popup.transform;
+            CanvasGroup canvasGroup = popup.GetComponent<CanvasGroup>();
+            
+            Sequence show = DOTween.Sequence();
+            show.Insert(0, rectTransform.DOAnchorPosY(rectTransform.anchoredPosition.y - 150f, 0.8f).SetEase(Ease.OutQuad));
+            show.Insert(0, rectTransform.DOScale(Vector3.one * 1.5f, 0.8f).SetEase(Ease.InQuad));
+            show.Append(canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InQuad)).OnComplete(() =>
+            {
+                Destroy(popup.gameObject);
+            });
+        }
+        
         creditText.text = $"{creditManager.Credits}";
+        _previousCredits = creditManager.Credits;
+    }
+    
+    private void OnCreditChangedSilent()
+    {
+        creditText.text = $"{creditManager.Credits}";
+        _previousCredits = creditManager.Credits;
     }
 }
