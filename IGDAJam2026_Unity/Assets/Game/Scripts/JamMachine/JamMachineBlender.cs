@@ -45,6 +45,8 @@ public class JamMachineBlender : IngredientDropTarget
 
 
     public override void IngredientReceived(DraggableIngredient ingredient ){
+        jamMachine.AddIngredient(ingredient.Data);
         ingredient.DespawnIngredient();
+
     }
 }
