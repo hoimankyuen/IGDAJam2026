@@ -53,19 +53,20 @@ public class JamMachine : DraggableObject
     private float simmeringProgress = 0f ; 
 
     private bool _dispensingJam;
-    private float _lastDespenseTime = 0;
+    private float _lastDispenseTime = 0;
 
     [Header("Dispense Settings")]
     [SerializeField] private Transform dispensePosition;
     [SerializeField] private float dispenseJamRate;
     [SerializeField] private float dispenseDuration ;
     private float dispenseTimer = 0f ;
-
-
-    private List<IngredientData> jamIngredients = new List<IngredientData>();
-
-
     
+    private readonly List<IngredientData> jamIngredients = new List<IngredientData>();
+
+    public IngredientColour CurrentIngredientColour { get; private set; }
+    public bool CurrentHasVolume { get; private set; }
+    public bool CurrentHasSweetening { get; private set; }
+    public bool CurrentHasSouring { get; private set; }
     
     // ======== Unity Messages ========
 
@@ -126,7 +127,38 @@ public class JamMachine : DraggableObject
 
     public void AddIngredient(IngredientData data){
         jamIngredients.Add(data);
+        DetermineCurrentColour();
+    }
 
+    private void DetermineCurrentColour()
+    {
+        CurrentIngredientColour = IngredientColour.None;
+        CurrentHasVolume = false;
+        CurrentHasSweetening = false;
+        CurrentHasSouring = false;
+        
+        foreach (IngredientData ingredient in jamIngredients)
+        {
+            if (ingredient.Colour != IngredientColour.Other)
+            {
+                CurrentIngredientColour = CurrentIngredientColour == IngredientColour.None ? ingredient.Colour : IngredientColour.Other;
+            }
+
+            if (ingredient.Type == IngredientType.Fruit)
+            {
+                CurrentHasVolume = true;
+            }
+            
+            if (ingredient.Type == IngredientType.Sweetener)
+            {
+                CurrentHasSweetening = true;
+            }
+            
+            if (ingredient.Type == IngredientType.SouringAgent)
+            {
+                CurrentHasSouring = true;
+            }
+        }
     }
     
     // ======== Blending Minigame ========
@@ -291,11 +323,15 @@ public class JamMachine : DraggableObject
         if (!_dispensingJam)
             return;
         
-        if (Time.time - _lastDespenseTime < 1 / dispenseJamRate)
+        if (Time.time - _lastDispenseTime < 1 / dispenseJamRate)
             return;
+
         
-        JamManager.Instance.SpawnJam(dispensePosition.position);
-        _lastDespenseTime = Time.time;
+        // retrieve info
+        bool isHot = currentTemperature > hotPercentage;
+        bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
+        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isBurnt, CurrentIngredientColour);
+        _lastDispenseTime = Time.time;
     }
 
     private void DispensingTimer(){
@@ -340,7 +376,7 @@ public class JamMachine : DraggableObject
 
         isJamDone = false ; 
         jamIngredients.Clear();
-
         
+        DetermineCurrentColour();
     }
 }
