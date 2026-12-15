@@ -1,11 +1,12 @@
 using UnityEngine;
 using System ;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PointerInput : MonoBehaviour
 {
-    public static PointerInput Instance ;
-
+    public static PointerInput Instance;
+    
     private Camera mainCamera;
     private ContactFilter2D contactFilter;
     private ColliderArray2D colliderArray2D;
@@ -48,6 +49,9 @@ public class PointerInput : MonoBehaviour
         if(Pointer.current == null ){
             return;
         }
+
+        if (EventSystem.current.IsPointerOverGameObject())
+            return;
         
         PointerScreenPosition = Pointer.current.position.ReadValue();
         Vector3 WorldPointerPos = mainCamera.ScreenToWorldPoint(PointerScreenPosition);

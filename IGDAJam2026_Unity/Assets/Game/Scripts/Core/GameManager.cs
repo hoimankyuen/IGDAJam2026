@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using MoonlightTools.GeneralTools;
+using MoonlightTools.UIToolkit;
 using UnityEngine;
 
 public class GameManager : MonoBehaviourSingleton<GameManager>
@@ -12,11 +13,19 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private IngredientManager ingredientManager;
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CreditManager creditManager;
+    
+    [Space]
+    [SerializeField] private UIEffectFader uiEffectFader;
 
     [Header("Settings")]
     [SerializeField] private int totalDays;
     [SerializeField] private int initialCredits;
     //[SerializeField] private int tutorialCredits;
+
+    private bool _isPauseAllowed;
+    
+    public bool IsPaused { get; private set; }
+    public event Action IsPausedChanged;
     
     public int Day { get; private set; }
     public event Action DayChanged;
@@ -69,15 +78,44 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         customerManager.StartCustomerEntering();
         
         // main game
+        _isPauseAllowed = true;
         while (!creditManager.NoEnoughCredits && !customerManager.NoMoreCustomersInQueue)
         {
             TimeElapsed += Time.deltaTime;
             yield return null;
         }
+        _isPauseAllowed = false;
         
         // scoring
         // TODO
 
         yield return null;
+    }
+    
+    // ======== Pausing ========
+
+    public void Pause()
+    {
+        if (!_isPauseAllowed)
+            return;
+        
+        Time.timeScale = 0f;
+        
+        IsPaused = true;
+        IsPausedChanged?.Invoke();
+    }
+    
+    public void Resume()
+    {
+        Time.timeScale = 1f;
+        
+        IsPaused = false;
+        IsPausedChanged?.Invoke();
+    }
+    
+    // ======== Quitting ========
+
+    public void ReturnToTitle()
+    {
     }
 }
