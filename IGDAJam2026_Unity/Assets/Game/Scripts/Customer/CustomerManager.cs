@@ -183,11 +183,22 @@ public class CustomerManager : MonoBehaviour
         if (lastJam.IsHot)
         {
             response.Add(request.HotResponse);
-            
         }
-        else if (lastJam.IsOverBlended || lastJam.IsBurnt || !lastJam.IsCompleted || lastJam.Colour != request.IngredientColour)
+        else if (lastJam.IsOverBlended)
         {
-            response.Add(request.DissatisfiedResponse);
+            response.Add(request.OverblendedResponse);
+        }
+        else if (lastJam.IsBurnt) 
+        {
+            response.Add(request.BurntResponse);
+        }
+        else if (!lastJam.IsCompleted)
+        {
+            response.Add(request.IncompleteResponse);
+        }
+        else if( lastJam.Colour != request.IngredientColour)
+        {
+            response.Add(request.WrongOrderResponse);
         } else
         {
             response.Add(request.SatisfiedResponse);
