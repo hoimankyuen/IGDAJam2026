@@ -1,10 +1,12 @@
 using System;
 using MoonlightTools.GeneralTools;
+using UnityEngine;
 
 public class CreditManager : MonoBehaviourSingleton<CreditManager>
 {
     public int Credits { get; private set; }
     public event Action CreditsChanged;
+    public event Action CreditsChangedSilent;
     
     public bool NoEnoughCredits { get; private set; }
     
@@ -13,7 +15,7 @@ public class CreditManager : MonoBehaviourSingleton<CreditManager>
     public void ResetWithCredits(int credits)
     {
         Credits = credits;
-        CreditsChanged?.Invoke();
+        CreditsChangedSilent?.Invoke();
     }
 
     // ======== Functionalities ========
@@ -26,6 +28,12 @@ public class CreditManager : MonoBehaviourSingleton<CreditManager>
             NoEnoughCredits = true;
             Credits = 0;
         }
+        CreditsChanged?.Invoke();
+    }
+
+    public void ReceiveCredits(int credits)
+    {
+        Credits += credits;
         CreditsChanged?.Invoke();
     }
 }
