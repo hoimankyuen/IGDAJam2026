@@ -14,7 +14,6 @@ public class NewsLibrary : ScriptableObject
         if (_runtimeNews.Count == 0)
         {
             _runtimeNews.AddRange(News);
-            //_runtimeNews.Shuffle();
         }
         string result = _runtimeNews[0];
         _runtimeNews.RemoveAt(0);

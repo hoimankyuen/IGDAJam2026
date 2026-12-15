@@ -44,13 +44,15 @@ public class JamMachine : DraggableObject
     [Header("Simmering Minigame Settings")]
     private float heatRate = 0.08f;
     private float freezeRate = 0.15f;
+    private bool simmeringrStopped = false ; 
    
 
     private bool isSimmering = false ;
     private bool isBurnt = false ;
     private bool isJamDone = false ;
-    private float currentTemperature = 0.5f ; 
+    private float currentTemperature ; 
     private float simmeringProgress = 0f ; 
+    private float coolRate = 0.05f;
 
     private bool _dispensingJam;
     private float _lastDespenseTime = 0;
@@ -117,6 +119,8 @@ public class JamMachine : DraggableObject
 
         BlendingUpdate();
         DispensingTimer();
+        UpdateTemperature();
+        JamTemperatureControl();
 
 
 
@@ -189,7 +193,7 @@ public class JamMachine : DraggableObject
             isOverBlended = true ;
             UpperOverlay.StopBlinking();
         } else if(pointerPosition >= blendingDonePercentage){
-            //blender.StartBlinking();
+
         } else {
 
         }
@@ -201,17 +205,21 @@ public class JamMachine : DraggableObject
 
     
     //Simmering mini game 
+
+    private void PreSimmerTempControl(){
+        
+    }
     
     public void StartSimmering(){
 
         isSimmering = true ;
-        currentTemperature = 0.5f;
+        currentTemperature = currentTemperature;
         simmeringProgress = 0f;
     }
 
     private void Simmering(){
 
-        UpdateTemperature();
+        //UpdateTemperature();
         UpdateSimmeringProgress();
 
     }
@@ -232,6 +240,19 @@ public class JamMachine : DraggableObject
 
     private void UpdateSimmeringProgress(){
 
+        if((simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage )&& !heaterButton.IsOn){
+
+            StopSimmering();
+
+        } else if ( (simmeringProgress >= simmeringOverPercentage && !heaterButton.IsOn)&& !heaterButton.IsOn){
+
+            isBurnt = true ;
+            LowerOverlay.StopBlinking();
+            StopSimmering();
+        } else if( (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f)  &&  !heaterButton.IsOn){
+            StopSimmering();
+        }
+
         if( heaterButton.IsOn && freezerButton.IsOn){
             freezerButton.SetIsOn(false);
         }
@@ -241,25 +262,13 @@ public class JamMachine : DraggableObject
 
         if( heaterButton.IsOn && heatingTemp ){
             simmeringProgress += speed * Time.deltaTime ;
-        } else if ( freezerButton.IsOn){
+
+        } else if ( freezerButton.IsOn && !heaterButton.IsOn){
             simmeringProgress -=speed * Time.deltaTime ;
         }
 
         if(simmeringProgress >= simmeringOverPercentage){
             LowerOverlay.StartBlinking();
-        }
-    
-       
-        if(!heaterButton.IsOn && !freezerButton.IsOn){
-
-            if(simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage){
-                LowerOverlay.StopBlinking();
-                StopSimmering();
-            } else if (simmeringProgress >= simmeringOverPercentage){
-                isBurnt = true ;
-                LowerOverlay.StopBlinking();
-                StopSimmering();
-            } 
         }
 
         simmeringProgress = Mathf.Clamp01(simmeringProgress);
@@ -273,10 +282,26 @@ public class JamMachine : DraggableObject
         isSimmering = false;
         isJamDone = true ; 
 
-        heaterButton.SetIsOn(false);
-        freezerButton.SetIsOn(false);
+        Debug.Log("Simmering stopped");
 
        
+    }
+
+    private void JamTemperatureControl (){
+       if(isSimmering || isBlending ){return;}
+
+        if(_dispensingJam){
+            currentTemperature = currentTemperature ;
+            return ;
+        }
+
+        UpdateTemperature();
+
+        if(!heaterButton.IsOn && !freezerButton.IsOn || heaterButton.IsOn && freezerButton.IsOn){ 
+            currentTemperature -= coolRate *Time.deltaTime ;
+
+        }
+
     }
     
     // ======== Dispensing ========
@@ -288,6 +313,7 @@ public class JamMachine : DraggableObject
 
     private void DispenseJam()
     {
+        //StopSimmering();
         if (!_dispensingJam)
             return;
         
@@ -299,10 +325,10 @@ public class JamMachine : DraggableObject
     }
 
     private void DispensingTimer(){
-        if(jamIngredients.Count == 0){ 
-            ResetMachine();
-            return; 
-        }
+        // if(jamIngredients.Count == 0){ 
+        //     ResetMachine();
+        //     return; 
+        // }
         if(!isJamDone){ return; }
         if(!lever.IsOn){ return; }
         DispenseJam();
