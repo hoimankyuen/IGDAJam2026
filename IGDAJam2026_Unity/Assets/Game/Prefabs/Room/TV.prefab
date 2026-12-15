@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 64441801369822930}
   - component: {fileID: 7157184752891536395}
+  - component: {fileID: 2733205543892217530}
   m_Layer: 0
   m_Name: TV
   m_TagString: Untagged
@@ -93,6 +94,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2733205543892217530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211321324440356650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b43de52eb49e50447ac1452ccaf498c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TV
+  gameManager: {fileID: 0}
+  customerManager: {fileID: 0}
+  creditManager: {fileID: 0}
+  dayText: {fileID: 3346218349604610921}
+  timeText: {fileID: 1101225541827786329}
+  customerText: {fileID: 7910806688273276007}
+  creditText: {fileID: 4140896407790716551}
 --- !u!1 &587790942394540129
 GameObject:
   m_ObjectHideFlags: 0

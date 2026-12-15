@@ -1,5 +1,6 @@
 using System;
 using MoonlightTools.GeneralTools;
+using UnityEngine;
 
 public class CreditManager : MonoBehaviourSingleton<CreditManager>
 {
