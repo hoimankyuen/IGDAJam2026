@@ -100,6 +100,13 @@ public class TooltipDisplay : MonoBehaviour
             return;
         }
         
+        JamMachineButton jamMachineButton = _lastDetectedCollider.gameObject.GetComponentInParent<JamMachineButton>();
+        if (jamMachineButton != null)
+        {
+            _tooltipAvailable = false;
+            return;
+        }
+        
         JamMachine jamMachine = _lastDetectedCollider.gameObject.GetComponentInParent<JamMachine>();
         if (jamMachine != null)
         {

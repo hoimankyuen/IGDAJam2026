@@ -18,6 +18,13 @@ public class JamManager : MonoBehaviourSingleton<JamManager>
         _jamPool = new ManagedObjectPool<JamManager, Jam>(this, jamContainer, jamPrefab);
     }
     
+    // ======== Resetting ========
+
+    public void ResetJams()
+    {
+        _jamPool.DespawnAll();
+    }
+    
     // ======== Functionalities ========
 
     public void SpawnJam(Vector3 position, bool isHot, bool isCompleted, bool isOverBlended, bool isBurnt, IngredientColour colour)

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82789f9686c39af47a8b1a40ab63a0d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerManager
+  speechManager: {fileID: 4630651657865185211}
   customerPrefab: {fileID: 8485698555971698491}
   hand: {fileID: 0}
   requestDataPerDays:

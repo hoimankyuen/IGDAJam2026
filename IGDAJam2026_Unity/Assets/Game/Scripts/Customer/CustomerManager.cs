@@ -1,13 +1,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using MoonlightTools.MathTools;
+using UnityEditor.Compilation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class CustomerManager : MonoBehaviour
 {
     [Header("Components")]
+    [SerializeField] private SpeechManager speechManager;
     [SerializeField] private GameObject customerPrefab;
     [SerializeField] private Hand hand;
     
@@ -21,9 +24,14 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private int requiredJams;
     [SerializeField] private int requiredCorrectJams;
     
+    public int CustomerServed { get; private set; }
+    public event Action CustomerServedChanged;
+    
+    public bool NoMoreCustomersInQueue { get; private set; }
+    
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
-    private SpeechManager _speechManager;
+    private bool _customerEntering;
     private int indexForTesting;
 
     private Coroutine _jamCheckCoroutine;
@@ -38,12 +46,6 @@ public class CustomerManager : MonoBehaviour
         }
     }
     
-    private void Start()
-    {
-        _speechManager = GetComponentInChildren<SpeechManager>();
-        SetupRequestData(0);
-    }
-
     private void OnDestroy()
     {
         if (hand != null)
@@ -69,17 +71,36 @@ public class CustomerManager : MonoBehaviour
         }
     }
     
+    // ======== Resetting ========
+
+    public void ResetCustomersAsDay(int day)
+    {
+        _requestDatas.Clear();
+        ExitAllCustomer();
+        SetupRequestData(day);
+        _customerEntering = false;
+    }
+    
     // ======== Functionalities ========
 
     private void SetupRequestData(int day)
     {
         _requestDatas.Clear();
         _requestDatas.AddRange(requestDataPerDays[day].RequestDatas);
-        if (shuffleCustomerRequests) _requestDatas.Shuffle();
+        if (shuffleCustomerRequests)
+            _requestDatas.Shuffle();
+    }
+
+    public void StartCustomerEntering()
+    {
+        _customerEntering = true;
     }
     
     private void FillCustomerToCapacity()
     {
+        if (!_customerEntering)
+            return;
+        
         while (_customers.Count < maxCustomerInQueue && _requestDatas.Count > 0)
         {
             RequestData requestData = _requestDatas[0];
@@ -109,6 +130,14 @@ public class CustomerManager : MonoBehaviour
             customer.MoveForward();
         }
     }
+
+    private void ExitAllCustomer()
+    {
+        foreach (Customer customer in _customers)
+        {
+            customer.ExitQueue();
+        }
+    }
     
     // ======== Hands ========
 
@@ -132,7 +161,7 @@ public class CustomerManager : MonoBehaviour
             if (_jamCheckCoroutine != null)
                 return;
 
-            _jamCheckCoroutine = StartCoroutine(JamCheckSequence());
+            _jamCheckCoroutine = StartCoroutine(JamCheckSequence(hand.CollectedJams.ToArray()));
         }
         else
         {
@@ -144,8 +173,40 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    private IEnumerator JamCheckSequence()
+    private IEnumerator JamCheckSequence(Jam[] jams)
     {
+        var lastJam = jams.Last();
+        speechManager.HideSpeech();
+        var request = _customers.First().requestData;
+        List<string> response = new List<string>();
+
+        if (lastJam.IsHot)
+        {
+            response.Add(request.HotResponse);
+        }
+        else if (lastJam.IsOverBlended)
+        {
+            response.Add(request.OverblendedResponse);
+        }
+        else if (lastJam.IsBurnt) 
+        {
+            response.Add(request.BurntResponse);
+        }
+        else if (!lastJam.IsCompleted)
+        {
+            response.Add(request.IncompleteResponse);
+        }
+        else if( lastJam.Colour != request.IngredientColour)
+        {
+            response.Add(request.WrongOrderResponse);
+        } else
+        {
+            response.Add(request.SatisfiedResponse);
+            CreditManager.Instance.ReceiveCredits(50);
+        }
+
+        speechManager.ShowSpeech(response);
+
         yield return new WaitForSeconds(jamCheckDelay);
         
         ExitFirstCustomer();
@@ -156,12 +217,11 @@ public class CustomerManager : MonoBehaviour
     
     public void ShowSpeech(List<string> speech)
     {
-        _speechManager.ShowSpeech(speech);
+        speechManager.ShowSpeech(speech);
     }
 
     public void HideSpeech()
     {
-        _speechManager.HideSpeech();
+        speechManager.HideSpeech();
     }
-    
 }

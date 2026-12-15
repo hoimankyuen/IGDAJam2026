@@ -15,6 +15,6 @@ MonoBehaviour:
   Name: Tomato
   Type: 2
   Colour: 0
-  Price: 10
+  Price: 20
   Sprite: {fileID: 21300000, guid: f63fed03f128a754c848c4263c8bb61d, type: 3}
   Prefab: {fileID: 7101114850623535979, guid: ab287d5053148ed4dabf41aa40a60dfd, type: 3}

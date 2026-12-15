@@ -15,6 +15,9 @@ MonoBehaviour:
   Dialogue:
   - I need more jam. Blueberry.
   - High quality.
+  SatisfiedResponse: Ok.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

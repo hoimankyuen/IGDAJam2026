@@ -18,15 +18,7 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
     
     // ======== Unity Messages ========
 
-    private void Start()
-    {
-        foreach (Transform defaultSpawningPoint in defaultSpawningPoints)
-        {
-            SpawnIngredient(defaultSpawningPoint);
-        }
-    }
-    
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.magenta;
         Gizmos.DrawWireSphere(newSpawningPoint.position, 0.5f);
@@ -62,8 +54,26 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
         _ingredientDropTargets.Add(target);
     }
     
+    // ======== Resetting ========
+
+    public void ResetIngredientsAsDay(int day)
+    {
+        _currentDay = day;
+
+        DespawnAllExistingIngredients();
+        SpawnInitialIngredients();
+    }
+    
     // ======== Ingredient Functionalities ========
 
+    private void SpawnInitialIngredients()
+    {
+        foreach (Transform defaultSpawningPoint in defaultSpawningPoints)
+        {
+            SpawnIngredient(defaultSpawningPoint);
+        }
+    }
+    
     public void SpawnNewIngredient()
     {
         SpawnIngredient(newSpawningPoint);
@@ -73,6 +83,16 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
     {
         IngredientData ingredientData = ingredientDatasPerDay[_currentDay].GetNextIngredientData();
         Instantiate(ingredientData.Prefab, spawningPoint.position, spawningPoint.rotation, transform);
+    }
+
+    private void DespawnAllExistingIngredients()
+    {
+        List<DraggableIngredient> ingredientsToRemove = new List<DraggableIngredient>(_ingredients);
+        foreach (DraggableIngredient ingredient in ingredientsToRemove)
+        {
+            Destroy(ingredient.gameObject);
+        }
+        _ingredients.Clear();
     }
     
     private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){

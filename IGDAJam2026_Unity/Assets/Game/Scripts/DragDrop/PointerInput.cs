@@ -1,11 +1,12 @@
 using UnityEngine;
 using System ;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PointerInput : MonoBehaviour
 {
-    public static PointerInput Instance ;
-
+    public static PointerInput Instance;
+    
     private Camera mainCamera;
     private ContactFilter2D contactFilter;
     private ColliderArray2D colliderArray2D;
@@ -57,7 +58,7 @@ public class PointerInput : MonoBehaviour
         PointedCollider = colliderArray2D.Length == 0 ? null : colliderArray2D[0];
         IsPointerDown = Pointer.current.press.isPressed;
 
-        if(Pointer.current.press.wasPressedThisFrame){
+        if(!EventSystem.current.IsPointerOverGameObject() && Pointer.current.press.wasPressedThisFrame){
             OnPointerDown?.Invoke();
         }
 

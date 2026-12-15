@@ -15,6 +15,6 @@ MonoBehaviour:
   Name: Apricot
   Type: 2
   Colour: 2
-  Price: 10
+  Price: 20
   Sprite: {fileID: 21300000, guid: e10f54b2e321a6449bb8f96ac6c41af5, type: 3}
   Prefab: {fileID: 2503295201532655845, guid: adde9b62074c90b4da638eb106d4dd67, type: 3}
