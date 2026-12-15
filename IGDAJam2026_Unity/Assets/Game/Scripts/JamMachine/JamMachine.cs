@@ -62,6 +62,7 @@ public class JamMachine : DraggableObject
     private float dispenseTimer = 0f ;
     
     private readonly List<IngredientData> jamIngredients = new List<IngredientData>();
+    private Vector3 initialPosition;
 
     public bool IsEmpty => jamIngredients.Count == 0 ;
     public IngredientColour CurrentIngredientColour { get; private set; }
@@ -73,6 +74,8 @@ public class JamMachine : DraggableObject
 
     private void Awake()
     {
+        initialPosition = transform.position;
+        
         blenderDisplay.SetPercentages(blendingDonePercentage, blendingOverPercentage);
         blenderDisplay.SetProgress(0f);
         
@@ -359,7 +362,7 @@ public class JamMachine : DraggableObject
 
     //Resting Jam Machine
 
-    private void ResetMachine(){
+    public void ResetMachine(){
         blender.SetCovered(false);
 
         isBlending = false ;
@@ -380,5 +383,10 @@ public class JamMachine : DraggableObject
         jamIngredients.Clear();
         
         DetermineCurrentColour();
+    }
+
+    public void ResetPosition()
+    {
+        transform.position = initialPosition;
     }
 }
