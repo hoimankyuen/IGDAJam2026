@@ -16,6 +16,9 @@ MonoBehaviour:
   - 'Apricot! Can you get that in your thick little skull? '
   - "I\u2019ve got hammers in the back of my car."
   - You know what I like to do with them?
+  SatisfiedResponse: That's mine.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

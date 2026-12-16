@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using MoonlightTools.MathTools;
+using UnityEditor.Compilation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -168,7 +170,7 @@ public class CustomerManager : MonoBehaviour
             if (_jamCheckCoroutine != null)
                 return;
 
-            _jamCheckCoroutine = StartCoroutine(JamCheckSequence());
+            _jamCheckCoroutine = StartCoroutine(JamCheckSequence(hand.CollectedJams.ToArray()));
         }
         else
         {
@@ -180,8 +182,40 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    private IEnumerator JamCheckSequence()
+    private IEnumerator JamCheckSequence(Jam[] jams)
     {
+        var lastJam = jams.Last();
+        speechManager.HideSpeech();
+        var request = _customers.First().requestData;
+        List<string> response = new List<string>();
+
+        if (lastJam.IsHot)
+        {
+            response.Add(request.HotResponse);
+        }
+        else if (lastJam.IsOverBlended)
+        {
+            response.Add(request.OverblendedResponse);
+        }
+        else if (lastJam.IsBurnt) 
+        {
+            response.Add(request.BurntResponse);
+        }
+        else if (!lastJam.IsCompleted)
+        {
+            response.Add(request.IncompleteResponse);
+        }
+        else if( lastJam.Colour != request.IngredientColour)
+        {
+            response.Add(request.WrongOrderResponse);
+        } else
+        {
+            response.Add(request.SatisfiedResponse);
+            CreditManager.Instance.ReceiveCredits(50);
+        }
+
+        speechManager.ShowSpeech(response);
+
         yield return new WaitForSeconds(jamCheckDelay);
         
         ExitFirstCustomer();

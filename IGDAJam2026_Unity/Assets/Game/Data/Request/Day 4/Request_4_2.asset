@@ -16,6 +16,9 @@ MonoBehaviour:
   - 'Blueberry. Please. '
   - "It\u2019s not for me. It\u2019s for my customer. "
   - "I don\u2019t like it. I never had it."
+  SatisfiedResponse: That's what I need.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

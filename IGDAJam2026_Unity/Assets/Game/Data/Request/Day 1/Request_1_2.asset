@@ -15,6 +15,9 @@ MonoBehaviour:
   Dialogue:
   - "I don\u2019t think you gave me Apricot, yesterday. I want Apricot.  "
   - It had some gritty flavour.
+  SatisfiedResponse: All right.
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

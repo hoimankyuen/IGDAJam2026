@@ -16,6 +16,9 @@ MonoBehaviour:
   - "Ahhhhh\u2026. "
   - Apricot.
   - APRICOT.
+  SatisfiedResponse: oh yes. OH YES
+  HotResponse: OWWW! That's hot!
+  DissatisfiedResponse: What is this trash?
   IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1

@@ -18,7 +18,7 @@ public class Customer : MonoBehaviour
 
     private CustomerManager _manager;
 
-    private RequestData _requestData;
+    public RequestData requestData;
     
     private Vector3 _startingPosition;
     private Vector3 _startingScale;
@@ -76,7 +76,7 @@ public class Customer : MonoBehaviour
         _startingPosition = position;
         _startingScale = scale;
 
-        _requestData = requestData;
+        this.requestData = requestData;
         
         if (randomise)
         {
@@ -113,7 +113,7 @@ public class Customer : MonoBehaviour
             if (_queuePosition == 0)
             {
                 _manager.ShowHand();
-                _manager.ShowSpeech(_requestData.Dialogue);
+                _manager.ShowSpeech(requestData.Dialogue);
             }
         });
     }

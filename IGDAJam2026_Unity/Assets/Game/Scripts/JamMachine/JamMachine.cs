@@ -42,8 +42,9 @@ public class JamMachine : DraggableObject
     
     [Space]
     [Header("Simmering Minigame Settings")]
-    private float heatRate = 0.08f;
-    private float freezeRate = 0.15f;
+    private float heatRate = 0.15f;
+    private float freezeRate = 0.10f;
+    private float coolRate = 0.05f;
     private bool simmeringrStopped = false ; 
    
 
@@ -52,7 +53,7 @@ public class JamMachine : DraggableObject
     private bool isJamDone = false ;
     private float currentTemperature ; 
     private float simmeringProgress = 0f ; 
-    private float coolRate = 0.05f;
+    
 
     private bool _dispensingJam;
     private float _lastDispenseTime = 0;
@@ -95,6 +96,7 @@ public class JamMachine : DraggableObject
         if (blenderButton != null)
         {
             blenderButton.IsOnChanged += StartBlendingIfOn;
+            blenderButton.SetCovered(true);
         }
 
         if (lever != null)
@@ -125,7 +127,7 @@ public class JamMachine : DraggableObject
         BlendingUpdate();
         DispensingTimer();
         UpdateTemperature();
-        JamTemperatureControl();
+        
 
 
 
@@ -137,6 +139,7 @@ public class JamMachine : DraggableObject
         jamIngredients.Add(data);
         blender.SetFilled(true);
         DetermineCurrentColour();
+        blenderButton.SetCovered(false);    
         CreditManager.Instance.ConsumeCredits((int)data.Price);
     }
 
@@ -180,6 +183,7 @@ public class JamMachine : DraggableObject
 
     //Blending mini game 
     private void StartBlendingIfOn(){
+        if(jamIngredients.Count == 0 ){ return ; }
         if(blenderButton.IsOn && !isBlending){
             blender.SetCovered(true);
             StartBlending();
@@ -189,7 +193,7 @@ public class JamMachine : DraggableObject
 
     private void BlendingUpdate()
     {
-
+       
 
         if(isBlending){
 
@@ -217,9 +221,7 @@ public class JamMachine : DraggableObject
         isBlending = true ;
         pointerPosition = 0f; 
         currentSpeed = baseSpeed ;
-        foreach (IngredientData data in jamIngredients){
-            Debug.Log($"Blending: {data.name}");
-        }
+        
 
     }
 
@@ -229,7 +231,7 @@ public class JamMachine : DraggableObject
         isBlending = false ; 
         if( pointerPosition >= blendingOverPercentage){
             isOverBlended = true ;
-            UpperOverlay.StopBlinking();
+            
         } else if(pointerPosition >= blendingDonePercentage){
 
         } else {
@@ -257,7 +259,7 @@ public class JamMachine : DraggableObject
 
     private void Simmering(){
 
-        //UpdateTemperature();
+    
         UpdateSimmeringProgress();
 
     }
@@ -272,22 +274,33 @@ public class JamMachine : DraggableObject
             currentTemperature -= freezeRate * Time.deltaTime;
         }
 
+        if(!heaterButton.IsOn && !freezerButton.IsOn || heaterButton.IsOn && freezerButton.IsOn){ 
+            if(_dispensingJam ){
+                currentTemperature = currentTemperature ;
+                return;
+            } else {
+                currentTemperature -= coolRate *Time.deltaTime ;
+            }
+            
+
+        }
+
         currentTemperature = Mathf.Clamp01(currentTemperature);
         temperatureDisplay.SetValue(currentTemperature);
     }
 
     private void UpdateSimmeringProgress(){
+        if(!isSimmering){ return ; }
 
         if((simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage )&& !heaterButton.IsOn){
 
             StopSimmering();
 
         } else if ( (simmeringProgress >= simmeringOverPercentage && !heaterButton.IsOn)&& !heaterButton.IsOn){
-
             isBurnt = true ;
-            LowerOverlay.StopBlinking();
             StopSimmering();
         } else if( (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f)  &&  !heaterButton.IsOn){
+
             StopSimmering();
         }
 
@@ -296,16 +309,16 @@ public class JamMachine : DraggableObject
         }
        
         float speed = 1f/simmeringFullDuration;
-        bool heatingTemp = (currentTemperature > coolPercentage );
+        bool simmeringTemp = (currentTemperature >= hotPercentage );
 
-        if( heaterButton.IsOn && heatingTemp ){
+        if( heaterButton.IsOn && simmeringTemp ){
             simmeringProgress += speed * Time.deltaTime ;
 
         } else if ( freezerButton.IsOn && !heaterButton.IsOn){
             simmeringProgress -=speed * Time.deltaTime ;
         }
 
-        if(simmeringProgress >= simmeringOverPercentage){
+        if(simmeringProgress >= simmeringOverPercentage && isSimmering){
             LowerOverlay.StartBlinking();
         }
 
@@ -317,30 +330,16 @@ public class JamMachine : DraggableObject
     
     private void StopSimmering()
     {
+        
         isSimmering = false;
         isJamDone = true ; 
-
         Debug.Log("Simmering stopped");
+       
 
        
     }
 
-    private void JamTemperatureControl (){
-       if(isSimmering || isBlending ){return;}
-
-        if(_dispensingJam){
-            currentTemperature = currentTemperature ;
-            return ;
-        }
-
-        UpdateTemperature();
-
-        if(!heaterButton.IsOn && !freezerButton.IsOn || heaterButton.IsOn && freezerButton.IsOn){ 
-            currentTemperature -= coolRate *Time.deltaTime ;
-
-        }
-
-    }
+   
     
     // ======== Dispensing ========
 
@@ -351,7 +350,6 @@ public class JamMachine : DraggableObject
 
     private void DispenseJam()
     {
-        //StopSimmering();
         if (!_dispensingJam)
             return;
         
@@ -367,10 +365,6 @@ public class JamMachine : DraggableObject
     }
 
     private void DispensingTimer(){
-        // if(jamIngredients.Count == 0){ 
-        //     ResetMachine();
-        //     return; 
-        // }
         if(!isJamDone){ return; }
         if(!lever.IsOn){ return; }
         DispenseJam();
@@ -395,15 +389,18 @@ public class JamMachine : DraggableObject
         isBlending = false ;
         pointerPosition = 0f ;
         blenderDisplay.SetProgress(0f);
-        blenderButton.SetCovered(false);
+        blenderButton.SetCovered(true);
         blenderButton.SetIsOn(false);
+        UpperOverlay.StopBlinking();
 
         isSimmering = false ;
         simmeringProgress = 0f ;
-        currentTemperature = 0.5f;
+        currentTemperature = 0f;
         simmeringProgress = 0f ;
         simmerDisplay.SetProgress(0f);
         temperatureDisplay.SetValue(0.5f);
+        LowerOverlay.StopBlinking();
+        
         
 
         isJamDone = false ; 
