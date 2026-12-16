@@ -15,6 +15,9 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private CanvasGroup pausedGroup;
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button returnButton;
+
+    [Header("Settings")] 
+    [SerializeField] private float showHideDuration;
     
     // ======== Unity Message ========
 
@@ -44,40 +47,42 @@ public class PauseMenu : MonoBehaviour
 
     private void OnIsPausedChanged()
     {
-        bool paused = gameManager.IsPaused;
+        ShowPauseMenu(gameManager.IsPaused);
+    }
+    
+    // ======== Functionalities ========
 
-        if (!paused)
+    public void ShowPauseMenu(bool show)
+    {
+        if (!show)
         {
             normalGroup.interactable = true;
             normalGroup.blocksRaycasts = true;
         }
-        normalGroup.DOFade(paused ? 0f : 1f, 0.3f).SetUpdate(true).OnComplete(() =>
+        normalGroup.DOFade(show ? 0f : 1f, 0.3f).SetUpdate(true).OnComplete(() =>
         {
-            if (paused)
+            if (show)
             {
                 normalGroup.interactable = false;
                 normalGroup.blocksRaycasts = false;
             }
         });
         
-        if (paused)
+        if (show)
         {
             pausedGroup.interactable = true;
             pausedGroup.blocksRaycasts = true;
         }
-        pausedGroup.DOFade(paused ? 1f : 0f, 0.3f).SetUpdate(true).OnComplete(() =>
+        pausedGroup.DOFade(show ? 1f : 0f, 0.3f).SetUpdate(true).OnComplete(() =>
         {
-            if (!paused)
+            if (!show)
             {
                 pausedGroup.interactable = false;
                 pausedGroup.blocksRaycasts = false;
             }
         });
-
     }
     
-    // ======== Functionalities ========
-
     private void PauseGame()
     {
         gameManager.Pause();
