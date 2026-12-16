@@ -1,3 +1,4 @@
+using MoonlightTools.AudioSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,6 +43,7 @@ public class MenuScreenDayEnd : MenuScreen
 
     private void Continue()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         Show(false);
     }
 }

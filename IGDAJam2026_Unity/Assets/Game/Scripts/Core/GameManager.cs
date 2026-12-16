@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using MoonlightTools.AudioSystem;
 using MoonlightTools.GeneralTools;
 using MoonlightTools.UIToolkit;
@@ -14,6 +15,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private IngredientManager ingredientManager;
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CreditManager creditManager;
+    [SerializeField] private NewsFeed newsFeed;
     
     [Space]
     [SerializeField] private UIEffectFader uiEffectFader;
@@ -95,6 +97,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         jamManager.ResetJams();
         ingredientManager.ResetIngredientsAsDay(day);
         customerManager.ResetCustomersAsDay(day);
+        newsFeed.ResetNewsFeedAsDay(day);
 
         // change music
         AudioManager.Instance.PlayMusicCrossFade($"music_day{Day + 1}");
@@ -170,12 +173,16 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
     public void Restart()
     {
+        DOTween.KillAll();
+        
         Time.timeScale = 1f;
         SceneLoadingManager.Instance.GotoGame();
     }
     
     public void ReturnToTitle()
     {
+        DOTween.KillAll();
+        
         Time.timeScale = 1f;
         SceneLoadingManager.Instance.GotoMainMenu();
     }

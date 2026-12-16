@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,9 @@ public class PauseMenu : MonoBehaviour
 
     [Header("Settings")] 
     [SerializeField] private float showHideDuration;
+
+    private bool _isPauseButtonShowing = true;
+    private bool _isPauseMenuShowing = true;
     
     // ======== Unity Message ========
 
@@ -85,6 +89,10 @@ public class PauseMenu : MonoBehaviour
     
     private void ShowPauseButton(bool show)
     {
+        if (_isPauseButtonShowing == show)
+            return;
+        _isPauseButtonShowing = show;
+
         if (show)
         {
             normalGroup.interactable = true;
@@ -102,6 +110,10 @@ public class PauseMenu : MonoBehaviour
     
     private void ShowPauseMenu(bool show)
     {
+        if (_isPauseMenuShowing == show)
+            return;
+        _isPauseMenuShowing = show;
+        
         if (show)
         {
             pausedGroup.interactable = true;
@@ -119,16 +131,19 @@ public class PauseMenu : MonoBehaviour
  
     private void PauseGame()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.Pause();
     }
 
     private void ResumeGame()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.Resume();
     }
 
     private void BackToTitle()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.ReturnToTitle();
     }
 }

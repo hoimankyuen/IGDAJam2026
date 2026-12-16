@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
+using MoonlightTools.GeneralTools;
 using UnityEngine;
 
 public class MenuScreen : MonoBehaviour
@@ -15,7 +15,8 @@ public class MenuScreen : MonoBehaviour
     [SerializeField] private float contentShowInterval;
 
     public bool Showing { get; private set; }
-    
+
+    private Coroutine _showCoroutine;
     private Coroutine _contentCoroutine;    
     
     // ======== Unity Messages ========
@@ -31,6 +32,16 @@ public class MenuScreen : MonoBehaviour
 
     public virtual void Show(bool show)
     {
+        if (_showCoroutine != null)
+        {
+            StopCoroutine(_showCoroutine);
+            _showCoroutine = null;
+        }
+        _showCoroutine = StartCoroutine(ShowSequence(show));
+    }
+
+    private IEnumerator ShowSequence(bool show)
+    {
         if (show)
         {
             Showing = true;
@@ -41,36 +52,42 @@ public class MenuScreen : MonoBehaviour
                 contentCanvasGroup.alpha = 0;
             }
         }
-        canvasGroup.DOFade(show ? 1f : 0f, 0.3f).SetUpdate(true).OnComplete(() =>
+        
+        yield return CoroutineUtils.LerpWithUnscaledTime(contentShowDuration, t =>
         {
-            if (show)
-            {
-                if (_contentCoroutine != null)
-                {
-                    StopCoroutine(_contentCoroutine);
-                    _contentCoroutine = null;
-                }
-                _contentCoroutine = StartCoroutine(ShowContents());
-                OnShow();
-            }
-            else
-            {
-                canvasGroup.interactable = false;
-                canvasGroup.blocksRaycasts = false;
-                foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
-                {
-                    contentCanvasGroup.alpha = 0;
-                }
-                Showing = false;
-            }
+            canvasGroup.alpha = show ? t : 1 - t;
         });
+        if (show)
+        {
+            if (_contentCoroutine != null)
+            {
+                StopCoroutine(_contentCoroutine);
+                _contentCoroutine = null;
+            }
+            _contentCoroutine = StartCoroutine(ShowContents());
+            OnShow();
+        }
+        else
+        {
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+            foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
+            {
+                contentCanvasGroup.alpha = 0;
+            }
+            Showing = false;
+        }
     }
+    
 
     private IEnumerator ShowContents()
     {
         foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
         {
-            contentCanvasGroup.DOFade(1, contentShowDuration).SetUpdate(true);
+            StartCoroutine(CoroutineUtils.LerpWithUnscaledTime(contentShowDuration, t =>
+            {
+                contentCanvasGroup.alpha = t;
+            }));
             yield return new WaitForSecondsRealtime(contentShowInterval);
         }
     }

@@ -47,7 +47,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewsFeed
   text: {fileID: 2080088613551851415}
-  newsLibrary: {fileID: 11400000, guid: ee56a241d29fe154395f9c4cd0d00c61, type: 2}
+  newsLibraries:
+  - {fileID: 11400000, guid: ee56a241d29fe154395f9c4cd0d00c61, type: 2}
+  - {fileID: 11400000, guid: 02554ed5e855a7341a30dc4e987d6256, type: 2}
+  - {fileID: 11400000, guid: 4e231905333bc9e4ba9b47f72aa9f13b, type: 2}
+  - {fileID: 11400000, guid: 9654f9477f342064b88095d54248aa56, type: 2}
+  - {fileID: 11400000, guid: 10f5da8659fbc4a41982671c6d21ec21, type: 2}
   textCharacterCount: 28
   textDotCount: 6
   spacesBetweenNews: 8
