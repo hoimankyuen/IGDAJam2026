@@ -138,6 +138,8 @@ public class CustomerManager : MonoBehaviour
         Customer firstCustomer = _customers.Dequeue();
         firstCustomer.ExitQueue();
 
+        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
+
         foreach (Customer customer in _customers)
         {
             customer.MoveForward();
@@ -146,6 +148,8 @@ public class CustomerManager : MonoBehaviour
 
     private void ExitAllCustomer()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
+
         foreach (Customer customer in _customers)
         {
             customer.ExitQueue();
