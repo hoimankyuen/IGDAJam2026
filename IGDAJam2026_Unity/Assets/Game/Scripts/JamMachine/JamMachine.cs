@@ -1,5 +1,6 @@
 using UnityEngine;
 using  System.Collections.Generic;
+using MoonlightTools.AudioSystem;
 
 public class JamMachine : DraggableObject
 {
@@ -455,5 +456,10 @@ public class JamMachine : DraggableObject
     public void ResetPosition()
     {
         transform.position = initialPosition;
+    }
+
+    protected override void OnEndDrag(Vector3 releasePosition)
+    {
+        AudioManager.Instance.PlaySoundEffect("sfx_machine_putdown");
     }
 }
