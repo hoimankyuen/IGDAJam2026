@@ -7,7 +7,8 @@ public class Belt : MonoBehaviour
     [Header("Components")]
     [SerializeField] private List<BeltSection> beltSections;
     [SerializeField] private BeltButton beltButton;
-
+    [SerializeField] private AudioSource loopSound;
+    
     [Header("Components")] 
     [SerializeField] private float slowMovingSpeed;
     [SerializeField] private float fastMovingSpeed;
@@ -105,6 +106,15 @@ public class Belt : MonoBehaviour
     
     private void StartSectionsMoving(bool isFast)
     {
+        if (isFast)
+        {
+            loopSound.Play();
+        }
+        else
+        {
+            loopSound.Stop();
+        }
+        
         foreach (BeltSection beltSection in beltSections)
         {
             beltSection.SetMovingSpeed(isFast ? fastMovingSpeed : slowMovingSpeed);

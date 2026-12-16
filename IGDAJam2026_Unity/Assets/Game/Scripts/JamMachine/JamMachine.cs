@@ -16,6 +16,11 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineOverlay LowerOverlay;
     [SerializeField] private ParticleSystem dustEffect;
     [SerializeField] private ParticleSystem steamEffect;
+    
+    [Space]
+    [SerializeField] private AudioSource blenderLoopSound;
+    [SerializeField] private AudioSource heatLoopSound;
+    [SerializeField] private AudioSource pourLoopSound;
 
 
     [Header("Settings")] 
@@ -192,6 +197,7 @@ public class JamMachine : DraggableObject
             StartBlending();
             blender.SetShaking(true);
             dustEffect.Play();
+            blenderLoopSound.Play();
         }
     }
 
@@ -246,6 +252,7 @@ public class JamMachine : DraggableObject
         blenderButton.SetCovered(true);
         blender.SetShaking(false);
         dustEffect.Stop();
+        blenderLoopSound.Stop();
         StartSimmering();
     }
 
@@ -329,6 +336,7 @@ public class JamMachine : DraggableObject
             if (!steamEffect.isPlaying)
             {
                 steamEffect.Play();
+                heatLoopSound.Play();
             }
         }
         else
@@ -336,6 +344,7 @@ public class JamMachine : DraggableObject
             if (steamEffect.isPlaying)
             {
                 steamEffect.Stop();
+                heatLoopSound.Stop();
             }
         }
 
@@ -354,6 +363,7 @@ public class JamMachine : DraggableObject
         isSimmering = false;
         isJamDone = true ; 
         steamEffect.Stop();
+        heatLoopSound.Stop();
         Debug.Log("Simmering stopped");
        
 
@@ -387,14 +397,19 @@ public class JamMachine : DraggableObject
     private void DispensingTimer(){
         if(!isJamDone){ return; }
         if(!lever.IsOn){ return; }
+        
         DispenseJam();
-       
+        if (!pourLoopSound.isPlaying)
+        {
+            pourLoopSound.Play();
+        }
         
         dispenseTimer += Time.deltaTime ;
         if(dispenseTimer >= dispenseDuration ){
             
             lever.SetIsOn(false);
             dispenseTimer = 0f;
+            pourLoopSound.Stop();
             ResetMachine();
         }
 
