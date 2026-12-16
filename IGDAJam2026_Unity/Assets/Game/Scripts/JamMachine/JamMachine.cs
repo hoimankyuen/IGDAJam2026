@@ -128,10 +128,6 @@ public class JamMachine : DraggableObject
         BlendingUpdate();
         DispensingTimer();
         UpdateTemperature();
-        
-
-
-
     }
 
     //Jam ingredients 
@@ -389,27 +385,27 @@ public class JamMachine : DraggableObject
 
     //Resting Jam Machine
 
-    public void ResetMachine(){
+    public void ResetMachine()
+    {
         blender.SetCovered(false);
-
-        isBlending = false ;
-        pointerPosition = 0f ;
+        blender.SetFilled(false);
+        
+        isBlending = false;
+        pointerPosition = 0f;
         blenderDisplay.SetProgress(0f);
         blenderButton.SetCovered(true);
         blenderButton.SetIsOn(false);
         UpperOverlay.StopBlinking();
 
-        isSimmering = false ;
-        simmeringProgress = 0f ;
+        isSimmering = false;
+        simmeringProgress = 0f;
         currentTemperature = 0f;
-        simmeringProgress = 0f ;
+        simmeringProgress = 0f;
         simmerDisplay.SetProgress(0f);
         temperatureDisplay.SetValue(0.5f);
         LowerOverlay.StopBlinking();
         
-        
-
-        isJamDone = false ; 
+        isJamDone = false; 
         jamIngredients.Clear();
         
         DetermineCurrentColour();
