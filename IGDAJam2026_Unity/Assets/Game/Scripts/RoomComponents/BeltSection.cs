@@ -48,14 +48,19 @@ public class BeltSection : MonoBehaviour
         if (Time.time - _lastFrameTime < nextFrameTime)
             return;
 
-        _spriteIndex++;
-        if (_spriteIndex >= sprites.Length)
+        do
         {
-            _spriteIndex = 0;
-        }
-        spriteRenderer.sprite = sprites[_spriteIndex];
+            _spriteIndex++;
+            if (_spriteIndex >= sprites.Length)
+            {
+                _spriteIndex = 0;
+            }
+
+            _lastFrameTime += nextFrameTime;
+        } 
+        while (Time.time - _lastFrameTime >= nextFrameTime);
         
-        _lastFrameTime = Time.time;
+        spriteRenderer.sprite = sprites[_spriteIndex];
     }
 
 }
