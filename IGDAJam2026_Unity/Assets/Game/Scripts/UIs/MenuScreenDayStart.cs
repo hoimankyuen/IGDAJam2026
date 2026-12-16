@@ -1,16 +1,19 @@
+using System.Collections;
 using UnityEngine;
 
-public class MenuScreenDayStart : MonoBehaviour
+public class MenuScreenDayStart : MenuScreen
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Day Start Settings")]
+    [SerializeField] private float showDuration;
+    
+    private void Start()
     {
-        
+        StartCoroutine(DelayedClose());
     }
 
-    // Update is called once per frame
-    void Update()
+    private IEnumerator DelayedClose()
     {
-        
+        yield return new WaitForSeconds(showDuration);
+        Show(false);
     }
 }

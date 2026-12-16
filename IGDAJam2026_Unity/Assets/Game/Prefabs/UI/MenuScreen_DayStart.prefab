@@ -243,5 +243,42 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 127051884274511272}
   m_SourcePrefab: {fileID: 100100000, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+--- !u!1 &4715871227657139166 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 101627783700164004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &127051884274511272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4715871227657139166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06084d9a0da94334a92a8340ef9f6c1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenDayStart
+  canvasGroup: {fileID: 4937879809601804553}
+  contentCanvasGroups:
+  - {fileID: 5077195111766448038}
+  showHideDuration: 0.5
+  contentShowDuration: 0.6
+  contentShowInterval: 0.3
+  showDuration: 3
+--- !u!225 &4937879809601804553 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5039477852439950509, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 101627783700164004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5077195111766448038 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5124216644758043138, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 101627783700164004}
+  m_PrefabAsset: {fileID: 0}

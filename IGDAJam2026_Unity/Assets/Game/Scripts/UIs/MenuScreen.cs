@@ -14,11 +14,13 @@ public class MenuScreen : MonoBehaviour
     [SerializeField] private float contentShowDuration;
     [SerializeField] private float contentShowInterval;
 
+    public bool Showing { get; private set; }
+    
     private Coroutine _contentCoroutine;    
     
-    // ======== Unity Events ========
+    // ======== Unity Messages ========
 
-    private void Start()
+    private void Awake()
     {
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
@@ -27,10 +29,11 @@ public class MenuScreen : MonoBehaviour
     
     // ======== Functionalities ========
 
-    public void Show(bool show)
+    public virtual void Show(bool show)
     {
         if (show)
         {
+            Showing = true;
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
             foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
@@ -40,16 +43,7 @@ public class MenuScreen : MonoBehaviour
         }
         canvasGroup.DOFade(show ? 1f : 0f, 0.3f).SetUpdate(true).OnComplete(() =>
         {
-            if (!show)
-            {
-                canvasGroup.interactable = false;
-                canvasGroup.blocksRaycasts = false;
-                foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
-                {
-                    contentCanvasGroup.alpha = 0;
-                }
-            }
-            else
+            if (show)
             {
                 if (_contentCoroutine != null)
                 {
@@ -57,6 +51,17 @@ public class MenuScreen : MonoBehaviour
                     _contentCoroutine = null;
                 }
                 _contentCoroutine = StartCoroutine(ShowContents());
+               
+            }
+            else
+            {
+                canvasGroup.interactable = false;
+                canvasGroup.blocksRaycasts = false;
+                foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
+                {
+                    contentCanvasGroup.alpha = 0;
+                }
+                Showing = false;
             }
         });
     }

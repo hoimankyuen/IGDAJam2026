@@ -1,9 +1,10 @@
 using System.Collections;
+using MoonlightTools.GeneralTools;
 using MoonlightTools.UIToolkit;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneLoadingManager : MonoBehaviour
+public class SceneLoadingManager : MonoBehaviourSingleton<SceneLoadingManager>
 {
     [Header("Settings")]
     [SerializeField] private string menuSceneName;

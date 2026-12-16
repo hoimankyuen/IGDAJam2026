@@ -1142,6 +1142,10 @@ MonoBehaviour:
   customerManager: {fileID: 1100718545}
   creditManager: {fileID: 392559347}
   uiEffectFader: {fileID: 1033550926}
+  dayStartScreen: {fileID: 4813262501849036822}
+  dayEndScreen: {fileID: 7673479089819656497}
+  gameCompleteScreen: {fileID: 4500741535966008387}
+  gameOverScreen: {fileID: 4557626128320114184}
   totalDays: 5
   initialCredits: 100
 --- !u!114 &1487496185 stripped
@@ -1737,6 +1741,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: MenuScreen_GameWon
       objectReference: {fileID: 0}
+    - target: {fileID: 6956969226700801860, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 1391165462}
+    - target: {fileID: 6956969226700801860, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
+      propertyPath: creditManager
+      value: 
+      objectReference: {fileID: 392559347}
+    - target: {fileID: 6956969226700801860, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
+      propertyPath: customerManager
+      value: 
+      objectReference: {fileID: 1100718545}
     - target: {fileID: 7188226241830316356, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3042,6 +3058,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7814184537881925914, guid: c84ef73c523700547a78a30751274878, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 1391165462}
+    - target: {fileID: 7814184537881925914, guid: c84ef73c523700547a78a30751274878, type: 3}
+      propertyPath: creditManager
+      value: 
+      objectReference: {fileID: 392559347}
+    - target: {fileID: 7814184537881925914, guid: c84ef73c523700547a78a30751274878, type: 3}
+      propertyPath: customerManager
+      value: 
+      objectReference: {fileID: 1100718545}
     - target: {fileID: 7948778377177171629, guid: c84ef73c523700547a78a30751274878, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3129,11 +3157,33 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1811964583078512801, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
   m_PrefabInstance: {fileID: 367941007823038248}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4500741535966008387 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6956969226700801860, guid: 95f7cbf9bde0a624ea2221d688da2eb8, type: 3}
+  m_PrefabInstance: {fileID: 367941007823038248}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89dad3f2872b4bf48a544f27e27a0332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenGameWon
 --- !u!224 &4557626128320114183 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5928679375131660254, guid: c84ef73c523700547a78a30751274878, type: 3}
   m_PrefabInstance: {fileID: 3345723828623699758}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4557626128320114184 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7814184537881925914, guid: c84ef73c523700547a78a30751274878, type: 3}
+  m_PrefabInstance: {fileID: 3345723828623699758}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 838523fada83326458a89ba882a06cde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenGameLost
 --- !u!1001 &4560489628715357392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3372,6 +3422,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1704399776136352799, guid: 36e16bfda98499b4b9f88cff8467edb7, type: 3}
   m_PrefabInstance: {fileID: 4560489628715357392}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4813262501849036822 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 127051884274511272, guid: 36e16bfda98499b4b9f88cff8467edb7, type: 3}
+  m_PrefabInstance: {fileID: 4560489628715357392}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06084d9a0da94334a92a8340ef9f6c1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenDayStart
 --- !u!1001 &5203073081735260031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3897,6 +3958,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1563905945391169726, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
+      propertyPath: gameManager
+      value: 
+      objectReference: {fileID: 1391165462}
+    - target: {fileID: 1563905945391169726, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
+      propertyPath: creditManager
+      value: 
+      objectReference: {fileID: 392559347}
+    - target: {fileID: 1563905945391169726, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
+      propertyPath: customerManager
+      value: 
+      objectReference: {fileID: 1100718545}
     - target: {fileID: 2420764703422272281, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4302,6 +4375,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
+--- !u!114 &7673479089819656497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1563905945391169726, guid: cfedcbe7fc52600498653c54ce255f6d, type: 3}
+  m_PrefabInstance: {fileID: 7673479089819656495}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e13877681da61840988135bd5a99308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenDayEnd
 --- !u!1001 &8975986335206785103
 PrefabInstance:
   m_ObjectHideFlags: 0

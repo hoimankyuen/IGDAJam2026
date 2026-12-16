@@ -1362,6 +1362,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Start again
       objectReference: {fileID: 0}
+    - target: {fileID: 6534194260539711173, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7103805339203958379, guid: 84f4223663bb96947b07339314c89de1, type: 3}
       propertyPath: m_text
       value: Game Complete
@@ -1452,11 +1456,78 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7613651850518029189, guid: 84f4223663bb96947b07339314c89de1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8792121859273347311}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6956969226700801860}
   m_SourcePrefab: {fileID: 100100000, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+--- !u!114 &3262892255951321800 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2495918292934118354, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 1147106524878156058}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!224 &3465853784416234647 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 1147106524878156058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5257821366993242904 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5124216644758043138, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 1147106524878156058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5333534259498223031 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5039477852439950509, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 1147106524878156058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5760237263331667808 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 1147106524878156058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6956969226700801860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5760237263331667808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89dad3f2872b4bf48a544f27e27a0332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenGameWon
+  canvasGroup: {fileID: 5333534259498223031}
+  contentCanvasGroups:
+  - {fileID: 5257821366993242904}
+  - {fileID: 3906228560549363234}
+  - {fileID: 4766801937827139730}
+  - {fileID: 6373123518486140006}
+  - {fileID: 2035241441306771231}
+  - {fileID: 5980186377906987418}
+  - {fileID: 6163292168086643897}
+  showHideDuration: 0.5
+  contentShowDuration: 0.6
+  contentShowInterval: 0.3
+  gameManager: {fileID: 0}
+  customerManager: {fileID: 0}
+  creditManager: {fileID: 0}
+  timeText: {fileID: 6247505021027131137}
+  customerText: {fileID: 690525267901206038}
+  sickText: {fileID: 9054337075391792288}
+  balanceText: {fileID: 8440196680231516343}
+  restartButton: {fileID: 3262892255951321800}
+  backButton: {fileID: 6683858532227594148}
+--- !u!225 &6163292168086643897 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 6513118600774374819, guid: 84f4223663bb96947b07339314c89de1, type: 3}
   m_PrefabInstance: {fileID: 1147106524878156058}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &7368583101913125535 stripped

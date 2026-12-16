@@ -22,8 +22,13 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private int requiredJams;
     [SerializeField] private int requiredCorrectJams;
     
-    public int CustomerServed { get; private set; }
+    public int TotalCustomersServed { get; private set; }
+    
+    public int CustomersServed { get; private set; }
     public event Action CustomerServedChanged;
+    
+    public int TotalSickCustomers { get; private set; }
+    public int SickCustomers { get; private set; }
     
     public bool NoMoreCustomersInQueue { get; private set; }
     
@@ -76,6 +81,10 @@ public class CustomerManager : MonoBehaviour
         _requestDatas.Clear();
         ExitAllCustomer();
         SetupRequestData(day);
+
+        CustomersServed = 0;
+        CustomerServedChanged?.Invoke();
+        
         _customerEntering = false;
     }
     
@@ -176,6 +185,12 @@ public class CustomerManager : MonoBehaviour
         yield return new WaitForSeconds(jamCheckDelay);
         
         ExitFirstCustomer();
+
+
+        TotalCustomersServed++; 
+        CustomersServed++;
+        CustomerServedChanged?.Invoke();
+        
         _jamCheckCoroutine = null;
     }
 

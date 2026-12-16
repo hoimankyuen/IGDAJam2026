@@ -600,64 +600,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!1 &2938148183007906129
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2451864735572766991}
-  - component: {fileID: 1329425962889067776}
-  m_Layer: 5
-  m_Name: Spacer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &2451864735572766991
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2938148183007906129}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2167503566868218561}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 640, y: -178.66458}
-  m_SizeDelta: {x: 0, y: 15.708157}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1329425962889067776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2938148183007906129}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
-  m_IgnoreLayout: 0
-  m_MinWidth: -1
-  m_MinHeight: -1
-  m_PreferredWidth: -1
-  m_PreferredHeight: 20
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
-  m_MaxWidth: -1
-  m_MaxHeight: -1
 --- !u!1 &3092207709682222269
 GameObject:
   m_ObjectHideFlags: 0
@@ -1615,41 +1557,122 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
       insertIndex: 3
-      addedObject: {fileID: 2451864735572766991}
-    - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 4
       addedObject: {fileID: 5729398521851615828}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 5
+      insertIndex: 4
       addedObject: {fileID: 404240371198025962}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 6
+      insertIndex: 5
       addedObject: {fileID: 2459154474780505477}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 7
+      insertIndex: 6
       addedObject: {fileID: 1494092360270794863}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 8
+      insertIndex: 7
       addedObject: {fileID: 2966723592418337201}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 9
+      insertIndex: 8
       addedObject: {fileID: 4802661013128246427}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 10
+      insertIndex: 9
       addedObject: {fileID: 9076593009020268349}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 11
+      insertIndex: 10
       addedObject: {fileID: 4396146367127762922}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 12
+      insertIndex: 11
       addedObject: {fileID: 9051702905056247377}
     - targetCorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
-      insertIndex: 13
+      insertIndex: 12
       addedObject: {fileID: 4911500257480705667}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1563905945391169726}
   m_SourcePrefab: {fileID: 100100000, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+--- !u!114 &235794245034300574 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2495918292934118354, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!224 &2167503566868218561 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4607878314793082253, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4860286400444197159 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7103805339203958379, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &7061032751588835638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4619336467984883322, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1563905945391169726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7061032751588835638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e13877681da61840988135bd5a99308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuScreenDayEnd
+  canvasGroup: {fileID: 7208344919910689761}
+  contentCanvasGroups:
+  - {fileID: 7420280757812684110}
+  - {fileID: 1116573023570859857}
+  - {fileID: 4851751532979822522}
+  - {fileID: 4347844009337208531}
+  - {fileID: 6579588965169751249}
+  - {fileID: 3317643533141172858}
+  - {fileID: 2019035068495053199}
+  - {fileID: 8492760260248905478}
+  - {fileID: 9145767955646698772}
+  - {fileID: 8900734881483475695}
+  showHideDuration: 0.5
+  contentShowDuration: 0.6
+  contentShowInterval: 0.3
+  gameManager: {fileID: 0}
+  customerManager: {fileID: 0}
+  creditManager: {fileID: 0}
+  dayText: {fileID: 4860286400444197159}
+  timeText: {fileID: 136693819576240031}
+  customerText: {fileID: 4912619937695084433}
+  sickText: {fileID: 4135114580449090809}
+  savingText: {fileID: 9136620580217694787}
+  earningText: {fileID: 4485029747004877114}
+  expenseText: {fileID: 4405897811577896873}
+  balanceText: {fileID: 3841318598518149837}
+  continueButton: {fileID: 235794245034300574}
+--- !u!225 &7208344919910689761 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5039477852439950509, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &7420280757812684110 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 5124216644758043138, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 2442919035565055820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &8900734881483475695 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 6513118600774374819, guid: 84f4223663bb96947b07339314c89de1, type: 3}
   m_PrefabInstance: {fileID: 2442919035565055820}
   m_PrefabAsset: {fileID: 0}

@@ -16,6 +16,10 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     
     [Space]
     [SerializeField] private UIEffectFader uiEffectFader;
+    [SerializeField] private MenuScreen dayStartScreen;
+    [SerializeField] private MenuScreen dayEndScreen;
+    [SerializeField] private MenuScreen gameCompleteScreen;
+    [SerializeField] private MenuScreen gameOverScreen;
 
     [Header("Settings")]
     [SerializeField] private int totalDays;
@@ -30,6 +34,8 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     public int Day { get; private set; }
     public event Action DayChanged;
 
+    public float TotalTimeElapsed { get; private set; }
+    
     public float TimeElapsed { get; private set; }
     public event Action TimeElapsedChanged;
     
@@ -81,6 +87,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         _isPauseAllowed = true;
         while (!creditManager.NoEnoughCredits && !customerManager.NoMoreCustomersInQueue)
         {
+            TotalTimeElapsed += Time.deltaTime;
             TimeElapsed += Time.deltaTime;
             TimeElapsedChanged?.Invoke();
             yield return null;
@@ -89,8 +96,10 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         
         // scoring
         // TODO
+        
+        
 
-        yield return null;
+        creditManager.FinaliseCredits();
     }
     
     // ======== Pausing ========
@@ -116,7 +125,15 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     
     // ======== Quitting ========
 
+    public void Restart()
+    {
+        Time.timeScale = 1f;
+        SceneLoadingManager.Instance.GotoGame();
+    }
+    
     public void ReturnToTitle()
     {
+        Time.timeScale = 1f;
+        SceneLoadingManager.Instance.GotoMainMenu();
     }
 }

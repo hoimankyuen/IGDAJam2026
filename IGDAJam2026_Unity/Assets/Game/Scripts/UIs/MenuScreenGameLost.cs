@@ -1,0 +1,46 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MenuScreenGameLost : MenuScreen
+{
+    [Header("Day End References")]
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private CustomerManager customerManager;
+    [SerializeField] private CreditManager creditManager;
+    
+    [Header("Day End Components")]
+    [SerializeField] private TMP_Text timeText;
+    [SerializeField] private TMP_Text customerText;
+    [SerializeField] private TMP_Text sickText;
+    
+    [Space]
+    [SerializeField] private TMP_Text balanceText;
+    
+    [Space]
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button backButton;
+    
+    private void Start()
+    {
+        int timeElapsed = Mathf.CeilToInt(gameManager.TotalTimeElapsed);
+        timeText.text = $"Time used: {(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
+        customerText.text = $"Customers served: {customerManager.TotalCustomersServed}";
+        sickText.text = $"Customers served: {customerManager.TotalSickCustomers}";
+
+        balanceText.text = $"Latest balance: {creditManager.Credits}";
+        
+        restartButton.onClick.AddListener(Restart);
+        backButton.onClick.AddListener(Back);
+    }
+
+    private void Restart()
+    {
+        gameManager.Restart();
+    }
+    
+    private void Back()
+    {
+        gameManager.ReturnToTitle();
+    }
+}

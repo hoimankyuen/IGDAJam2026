@@ -85,7 +85,7 @@ public class TV : MonoBehaviour
 
     private void OnCustomerServedChanged()
     {
-        customerText.text = $"{customerManager.CustomerServed}";
+        customerText.text = $"{customerManager.CustomersServed}";
     }
 
     private void OnCreditChanged()
