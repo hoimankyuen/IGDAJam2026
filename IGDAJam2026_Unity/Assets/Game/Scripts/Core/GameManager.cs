@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MoonlightTools.AudioSystem;
 using MoonlightTools.GeneralTools;
 using MoonlightTools.UIToolkit;
 using UnityEngine;
@@ -93,6 +94,9 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         ingredientManager.ResetIngredientsAsDay(day);
         customerManager.ResetCustomersAsDay(day);
 
+        // change music
+        AudioManager.Instance.PlayMusicCrossFade($"music_day{Day + 1}");
+        
         // done with day change
         uiEffectFader.FadeTo(0f, 1f);
         yield return new WaitForSeconds(1f);
