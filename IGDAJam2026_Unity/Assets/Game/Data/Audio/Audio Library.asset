@@ -13,21 +13,234 @@ MonoBehaviour:
   m_Name: Audio Library
   m_EditorClassIdentifier: com.moonlight.tools.gizmotools::MoonlightTools.AudioSystem.AudioLibrary
   audioInfos:
-  - name: Music_Title
+  - name: music_title
     clip: {fileID: 8300000, guid: 4e8109a1a5bfa644eb52d58530cb9897, type: 3}
     volumeScale: 0.8
-  - name: Music_Day1
+  - name: music_day1
     clip: {fileID: 8300000, guid: ce0ee5be0ddab6541beccce1ee3d8f6f, type: 3}
     volumeScale: 0.8
-  - name: Music_Day2
+  - name: music_day2
     clip: {fileID: 8300000, guid: db1c0abd9782c5f4b8f90fe73a7ebb4f, type: 3}
     volumeScale: 0.8
-  - name: Music_Day3
+  - name: music_day3
     clip: {fileID: 8300000, guid: 8349bf2011ac952458ccd2b89609cef7, type: 3}
     volumeScale: 0.8
-  - name: Music_Day4
+  - name: music_day4
     clip: {fileID: 8300000, guid: 53765e4a64eb26a4f86714897b80251d, type: 3}
     volumeScale: 0.8
-  - name: Music_Day5
+  - name: music_day5
     clip: {fileID: 8300000, guid: 74a61ec1c9ad76c409cbf62403363ae6, type: 3}
     volumeScale: 0.8
+  - name: 'sfx_ui_click '
+    clip: {fileID: 8300000, guid: ba452e3fe5288f64b8c0a9c0b0540baf, type: 3}
+    volumeScale: 1
+  - name: sfx_belt_button_press
+    clip: {fileID: 8300000, guid: f90f2a158e0baf744a698111e7d8a4cc, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_pickup_01
+    clip: {fileID: 8300000, guid: 6b9c63fdfec059345bb2e7b6674e2aef, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_pickup_02
+    clip: {fileID: 8300000, guid: 56ddf325b757dd74f86e6d2fc67a69d9, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_pickup_03
+    clip: {fileID: 8300000, guid: 0a501f720ce76e44eb02be4fb84c1e2f, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_drop_01
+    clip: {fileID: 8300000, guid: 81a72e7358741af43853e2d29b1339a9, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_drop_02
+    clip: {fileID: 8300000, guid: b613d1e85b76c1949b38c3e6783e34a2, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_drop_03
+    clip: {fileID: 8300000, guid: 2929825f64ab6804ca41f292a5764238, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_into_hopper
+    clip: {fileID: 8300000, guid: 83c0cbeb07a071e43957c50e59eeca81, type: 3}
+    volumeScale: 1
+  - name: sfx_ing_into_bin
+    clip: {fileID: 8300000, guid: 36c9a05453010904495d33e7eda481c5, type: 3}
+    volumeScale: 1
+  - name: sfx_machine_putdown
+    clip: {fileID: 8300000, guid: 0e3510b84097b0c459ab1bca6307e915, type: 3}
+    volumeScale: 1
+  - name: sfx_machine_button_on
+    clip: {fileID: 8300000, guid: 783f62bb0aba3d842ab738347512d48d, type: 3}
+    volumeScale: 1
+  - name: sfx_machine_button_off
+    clip: {fileID: 8300000, guid: 7d26c1f038b17e048a2eaf5b79a7aa43, type: 3}
+    volumeScale: 1
+  - name: sfx_blender_start
+    clip: {fileID: 8300000, guid: 2e17ed86bbb0da34684a295a8c8a93f6, type: 3}
+    volumeScale: 1
+  - name: sfx_blender_stop
+    clip: {fileID: 8300000, guid: 5b99cae6897181a45a6fde97e215f8ce, type: 3}
+    volumeScale: 1
+  - name: sfx_blend_good
+    clip: {fileID: 8300000, guid: 9cb01a96631a9104c82ce63141c66e09, type: 3}
+    volumeScale: 1
+  - name: sfx_blend_bad
+    clip: {fileID: 8300000, guid: 25a664be963f8dd4390afdd9c4ea8802, type: 3}
+    volumeScale: 1
+  - name: sfx_heat_on
+    clip: {fileID: 8300000, guid: 1892c502762d7f04bad75e287aa0f805, type: 3}
+    volumeScale: 1
+  - name: sfx_heat_off
+    clip: {fileID: 8300000, guid: ce9ef20170d0b594e9ef20545126102b, type: 3}
+    volumeScale: 1
+  - name: sfx_freeze_blast
+    clip: {fileID: 8300000, guid: 629e21e4b09fb204b9b9939173f47597, type: 3}
+    volumeScale: 1
+  - name: sfx_simmer_done
+    clip: {fileID: 8300000, guid: 3cf5ee7c2fa07544dbc97d805a3946f4, type: 3}
+    volumeScale: 1
+  - name: sfx_lever_pull
+    clip: {fileID: 8300000, guid: ffb74e32ec3e5784385852f9085affdd, type: 3}
+    volumeScale: 1
+  - name: sfx_jam_pour_start
+    clip: {fileID: 8300000, guid: 018aa161324103e43af8cb05c1f9b039, type: 3}
+    volumeScale: 1
+  - name: sfx_jam_pour_stop
+    clip: {fileID: 8300000, guid: 62c75c24e308bd643b872f05d272418a, type: 3}
+    volumeScale: 1
+  - name: sfx_jam_splat_hand
+    clip: {fileID: 8300000, guid: bdd26c305138cf248be9b20b8f2fa552, type: 3}
+    volumeScale: 1
+  - name: sfx_jam_splat_bin
+    clip: {fileID: 8300000, guid: 6dc066a3081901b40920d471520094df, type: 3}
+    volumeScale: 1
+  - name: sfx_customer_step
+    clip: {fileID: 8300000, guid: 84713ef1c0af7c646a2cdb80ba3b3feb, type: 3}
+    volumeScale: 1
+  - name: sfx_customer_step_01
+    clip: {fileID: 8300000, guid: 1d139e4c2ef0fb74e8c6feaaaea9f0d1, type: 3}
+    volumeScale: 1
+  - name: sfx_customer_step_02
+    clip: {fileID: 8300000, guid: 6f56ab7caddc9624e96c54d26cdf5019, type: 3}
+    volumeScale: 1
+  - name: sfx_customer_step_03
+    clip: {fileID: 8300000, guid: 50e8a0cb8cb8d1b40be658d836dd24f5, type: 3}
+    volumeScale: 1
+  - name: sfx_customer_step_04
+    clip: {fileID: 8300000, guid: 2877439f3406965409542976bff47c5d, type: 3}
+    volumeScale: 1
+  - name: sfx_speech_bubble_pop
+    clip: {fileID: 8300000, guid: 9c6feeb21400abd4bba060a43a7fe964, type: 3}
+    volumeScale: 1
+  - name: vox_ominous_man_01
+    clip: {fileID: 8300000, guid: f56705ba264a7c54f8a7e312d3017797, type: 3}
+    volumeScale: 1
+  - name: vox_ominous_man_02
+    clip: {fileID: 8300000, guid: a3660cfe95c17de479454717a75bfbf3, type: 3}
+    volumeScale: 1
+  - name: vox_ominous_man_03
+    clip: {fileID: 8300000, guid: 9c3d8cc18a75088449c0e9c7f7470bb7, type: 3}
+    volumeScale: 1
+  - name: vox_mafia_01
+    clip: {fileID: 8300000, guid: 3505942f05875214c910ec090444ea24, type: 3}
+    volumeScale: 1
+  - name: vox_mafia_02
+    clip: {fileID: 8300000, guid: 231a335f416dc384ebf5dc3ad36114c0, type: 3}
+    volumeScale: 1
+  - name: vox_mafia_03
+    clip: {fileID: 8300000, guid: def92c10130535f4e81eae9381fc27f7, type: 3}
+    volumeScale: 1
+  - name: vox_old_man_01
+    clip: {fileID: 8300000, guid: 0b10082a0dc7e0b4f9632fa386138a55, type: 3}
+    volumeScale: 1
+  - name: vox_old_man_02
+    clip: {fileID: 8300000, guid: a350317cc83a2fb4195dce317c97c56a, type: 3}
+    volumeScale: 1
+  - name: vox_old_man_03
+    clip: {fileID: 8300000, guid: 7e05385223b74c545b02988e6a7ff9b2, type: 3}
+    volumeScale: 1
+  - name: vox_woman_mother_01
+    clip: {fileID: 8300000, guid: df7cf61027cd6864285079a407fd0fe9, type: 3}
+    volumeScale: 1
+  - name: vox_woman_mother_02
+    clip: {fileID: 8300000, guid: e4bc2924353a37741b9989df2e0fd275, type: 3}
+    volumeScale: 1
+  - name: vox_woman_mother_03
+    clip: {fileID: 8300000, guid: 6b1370acdae97684c94370d31c832c43, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_01
+    clip: {fileID: 8300000, guid: c31af8dd98a747b4c8f2559f1f5c2166, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_02
+    clip: {fileID: 8300000, guid: 205ac0fdd956ae043bc5032f7cbe9fb3, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_03
+    clip: {fileID: 8300000, guid: 384982a0d72f5474db43a7831364e0d6, type: 3}
+    volumeScale: 1
+  - name: vox_burn_male_01
+    clip: {fileID: 8300000, guid: cbdc2a3b7e0719f4c8cd7ad261028dde, type: 3}
+    volumeScale: 1
+  - name: vox_burn_male_02
+    clip: {fileID: 8300000, guid: cf0027c650b9b48489f9acf847119165, type: 3}
+    volumeScale: 1
+  - name: vox_burn_male_03
+    clip: {fileID: 8300000, guid: 04e9e86928a141b42bcd372c88daf7b7, type: 3}
+    volumeScale: 1
+  - name: vox_burn_female_01
+    clip: {fileID: 8300000, guid: 5d1c545ff8d0d4243968f30363da79ac, type: 3}
+    volumeScale: 1
+  - name: vox_burn_female_02
+    clip: {fileID: 8300000, guid: c44ba47add139e746b2ef382347e25da, type: 3}
+    volumeScale: 1
+  - name: vox_burn_female_03
+    clip: {fileID: 8300000, guid: 0875b3b7fb6ae26458965f8541e349ca, type: 3}
+    volumeScale: 1
+  - name: vox_burn_ominous_man_01
+    clip: {fileID: 8300000, guid: 48ffd06d61872e24ca138ed0a84e894a, type: 3}
+    volumeScale: 1
+  - name: vox_burn_ominous_man_02
+    clip: {fileID: 8300000, guid: ce7ca2d895cb93a4284d2d9206a98221, type: 3}
+    volumeScale: 1
+  - name: vox_burn_ominous_man_03
+    clip: {fileID: 8300000, guid: 1246f15d7a3106a46a4a469f6d3c6ea1, type: 3}
+    volumeScale: 1
+  - name: vox_burn_mafia_01
+    clip: {fileID: 8300000, guid: 0bd48a8d900a20d4285076f35829aa36, type: 3}
+    volumeScale: 1
+  - name: vox_burn_mafia_02
+    clip: {fileID: 8300000, guid: c4cfde789254b0d4089fc94c5ee38799, type: 3}
+    volumeScale: 1
+  - name: vox_burn_mafia_03
+    clip: {fileID: 8300000, guid: 51b68cf4db4c54c40874e1707e56d12a, type: 3}
+    volumeScale: 1
+  - name: vox_burn_old_man_01
+    clip: {fileID: 8300000, guid: 29233d1b402dbe241b7d884718b5b284, type: 3}
+    volumeScale: 1
+  - name: vox_burn_old_man_02
+    clip: {fileID: 8300000, guid: 02ad864f916decf41b1f1d2f36812076, type: 3}
+    volumeScale: 1
+  - name: vox_burn_old_man_03
+    clip: {fileID: 8300000, guid: 026ea3f9c4036eb47bccd2c47e034d74, type: 3}
+    volumeScale: 1
+  - name: vox_burn_woman_mother_01
+    clip: {fileID: 8300000, guid: 302ed1838d921b84c8ef7562eacdcfc5, type: 3}
+    volumeScale: 1
+  - name: vox_burn_woman_mother_02
+    clip: {fileID: 8300000, guid: f0ab695ded4f84b4bad1b24ecb261b38, type: 3}
+    volumeScale: 1
+  - name: vox_burn_woman_mother_03
+    clip: {fileID: 8300000, guid: a6b6f33a06f174d4babf4ae36649a912, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_01
+    clip: {fileID: 8300000, guid: c31af8dd98a747b4c8f2559f1f5c2166, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_02
+    clip: {fileID: 8300000, guid: 205ac0fdd956ae043bc5032f7cbe9fb3, type: 3}
+    volumeScale: 1
+  - name: vox_mysterious_girl_03
+    clip: {fileID: 8300000, guid: 384982a0d72f5474db43a7831364e0d6, type: 3}
+    volumeScale: 1
+  - name: sfx_pay_good
+    clip: {fileID: 8300000, guid: 09422862498cb3245b47cd9e60893217, type: 3}
+    volumeScale: 1
+  - name: sfx_pay_poor
+    clip: {fileID: 8300000, guid: b8ca63cfa0704264fb94e4c39bf6dd7e, type: 3}
+    volumeScale: 1
+  - name: sfx_day_end_bell
+    clip: {fileID: 8300000, guid: 311cecd044570f24b9ba6cafb9dd6f85, type: 3}
+    volumeScale: 1
