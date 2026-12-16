@@ -231,7 +231,7 @@ public class JamMachine : DraggableObject
         isBlending = false ; 
         if( pointerPosition >= blendingOverPercentage){
             isOverBlended = true ;
-            UpperOverlay.StopBlinking();
+            
         } else if(pointerPosition >= blendingDonePercentage){
 
         } else {
@@ -330,9 +330,7 @@ public class JamMachine : DraggableObject
     
     private void StopSimmering()
     {
-        if(isBurnt){
-            LowerOverlay.StopBlinking();
-        }
+        
         isSimmering = false;
         isJamDone = true ; 
         Debug.Log("Simmering stopped");
@@ -391,8 +389,9 @@ public class JamMachine : DraggableObject
         isBlending = false ;
         pointerPosition = 0f ;
         blenderDisplay.SetProgress(0f);
-        blenderButton.SetCovered(false);
+        blenderButton.SetCovered(true);
         blenderButton.SetIsOn(false);
+        UpperOverlay.StopBlinking();
 
         isSimmering = false ;
         simmeringProgress = 0f ;
@@ -400,6 +399,8 @@ public class JamMachine : DraggableObject
         simmeringProgress = 0f ;
         simmerDisplay.SetProgress(0f);
         temperatureDisplay.SetValue(0.5f);
+        LowerOverlay.StopBlinking();
+        
         
 
         isJamDone = false ; 
