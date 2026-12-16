@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using MoonlightTools.AudioSystem;
 using MoonlightTools.GeneralTools;
 using UnityEngine;
 
@@ -66,6 +67,7 @@ public class JamMachineBlender : IngredientDropTarget
     public override void IngredientReceived(DraggableIngredient ingredient ){
         jamMachine.AddIngredient(ingredient.Data);
         ingredient.DespawnIngredient();
+        AudioManager.Instance.PlaySoundEffect("sfx_ing_into_hopper");
     }
 
     public void SetShaking(bool shaking)

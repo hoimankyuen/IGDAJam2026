@@ -20,6 +20,8 @@ public class BeltButton : WorldPressableObject
     {
         buttonSpriteRenderer.sprite = buttonOnSprite;
         Pressed?.Invoke();
+        
+        AudioManager.Instance.PlaySoundEffect("sfx_belt_button_press");
     }
 
     protected override void OnReleased()

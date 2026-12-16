@@ -1,3 +1,4 @@
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 
 public class DraggableObject : MonoBehaviour
@@ -75,7 +76,11 @@ public class DraggableObject : MonoBehaviour
         {
             rb.bodyType = RigidbodyType2D.Kinematic;
         }
+
+        OnStartDrag(PointerInput.Instance.PointerWorldPosition);
     }
+        
+    protected virtual void OnStartDrag(Vector3 pressPosition) { }
 
     private void HandleUp()
     {

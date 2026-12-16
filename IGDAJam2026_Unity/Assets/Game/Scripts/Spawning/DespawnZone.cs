@@ -1,4 +1,5 @@
 using System;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 
 public class DespawnZone : MonoBehaviour
@@ -10,11 +11,13 @@ public class DespawnZone : MonoBehaviour
             if(!ingredient.IsBeingDragged)
             {
                 ingredient.DespawnIngredient();
+                AudioManager.Instance.PlaySoundEffect("sfx_ing_into_bin");
             }
         }
         if(other.TryGetComponent<Jam>(out Jam jam))
         {
             jam.DespawnJam();
+            AudioManager.Instance.PlaySoundEffect("sfx_jam_splat_hand");
         }
     }
 
@@ -25,6 +28,7 @@ public class DespawnZone : MonoBehaviour
             if(!ingredient.IsBeingDragged)
             {
                 ingredient.DespawnIngredient();
+                AudioManager.Instance.PlaySoundEffect("sfx_ing_into_bin");
             }
         }
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -46,6 +47,7 @@ public class Hand : MonoBehaviour
         {
             CollectedJams.Add(jam);
             JamCollected?.Invoke();
+            AudioManager.Instance.PlaySoundEffect("sfx_jam_splat_hand");
         }
     }
 

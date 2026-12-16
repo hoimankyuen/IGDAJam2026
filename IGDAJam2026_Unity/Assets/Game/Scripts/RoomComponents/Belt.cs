@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 
 public class Belt : MonoBehaviour

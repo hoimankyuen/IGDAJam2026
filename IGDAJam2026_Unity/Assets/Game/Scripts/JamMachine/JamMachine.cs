@@ -136,7 +136,21 @@ public class JamMachine : DraggableObject
         UpdateTemperature();
     }
 
-    //Jam ingredients 
+    // ======== Drag Drop Messages ========
+    
+    protected override void OnStartDrag(Vector3 pressPosition)
+    {
+        base.OnStartDrag(pressPosition);
+    }
+    
+    protected override void OnEndDrag(Vector3 releasePosition)
+    {
+        base.OnEndDrag(releasePosition);
+        
+        AudioManager.Instance.PlaySoundEffect("sfx_machine_putdown");
+    }
+    
+    // ======== Jam ingredients ========
 
     public void AddIngredient(IngredientData data){
         jamIngredients.Add(data);
@@ -199,6 +213,7 @@ public class JamMachine : DraggableObject
             blender.SetShaking(true);
             dustEffect.Play();
             blenderLoopSound.Play();
+            AudioManager.Instance.PlaySoundEffect("sfx_blender_start");
         }
     }
 
@@ -242,18 +257,21 @@ public class JamMachine : DraggableObject
         isBlending = false ; 
         if( pointerPosition >= blendingOverPercentage){
             isOverBlended = true;
+            AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
             
         } else if(pointerPosition >= blendingDonePercentage){
-
+            AudioManager.Instance.PlaySoundEffect("sfx_blend_good");
         } else
         {
             isUnderBlended = true;
             UpperOverlay.StartBlinking();
+            AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
         }
         blenderButton.SetCovered(true);
         blender.SetShaking(false);
         dustEffect.Stop();
         blenderLoopSound.Stop();
+        AudioManager.Instance.PlaySoundEffect("sfx_blender_stop");
         StartSimmering();
     }
 
@@ -456,10 +474,5 @@ public class JamMachine : DraggableObject
     public void ResetPosition()
     {
         transform.position = initialPosition;
-    }
-
-    protected override void OnEndDrag(Vector3 releasePosition)
-    {
-        AudioManager.Instance.PlaySoundEffect("sfx_machine_putdown");
     }
 }

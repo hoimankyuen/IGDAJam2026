@@ -1,6 +1,8 @@
 using UnityEngine;
 using System;
 using System.Collections;
+using MoonlightTools.AudioSystem;
+using Random = UnityEngine.Random;
 
 public class DraggableIngredient : DraggableObject
 {
@@ -18,12 +20,19 @@ public class DraggableIngredient : DraggableObject
 
         IngredientManager.Instance.RegisterIngredient(this);
     }
+
+    protected override void OnStartDrag(Vector3 pressPosition)
+    {
+        base.OnStartDrag(pressPosition);
+        AudioManager.Instance.PlaySoundEffect($"sfx_ing_pickup_0{Random.Range(0, 3)}");
+    }
     
     protected override void OnEndDrag(Vector3 releasePosition)
     {
         base.OnEndDrag(releasePosition);
         
         OnDropped?.Invoke(this, releasePosition, ingredientData);
+        AudioManager.Instance.PlaySoundEffect($"sfx_ing_drop_0{Random.Range(0, 3)}");
     }
 
     public void DespawnIngredient()
