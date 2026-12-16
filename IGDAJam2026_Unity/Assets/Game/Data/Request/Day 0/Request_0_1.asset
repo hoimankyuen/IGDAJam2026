@@ -18,7 +18,11 @@ MonoBehaviour:
   - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?"
   SatisfiedResponse: Thanks, babes!
   HotResponse: OWWW! That's hot!
-  DissatisfiedResponse: What is this???
+  IncompleteResponse: What is this trash?
+  UnderBlendedResponse: That's almost solid. Is this even blended?
+  OverBlendedResponse: That's got not texture. How long did you blend it?
+  BurntResponse: You burnt it!
+  WrongOrderResponse: That's not what I ordered! It's the wrong colour.
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

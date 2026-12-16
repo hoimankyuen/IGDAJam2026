@@ -1,3 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using MoonlightTools.GeneralTools;
 using UnityEngine;
 
 public class JamMachineBlender : IngredientDropTarget
@@ -20,6 +24,8 @@ public class JamMachineBlender : IngredientDropTarget
     public bool IsCovered { get; private set; }
     
     public bool IsFilled { get; private set; }
+    
+    private Coroutine _shakeCoroutine;
     
     // ======== Unity Message ========
 
@@ -60,6 +66,46 @@ public class JamMachineBlender : IngredientDropTarget
     public override void IngredientReceived(DraggableIngredient ingredient ){
         jamMachine.AddIngredient(ingredient.Data);
         ingredient.DespawnIngredient();
+    }
 
+    public void SetShaking(bool shaking)
+    {
+        if (shaking)
+        {
+            if (_shakeCoroutine != null)
+                return;
+
+            _shakeCoroutine = StartCoroutine(ShakingSequence());
+        }
+        else
+        {
+            if (_shakeCoroutine == null)
+                return;
+            
+            StopCoroutine(_shakeCoroutine);
+            _shakeCoroutine = null;
+            
+            transform.localEulerAngles = Vector3.zero;
+        }
+    }
+
+    private IEnumerator ShakingSequence()
+    {
+        transform.localEulerAngles = Vector3.zero;
+        while (true)
+        {
+            yield return CoroutineUtils.LerpWithTime(0.1f, t =>
+            {
+                transform.localEulerAngles = new Vector3(0f, 0f, Mathf.Lerp(0, -2.5f, t));
+            });
+            yield return CoroutineUtils.LerpWithTime(0.2f, t =>
+            {
+                transform.localEulerAngles = new Vector3(0f, 0f, Mathf.Lerp(-2.5f, 2.5f, t));
+            });
+            yield return CoroutineUtils.LerpWithTime(0.1f, t =>
+            {
+                transform.localEulerAngles = new Vector3(0f, 0f, Mathf.Lerp(2.5f, 0f, t));
+            });
+        }
     }
 }

@@ -366,18 +366,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: LowerOverlay
-      value: 
-      objectReference: {fileID: 1487496185}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: UpperOverlay
-      value: 
-      objectReference: {fileID: 1070451969}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: simmeringFullDuration
-      value: 6
-      objectReference: {fileID: 0}
     - target: {fileID: 7526214557541512374, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_Name
       value: JamMachine
@@ -522,17 +510,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 461688047}
   m_CullTransparentMesh: 1
---- !u!114 &484341141 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2089060922446592137, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-  m_PrefabInstance: {fileID: 863540735}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -831,18 +808,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: LowerOverlay
-      value: 
-      objectReference: {fileID: 1195260292}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: UpperOverlay
-      value: 
-      objectReference: {fileID: 484341141}
-    - target: {fileID: 5695486112352907799, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-      propertyPath: simmeringFullDuration
-      value: 6
-      objectReference: {fileID: 0}
     - target: {fileID: 7526214557541512374, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
       propertyPath: m_Name
       value: JamMachine
@@ -1028,17 +993,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f8778212b842e42b34c9890edd8b6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1070451969 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2089060922446592137, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-  m_PrefabInstance: {fileID: 388587297}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1001 &1100718543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1116,17 +1070,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82789f9686c39af47a8b1a40ab63a0d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerManager
---- !u!114 &1195260292 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2038137462550110209, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-  m_PrefabInstance: {fileID: 863540735}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!4 &1287363480 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4887920272014377242, guid: 22849569c4ef200429a7fcfa00dee8ea, type: 3}
@@ -1224,17 +1167,6 @@ MonoBehaviour:
   blocker: {fileID: 461688047}
   totalDays: 5
   initialCredits: 100
---- !u!114 &1487496185 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2038137462550110209, guid: d4b8f9e64102dfb4a8e865f8957a4ebf, type: 3}
-  m_PrefabInstance: {fileID: 388587297}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568ee2ed312f910498e1e25f937b74d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineOverlay
 --- !u!1 &1630331621
 GameObject:
   m_ObjectHideFlags: 0

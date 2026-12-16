@@ -201,7 +201,11 @@ public class CustomerManager : MonoBehaviour
         }
         else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
         {
-            response.Add(request.OverblendedResponse);
+            response.Add(request.OverBlendedResponse);
+        }
+        else if (jams.Count(x => x.IsUnderBlended) > requiredCorrectJams)
+        {
+            response.Add(request.UnderBlendedResponse);
         }
         else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams) 
         {

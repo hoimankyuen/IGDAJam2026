@@ -12,9 +12,10 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineProgressDisplay blenderDisplay;
     [SerializeField] private JamMachineProgressDisplay simmerDisplay;
     [SerializeField] private JamMachineTemperatureDisplay temperatureDisplay;
-    [SerializeField] private JamMachineOverlay UpperOverlay ;
-    [SerializeField] private JamMachineOverlay LowerOverlay ;
-
+    [SerializeField] private JamMachineOverlay UpperOverlay;
+    [SerializeField] private JamMachineOverlay LowerOverlay;
+    [SerializeField] private ParticleSystem dustEffect;
+    [SerializeField] private ParticleSystem steamEffect;
 
 
     [Header("Settings")] 
@@ -35,10 +36,11 @@ public class JamMachine : DraggableObject
     [Header("Blending Minigame Settings")] 
     [SerializeField] private float baseSpeed = 0.5f;
  
-    private bool isBlending = false ; 
-    private float pointerPosition = 0f ; 
-    private float currentSpeed ;
-    private bool isOverBlended = false ;
+    private bool isBlending = false; 
+    private bool isUnderBlended = false;
+    private bool isOverBlended = false;
+    private float pointerPosition = 0f; 
+    private float currentSpeed;
     
     [Space]
     [Header("Simmering Minigame Settings")]
@@ -46,11 +48,11 @@ public class JamMachine : DraggableObject
     [SerializeField] private float freezeRate = 0.15f;
     [SerializeField] private float coolRate = 0.05f;
     
-    private bool isSimmering = false ;
-    private bool isBurnt = false ;
-    private bool isJamDone = false ;
-    private float currentTemperature ; 
-    private float simmeringProgress = 0f ; 
+    private bool isSimmering = false;
+    private bool isBurnt = false;
+    private bool isJamDone = false;
+    private float currentTemperature; 
+    private float simmeringProgress = 0f; 
     
 
     private bool _dispensingJam;
@@ -188,7 +190,8 @@ public class JamMachine : DraggableObject
         if(blenderButton.IsOn && !isBlending){
             blender.SetCovered(true);
             StartBlending();
-
+            blender.SetShaking(true);
+            dustEffect.Play();
         }
     }
 
@@ -231,17 +234,19 @@ public class JamMachine : DraggableObject
         if (!isBlending){ return; }
         isBlending = false ; 
         if( pointerPosition >= blendingOverPercentage){
-            isOverBlended = true ;
+            isOverBlended = true;
             
         } else if(pointerPosition >= blendingDonePercentage){
 
-        } else {
-
+        } else
+        {
+            isUnderBlended = true;
+            UpperOverlay.StartBlinking();
         }
         blenderButton.SetCovered(true);
+        blender.SetShaking(false);
+        dustEffect.Stop();
         StartSimmering();
-
-
     }
 
     
@@ -300,7 +305,7 @@ public class JamMachine : DraggableObject
             StopSimmering();
         } else if( (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f)  &&  !heaterButton.IsOn){
 
-            StopSimmering();
+            //StopSimmering();
         }
 
         if( heaterButton.IsOn && freezerButton.IsOn){
@@ -308,13 +313,30 @@ public class JamMachine : DraggableObject
         }
        
         float speed = 1f/simmeringFullDuration;
-        bool simmeringTemp = (currentTemperature >= hotPercentage );
+        bool simmeringTemp = currentTemperature >= hotPercentage;
 
+        /*
         if( heaterButton.IsOn && simmeringTemp ){
             simmeringProgress += speed * Time.deltaTime ;
 
         } else if ( freezerButton.IsOn && !heaterButton.IsOn){
             simmeringProgress -=speed * Time.deltaTime ;
+        }
+        */
+        if (simmeringTemp)
+        {
+            simmeringProgress += speed * Time.deltaTime;
+            if (!steamEffect.isPlaying)
+            {
+                steamEffect.Play();
+            }
+        }
+        else
+        {
+            if (steamEffect.isPlaying)
+            {
+                steamEffect.Stop();
+            }
         }
 
         if(simmeringProgress >= simmeringOverPercentage && isSimmering){
@@ -329,9 +351,9 @@ public class JamMachine : DraggableObject
     
     private void StopSimmering()
     {
-        
         isSimmering = false;
         isJamDone = true ; 
+        steamEffect.Stop();
         Debug.Log("Simmering stopped");
        
 
@@ -354,12 +376,11 @@ public class JamMachine : DraggableObject
         
         if (Time.time - _lastDispenseTime < 1 / dispenseJamRate)
             return;
-
         
         // retrieve info
-        bool isHot = currentTemperature > hotPercentage;
+        bool isHot = currentTemperature > coolPercentage;
         bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
-        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
+        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isUnderBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
         _lastDispenseTime = Time.time;
     }
 
@@ -388,20 +409,28 @@ public class JamMachine : DraggableObject
         blender.SetFilled(false);
         
         isBlending = false;
+        isUnderBlended = false;
+        isOverBlended = false;
         pointerPosition = 0f;
         blenderDisplay.SetProgress(0f);
         blenderButton.SetCovered(true);
         blenderButton.SetIsOn(false);
+        blender.SetShaking(false);
+        dustEffect.Stop();
         UpperOverlay.StopBlinking();
-
+        
         isSimmering = false;
+        isBurnt = false;
+        isJamDone = false;
         simmeringProgress = 0f;
         currentTemperature = 0f;
         simmeringProgress = 0f;
         simmerDisplay.SetProgress(0f);
         temperatureDisplay.SetValue(0.5f);
+        steamEffect.Stop();
         LowerOverlay.StopBlinking();
-        
+
+  
         isJamDone = false; 
         jamIngredients.Clear();
         

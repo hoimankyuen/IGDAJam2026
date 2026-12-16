@@ -17,7 +17,11 @@ MonoBehaviour:
   - "Give me my Blueberry Jam or I\u2019ll fucking strangle you. "
   SatisfiedResponse: uhhhgn that's good, oh
   HotResponse: OWWW! That's hot!
-  DissatisfiedResponse: What is this trash?
+  IncompleteResponse: What is this trash?
+  UnderBlendedResponse: That's almost solid. Is this even blended?
+  OverBlendedResponse: That's got not texture. How long did you blend it?
+  BurntResponse: You burnt it!
+  WrongOrderResponse: That's not what I ordered! It's the wrong colour.
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1

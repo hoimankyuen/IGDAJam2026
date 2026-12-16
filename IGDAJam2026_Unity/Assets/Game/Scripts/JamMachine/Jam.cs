@@ -20,6 +20,7 @@ public class Jam : ManagedPooledObject<JamManager>
     public bool IsHot { get; private set; }
     public bool IsCompleted { get; private set; }
     public bool IsOverBlended { get; private set; }
+    public bool IsUnderBlended { get; private set; }
     public bool IsBurnt { get; private set; }
     public bool CauseSickness { get; private set; }
     public IngredientColour Colour { get; private set; }
@@ -28,7 +29,7 @@ public class Jam : ManagedPooledObject<JamManager>
     
     // ======== Spawning & Despawning ========
     
-    public void Setup(bool isHot, bool isCompleted, bool isOverBlended, bool isBurnt, bool causeSickness, IngredientColour colour)
+    public void Setup(bool isHot, bool isCompleted, bool isOverBlended, bool isUnderBlended, bool isBurnt, bool causeSickness, IngredientColour colour)
     {
         _despawning = false;
         rigidBody.bodyType = RigidbodyType2D.Dynamic;
@@ -38,11 +39,12 @@ public class Jam : ManagedPooledObject<JamManager>
         IsHot = isHot;
         IsCompleted = isCompleted;
         IsOverBlended = isOverBlended;
+        IsUnderBlended = isUnderBlended;
         IsBurnt = isBurnt;
         CauseSickness = causeSickness;
         Colour = colour;
 
-        spriteRenderer.color = !IsBurnt ? burntColour : Colour switch
+        spriteRenderer.color = IsBurnt ? burntColour : Colour switch
             {
                 IngredientColour.Red => redColour,
                 IngredientColour.Blue => blueColour,
@@ -50,6 +52,8 @@ public class Jam : ManagedPooledObject<JamManager>
                 IngredientColour.Other => mixedColour,
                 _ => mixedColour
             };
+        
+        Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
     }
     
     public void DespawnJam()

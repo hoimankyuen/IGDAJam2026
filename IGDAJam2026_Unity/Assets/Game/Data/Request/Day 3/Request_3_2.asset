@@ -18,7 +18,11 @@ MonoBehaviour:
   - "Can I get some Blueberry Jam? You know Marty. He\u2019s the Blueberry boy, haha."
   SatisfiedResponse: Marty will love it!
   HotResponse: OWWW! That's hot!
-  DissatisfiedResponse: What is this trash?
+  IncompleteResponse: What is this trash?
+  UnderBlendedResponse: That's almost solid. Is this even blended?
+  OverBlendedResponse: That's got not texture. How long did you blend it?
+  BurntResponse: You burnt it!
+  WrongOrderResponse: That's not what I ordered! It's the wrong colour.
   IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1
