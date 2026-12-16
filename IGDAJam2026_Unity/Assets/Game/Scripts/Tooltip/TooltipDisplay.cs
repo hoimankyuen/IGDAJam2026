@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoonlightTools.GeneralTools;
 using TMPro;
 using UnityEngine;
 
@@ -38,6 +39,8 @@ public class TooltipDisplay : MonoBehaviour
     
     private Collider2D _lastDetectedCollider;
     private bool _tooltipAvailable;
+
+    private bool _isShowing;
     
     // ======== Unity Messages ========
     
@@ -122,12 +125,8 @@ public class TooltipDisplay : MonoBehaviour
 
     private void ResolveTooltipDisplay()
     {
-        ShowTooltip(_tooltipAvailable && !PointerInput.Instance.IsPointerDown);
-    }
-    
-    private void ShowTooltip(bool show)
-    {
-        canvasGroup.DOFade(show ? 1f : 0f, 0.3f);
+        _isShowing = _tooltipAvailable && !PointerInput.Instance.IsPointerDown;
+        canvasGroup.alpha = Mathf.Clamp01(canvasGroup.alpha + (1f / 0.3f) * (_isShowing ? 1f : -1f) * Time.deltaTime);
     }
 
     private void PopulateTooltip(DraggableIngredient ingredient)

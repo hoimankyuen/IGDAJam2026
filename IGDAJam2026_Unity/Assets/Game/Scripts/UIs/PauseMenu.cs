@@ -19,6 +19,9 @@ public class PauseMenu : MonoBehaviour
 
     [Header("Settings")] 
     [SerializeField] private float showHideDuration;
+
+    private bool _isPauseButtonShowing = true;
+    private bool _isPauseMenuShowing = true;
     
     // ======== Unity Message ========
 
@@ -86,6 +89,10 @@ public class PauseMenu : MonoBehaviour
     
     private void ShowPauseButton(bool show)
     {
+        if (_isPauseButtonShowing == show)
+            return;
+        _isPauseButtonShowing = show;
+
         if (show)
         {
             normalGroup.interactable = true;
@@ -103,6 +110,10 @@ public class PauseMenu : MonoBehaviour
     
     private void ShowPauseMenu(bool show)
     {
+        if (_isPauseMenuShowing == show)
+            return;
+        _isPauseMenuShowing = show;
+        
         if (show)
         {
             pausedGroup.interactable = true;
