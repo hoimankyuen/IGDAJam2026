@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MoonlightTools.AudioSystem;
 using MoonlightTools.MathTools;
 using UnityEditor.Compilation;
 using UnityEngine;
@@ -219,6 +220,7 @@ public class CustomerManager : MonoBehaviour
         {
             response.Add(request.SatisfiedResponse);
             CreditManager.Instance.ReceiveCredits(50);
+            AudioManager.Instance.PlaySoundEffect("sfx_pay_good");
             served = true;
         }
         else

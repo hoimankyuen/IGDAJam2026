@@ -1,3 +1,4 @@
+using MoonlightTools.AudioSystem;
 using System;
 using UnityEngine;
 
@@ -41,6 +42,14 @@ public class JamMachineButton : WorldPressableObject
     {
         if (IsCovered)
             return;
+        if (gameObject.name == "Lever")
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_lever_pull");
+        }
+        else
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_machine_button_on");
+        }
 
         SetIsOn(!IsOn);
     }
@@ -48,6 +57,14 @@ public class JamMachineButton : WorldPressableObject
     protected override void OnReleased()
     {
         // do nothing as this is a toggle
+        if (gameObject.name == "Lever")
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_lever_pull");
+        }
+        else
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_machine_button_off");
+        }
     }
     
     // ======== Appearance ========

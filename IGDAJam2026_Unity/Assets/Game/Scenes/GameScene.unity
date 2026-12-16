@@ -1175,7 +1175,7 @@ MonoBehaviour:
   gameOverScreen: {fileID: 4557626128320114184}
   blocker: {fileID: 461688047}
   totalDays: 5
-  initialCredits: 100
+  initialCredits: 125
 --- !u!1 &1630331621
 GameObject:
   m_ObjectHideFlags: 0

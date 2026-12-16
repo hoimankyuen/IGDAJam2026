@@ -83,6 +83,8 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         TimeElapsed = 0f;
         TimeElapsedChanged?.Invoke();
 
+        AudioManager.Instance.PlaySoundEffect("sfx_day_end_bell");
+
         // reset systems
         foreach (JamMachine jamMachine in jamMachines)
         {
