@@ -199,6 +199,8 @@ public class CustomerManager : MonoBehaviour
         if (jams.Count(x => x.IsHot) > requiredCorrectJams)
         {
             response.Add(request.HotResponse);
+            var clipNumber = UnityEngine.Random.Range(1, 3);
+            AudioManager.Instance.PlaySoundEffect("vox_burn_female_0" + clipNumber);
         }
         else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
         {
@@ -208,7 +210,7 @@ public class CustomerManager : MonoBehaviour
         {
             response.Add(request.UnderBlendedResponse);
         }
-        else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams) 
+        else if (jams.Count(x => x.IsBurnt) > requiredCorrectJams) 
         {
             response.Add(request.BurntResponse);
         }
