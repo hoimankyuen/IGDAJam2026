@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: Limescale Remover
   Type: 0
   Colour: 4
-  Price: 20
+  Price: 10
+  CauseSickness: 1
   Sprite: {fileID: 21300000, guid: 85272a64bb8b325479d8f85492a40d3f, type: 3}
   Prefab: {fileID: 4071212390878309673, guid: 143483f33c0bfd646a5487562ff38dba, type: 3}

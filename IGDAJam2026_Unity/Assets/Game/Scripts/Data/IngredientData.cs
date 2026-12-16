@@ -24,6 +24,7 @@ public class IngredientData : ScriptableObject
     public IngredientType Type;
     public IngredientColour Colour;
     public float Price;
+    public bool CauseSickness;
     
     [Space]
     public Sprite Sprite;

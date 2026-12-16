@@ -16,5 +16,6 @@ MonoBehaviour:
   Type: 2
   Colour: 0
   Price: 10
+  CauseSickness: 1
   Sprite: {fileID: 21300000, guid: 7a357c0c8b2a8c04aab686ebce89c8c4, type: 3}
   Prefab: {fileID: 6343687204877439974, guid: 6ac202f77c17d8847816d0066f982fe6, type: 3}

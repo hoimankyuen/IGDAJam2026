@@ -21,6 +21,7 @@ public class CustomerManager : MonoBehaviour
 
     [Space] // can move these to customer later if we want per customer behaviour
     [SerializeField] private float jamCheckDelay;
+    [SerializeField] private float customerLeaveDelay;
     [SerializeField] private int requiredJams;
     [SerializeField] private int requiredCorrectJams;
     
@@ -86,6 +87,8 @@ public class CustomerManager : MonoBehaviour
 
         CustomersServed = 0;
         CustomerServedChanged?.Invoke();
+
+        SickCustomers = 0;
         
         _customerEntering = false;
     }
@@ -184,46 +187,54 @@ public class CustomerManager : MonoBehaviour
 
     private IEnumerator JamCheckSequence(Jam[] jams)
     {
-        var lastJam = jams.Last();
+        yield return new WaitForSeconds(jamCheckDelay);
+        
+        //var lastJam = jams.Last();
         speechManager.HideSpeech();
+        
         var request = _customers.First().requestData;
         List<string> response = new List<string>();
-
-        if (lastJam.IsHot)
+        if (jams.Count(x => x.IsHot) > requiredCorrectJams)
         {
             response.Add(request.HotResponse);
         }
-        else if (lastJam.IsOverBlended)
+        else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
         {
             response.Add(request.OverblendedResponse);
         }
-        else if (lastJam.IsBurnt) 
+        else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams) 
         {
             response.Add(request.BurntResponse);
         }
-        else if (!lastJam.IsCompleted)
+        else if (jams.Count(x => !x.IsCompleted) > requiredCorrectJams)
         {
             response.Add(request.IncompleteResponse);
         }
-        else if( lastJam.Colour != request.IngredientColour)
-        {
-            response.Add(request.WrongOrderResponse);
-        } else
+        else if (jams.Count(x => x.Colour == request.IngredientColour) > requiredCorrectJams)
         {
             response.Add(request.SatisfiedResponse);
             CreditManager.Instance.ReceiveCredits(50);
         }
+        else
+        {
+            response.Add(request.WrongOrderResponse);
+        } 
 
         speechManager.ShowSpeech(response);
 
-        yield return new WaitForSeconds(jamCheckDelay);
+        yield return new WaitForSeconds(customerLeaveDelay);
         
         ExitFirstCustomer();
-
-
+        
         TotalCustomersServed++; 
         CustomersServed++;
         CustomerServedChanged?.Invoke();
+
+        if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
+        {
+            TotalSickCustomers++;
+            SickCustomers++;
+        }
         
         _jamCheckCoroutine = null;
     }

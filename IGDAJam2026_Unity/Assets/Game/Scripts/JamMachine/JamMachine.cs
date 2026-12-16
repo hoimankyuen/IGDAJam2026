@@ -72,6 +72,7 @@ public class JamMachine : DraggableObject
     public bool CurrentHasVolume { get; private set; }
     public bool CurrentHasSweetening { get; private set; }
     public bool CurrentHasSouring { get; private set; }
+    public bool CurrentCauseSickness { get; private set; }
     
     // ======== Unity Messages ========
 
@@ -149,6 +150,7 @@ public class JamMachine : DraggableObject
         CurrentHasVolume = false;
         CurrentHasSweetening = false;
         CurrentHasSouring = false;
+        CurrentCauseSickness = false;
         
         foreach (IngredientData ingredient in jamIngredients)
         {
@@ -170,6 +172,11 @@ public class JamMachine : DraggableObject
             if (ingredient.Type == IngredientType.SouringAgent)
             {
                 CurrentHasSouring = true;
+            }
+
+            if (ingredient.CauseSickness)
+            {
+                CurrentCauseSickness = true;
             }
         }
     }
@@ -276,7 +283,6 @@ public class JamMachine : DraggableObject
 
         if(!heaterButton.IsOn && !freezerButton.IsOn || heaterButton.IsOn && freezerButton.IsOn){ 
             if(_dispensingJam ){
-                currentTemperature = currentTemperature ;
                 return;
             } else {
                 currentTemperature -= coolRate *Time.deltaTime ;
@@ -360,7 +366,7 @@ public class JamMachine : DraggableObject
         // retrieve info
         bool isHot = currentTemperature > hotPercentage;
         bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
-        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isBurnt, CurrentIngredientColour);
+        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
         _lastDispenseTime = Time.time;
     }
 
