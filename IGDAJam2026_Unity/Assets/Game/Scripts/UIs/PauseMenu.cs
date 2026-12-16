@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -119,16 +120,19 @@ public class PauseMenu : MonoBehaviour
  
     private void PauseGame()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.Pause();
     }
 
     private void ResumeGame()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.Resume();
     }
 
     private void BackToTitle()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.ReturnToTitle();
     }
 }

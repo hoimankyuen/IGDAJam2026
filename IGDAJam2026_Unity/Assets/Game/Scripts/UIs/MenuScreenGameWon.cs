@@ -1,3 +1,4 @@
+using MoonlightTools.AudioSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,11 +37,13 @@ public class MenuScreenGameWon : MenuScreen
 
     private void Restart()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.Restart();
     }
     
     private void Back()
     {
+        AudioManager.Instance.PlaySoundEffect("sfx_ui_click");
         gameManager.ReturnToTitle();
     }
 }

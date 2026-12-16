@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -7,12 +8,14 @@ public class NewsFeed : MonoBehaviour
     [SerializeField] private TMP_Text text;
 
     [Header("Settings")]
-    [SerializeField] private NewsLibrary newsLibrary;
+    [SerializeField] private List<NewsLibrary> newsLibraries;
     [SerializeField] private int textCharacterCount;
     [SerializeField] private int textDotCount;
     [SerializeField] private int spacesBetweenNews;
     [SerializeField] private float textMoveSpeed; // per text dot
 
+    private NewsLibrary _newsLibrary;
+    
     private string _currentNews;
     private string _nextNews;
     private string _spaces;
@@ -26,12 +29,19 @@ public class NewsFeed : MonoBehaviour
     private void Awake()
     {
         SetupSpaces();
-        SetupInitialNews();
     }
     
     private void Update()
     {
         AnimateText();
+    }
+    
+    // ======== Resetting ========
+
+    public void ResetNewsFeedAsDay(int day)
+    {
+        _newsLibrary = newsLibraries[day];
+        SetupInitialNews();
     }
     
     // ======== Functionalities ========
@@ -43,7 +53,7 @@ public class NewsFeed : MonoBehaviour
     
     private void SetupInitialNews()
     {
-        _nextNews = newsLibrary.GetNext();
+        _nextNews = _newsLibrary.GetNext();
         text.text = ReplaceAndRetrieveNews();
     }
     
@@ -55,7 +65,7 @@ public class NewsFeed : MonoBehaviour
     private string ReplaceAndRetrieveNews()
     {
         _currentNews = _nextNews;
-        _nextNews = newsLibrary.GetNext();
+        _nextNews = _newsLibrary.GetNext();
         return _spaces + _currentNews + _spaces + _nextNews;
     }
     
@@ -63,6 +73,9 @@ public class NewsFeed : MonoBehaviour
 
     private void AnimateText()
     {
+        if (_newsLibrary == null)
+            return;
+        
         if (Time.time - _lastMoveTime < 1f / textMoveSpeed)
             return;
 
