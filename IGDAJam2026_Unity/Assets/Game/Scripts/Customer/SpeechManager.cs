@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using DG.Tweening;
 using UnityEngine.UI;
+using MoonlightTools.AudioSystem;
 
 public class SpeechManager : MonoBehaviour
 {
@@ -58,6 +59,8 @@ public class SpeechManager : MonoBehaviour
             show.Insert(0, canvasGroup.DOFade(1, 0.2f).From(0f));
             show.Insert(0, bubble.DOScale(1.1f, 0.2f)
                 .SetEase(Ease.InOutSine).SetLoops(2, LoopType.Yoyo));
+
+            show.InsertCallback(0, () => AudioManager.Instance.PlaySoundEffect("sfx_speech_bubble_pop"));
 
             foreach (Transform b in usedBubbles)
             {
