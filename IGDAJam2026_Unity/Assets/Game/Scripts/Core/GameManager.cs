@@ -21,12 +21,16 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private MenuScreen gameCompleteScreen;
     [SerializeField] private MenuScreen gameOverScreen;
 
+    [Space]
+    [SerializeField] private GameObject blocker;
+
     [Header("Settings")]
     [SerializeField] private int totalDays;
     [SerializeField] private int initialCredits;
     //[SerializeField] private int tutorialCredits;
 
-    private bool _isPauseAllowed;
+    public bool IsPauseAllowed { get; private set; }
+    public event Action IsPauseAllowedChanged;
     
     public bool IsPaused { get; private set; }
     public event Action IsPausedChanged;
@@ -57,11 +61,19 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // progress each day
         for (int i = 0; i < totalDays; i++)
         {
-            yield return DayProgress(i);
+            yield return DayProgress(i, i >= totalDays - 1);
+            if (creditManager.NoEnoughCredits)
+            {
+                gameOverScreen.Show(true);
+                yield break;
+            }
         }
+        
+        // game complete
+        gameCompleteScreen.Show(true);
     }
 
-    private IEnumerator DayProgress(int day)
+    private IEnumerator DayProgress(int day, bool lastDay)
     {
         // resetting day time
         Day = day;
@@ -69,22 +81,35 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
         TimeElapsed = 0f;
         TimeElapsedChanged?.Invoke();
-        
+
         // reset systems
         foreach (JamMachine jamMachine in jamMachines)
         {
             jamMachine.ResetMachine();
             jamMachine.ResetPosition();
         }
+
         jamManager.ResetJams();
         ingredientManager.ResetIngredientsAsDay(day);
         customerManager.ResetCustomersAsDay(day);
 
+        // done with day change
+        uiEffectFader.FadeTo(0f, 1f);
+        yield return new WaitForSeconds(1f);
+
+        // show day
+        dayStartScreen.Show(true);
+        yield return new WaitUntil(() => !dayStartScreen.Showing);
+
+        // pre-warn customers
         yield return new WaitForSeconds(1f);
         customerManager.StartCustomerEntering();
+        yield return new WaitForSeconds(2f);
         
         // main game
-        _isPauseAllowed = true;
+        IsPauseAllowed = true;
+        IsPauseAllowedChanged?.Invoke();
+        blocker.SetActive(false);
         while (!creditManager.NoEnoughCredits && !customerManager.NoMoreCustomersInQueue)
         {
             TotalTimeElapsed += Time.deltaTime;
@@ -92,21 +117,33 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
             TimeElapsedChanged?.Invoke();
             yield return null;
         }
-        _isPauseAllowed = false;
-        
-        // scoring
-        // TODO
-        
-        
+        IsPauseAllowed = false;
+        IsPauseAllowedChanged?.Invoke();
+        blocker.SetActive(true);
 
-        creditManager.FinaliseCredits();
+        if (!creditManager.NoEnoughCredits)
+        {
+            // scoring
+            yield return new WaitForSeconds(1f);
+            dayEndScreen.Show(true);
+            yield return new WaitUntil(() => !dayEndScreen.Showing);
+            creditManager.FinaliseCredits();
+            yield return new WaitForSeconds(0.5f);
+
+            // prepare for day change
+            if (!lastDay)
+            {
+                uiEffectFader.FadeTo(1f, 1f);
+                yield return new WaitForSeconds(1f);
+            }
+        }
     }
-    
+
     // ======== Pausing ========
 
     public void Pause()
     {
-        if (!_isPauseAllowed)
+        if (!IsPauseAllowed)
             return;
         
         Time.timeScale = 0f;

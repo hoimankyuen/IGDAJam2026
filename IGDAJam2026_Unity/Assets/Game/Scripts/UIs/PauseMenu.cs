@@ -30,6 +30,8 @@ public class PauseMenu : MonoBehaviour
         if (gameManager != null)
         {
             gameManager.IsPausedChanged += OnIsPausedChanged;
+            gameManager.IsPauseAllowedChanged += OnIsPauseAllowedChanged;
+
         }
         OnIsPausedChanged();
     }
@@ -40,6 +42,8 @@ public class PauseMenu : MonoBehaviour
         if (gameManager != null)
         {
             gameManager.IsPausedChanged -= OnIsPausedChanged;
+            gameManager.IsPauseAllowedChanged -= OnIsPauseAllowedChanged;
+
         }
     }
     
@@ -47,27 +51,57 @@ public class PauseMenu : MonoBehaviour
 
     private void OnIsPausedChanged()
     {
-        ShowPauseMenu(gameManager.IsPaused);
+        ResolvePauseDisplays();
+    }
+    
+    private void OnIsPauseAllowedChanged()
+    {
+        ResolvePauseDisplays();
     }
     
     // ======== Functionalities ========
 
-    public void ShowPauseMenu(bool show)
+    private void ResolvePauseDisplays()
     {
-        if (!show)
+        if (gameManager.IsPauseAllowed)
+        {
+            if (gameManager.IsPaused)
+            {
+                ShowPauseButton(false);
+                ShowPauseMenu(true);
+            }
+            else
+            {
+                ShowPauseButton(true);
+                ShowPauseMenu(false);
+            }
+        }
+        else
+        {
+            ShowPauseButton(false);
+            ShowPauseMenu(false);
+        }
+    }
+    
+    private void ShowPauseButton(bool show)
+    {
+        if (show)
         {
             normalGroup.interactable = true;
             normalGroup.blocksRaycasts = true;
         }
-        normalGroup.DOFade(show ? 0f : 1f, 0.3f).SetUpdate(true).OnComplete(() =>
+        normalGroup.DOFade(show ? 1f : 0f, 0.3f).SetUpdate(true).OnComplete(() =>
         {
-            if (show)
+            if (!show)
             {
                 normalGroup.interactable = false;
                 normalGroup.blocksRaycasts = false;
             }
         });
-        
+    }
+    
+    private void ShowPauseMenu(bool show)
+    {
         if (show)
         {
             pausedGroup.interactable = true;
@@ -82,7 +116,7 @@ public class PauseMenu : MonoBehaviour
             }
         });
     }
-    
+ 
     private void PauseGame()
     {
         gameManager.Pause();

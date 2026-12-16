@@ -81,10 +81,12 @@ public class TooltipDisplay : MonoBehaviour
     
     private void DetectTooltipEnabledObjects()
     {
-        if (_lastDetectedCollider == PointerInput.Instance.PointedCollider)
+        Collider2D currentDetectedCollider = PointerInput.Instance.IsPointerOnUI ? null : PointerInput.Instance.PointedCollider;
+        
+        if (_lastDetectedCollider == currentDetectedCollider)
             return;
         
-        _lastDetectedCollider = PointerInput.Instance.PointedCollider;
+        _lastDetectedCollider = currentDetectedCollider;
 
         if (_lastDetectedCollider == null)
         {

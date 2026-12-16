@@ -33,7 +33,7 @@ public class CustomerManager : MonoBehaviour
     public int TotalSickCustomers { get; private set; }
     public int SickCustomers { get; private set; }
     
-    public bool NoMoreCustomersInQueue { get; private set; }
+    public bool NoMoreCustomersInQueue => _customers.Count == 0;
     
     private readonly List<RequestData> _requestDatas = new List<RequestData>();
     private readonly Queue<Customer> _customers = new Queue<Customer>();
@@ -189,7 +189,6 @@ public class CustomerManager : MonoBehaviour
     {
         yield return new WaitForSeconds(jamCheckDelay);
         
-        //var lastJam = jams.Last();
         speechManager.HideSpeech();
         
         var request = _customers.First().requestData;
@@ -225,7 +224,6 @@ public class CustomerManager : MonoBehaviour
         yield return new WaitForSeconds(customerLeaveDelay);
         
         ExitFirstCustomer();
-        
         TotalCustomersServed++; 
         CustomersServed++;
         CustomerServedChanged?.Invoke();

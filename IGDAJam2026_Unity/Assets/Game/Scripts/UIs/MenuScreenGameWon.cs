@@ -21,7 +21,7 @@ public class MenuScreenGameWon : MenuScreen
     [SerializeField] private Button restartButton;
     [SerializeField] private Button backButton;
     
-    private void Start()
+    protected override void OnShow()
     {
         int timeElapsed = Mathf.CeilToInt(gameManager.TotalTimeElapsed);
         timeText.text = $"Time used: {(timeElapsed / 60):00}:{(timeElapsed % 60):00}";

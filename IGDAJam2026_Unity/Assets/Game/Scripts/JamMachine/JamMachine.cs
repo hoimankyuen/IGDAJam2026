@@ -42,12 +42,10 @@ public class JamMachine : DraggableObject
     
     [Space]
     [Header("Simmering Minigame Settings")]
-    private float heatRate = 0.15f;
-    private float freezeRate = 0.10f;
-    private float coolRate = 0.05f;
-    private bool simmeringrStopped = false ; 
-   
-
+    [SerializeField] private float heatRate = 0.15f;
+    [SerializeField] private float freezeRate = 0.15f;
+    [SerializeField] private float coolRate = 0.05f;
+    
     private bool isSimmering = false ;
     private bool isBurnt = false ;
     private bool isJamDone = false ;
@@ -256,7 +254,6 @@ public class JamMachine : DraggableObject
     public void StartSimmering(){
 
         isSimmering = true ;
-        currentTemperature = currentTemperature;
         simmeringProgress = 0f;
     }
 

@@ -268,9 +268,11 @@ MonoBehaviour:
   canvasGroup: {fileID: 4937879809601804553}
   contentCanvasGroups:
   - {fileID: 5077195111766448038}
-  showHideDuration: 0.5
+  showHideDuration: 0.8
   contentShowDuration: 0.6
   contentShowInterval: 0.3
+  gameManager: {fileID: 0}
+  dayText: {fileID: 7204849831960140751}
   showDuration: 3
 --- !u!225 &4937879809601804553 stripped
 CanvasGroup:
@@ -282,3 +284,14 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 5124216644758043138, guid: 84f4223663bb96947b07339314c89de1, type: 3}
   m_PrefabInstance: {fileID: 101627783700164004}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7204849831960140751 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7103805339203958379, guid: 84f4223663bb96947b07339314c89de1, type: 3}
+  m_PrefabInstance: {fileID: 101627783700164004}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

@@ -1,13 +1,21 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class MenuScreenDayStart : MenuScreen
 {
+    [Header("Day End References")]
+    [SerializeField] private GameManager gameManager;
+    
+    [Header("Day Start Components")]
+    [SerializeField] private TMP_Text dayText;
+    
     [Header("Day Start Settings")]
     [SerializeField] private float showDuration;
     
-    private void Start()
+    protected override void OnShow()
     {
+        dayText.text = $"Day {gameManager.Day + 1}";
         StartCoroutine(DelayedClose());
     }
 

@@ -24,7 +24,7 @@ public class MenuScreenDayEnd : MenuScreen
     [Space]
     [SerializeField] private Button continueButton;
     
-    private void Start()
+    protected override void OnShow()
     {
         dayText.text = $"Day {GameManager.Instance.Day + 1} Completed";
         int timeElapsed = Mathf.CeilToInt(gameManager.TimeElapsed);

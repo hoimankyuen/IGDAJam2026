@@ -14,7 +14,8 @@ public class PointerInput : MonoBehaviour
     public Vector2 PointerScreenPosition { get; private set; }
     public Vector3 PointerWorldPosition { get; private set; }
     public Collider2D PointedCollider { get; private set; }
-    public bool IsPointerDown{ get ; private set ;}
+    public bool IsPointerOnUI { get; private set; }
+    public bool IsPointerDown{ get; private set; }
     
     public event  Action  OnPointerDown;
     public event  Action  OnPointerUp ;
@@ -57,8 +58,9 @@ public class PointerInput : MonoBehaviour
         colliderArray2D = Physics2D.OverlapPoint(PointerWorldPosition, contactFilter);
         PointedCollider = colliderArray2D.Length == 0 ? null : colliderArray2D[0];
         IsPointerDown = Pointer.current.press.isPressed;
+        IsPointerOnUI = EventSystem.current.IsPointerOverGameObject();
 
-        if(!EventSystem.current.IsPointerOverGameObject() && Pointer.current.press.wasPressedThisFrame){
+        if(!IsPointerOnUI && Pointer.current.press.wasPressedThisFrame){
             OnPointerDown?.Invoke();
         }
 
