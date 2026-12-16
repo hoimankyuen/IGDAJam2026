@@ -29,6 +29,7 @@ public class NewsFeed : MonoBehaviour
     private void Awake()
     {
         SetupSpaces();
+        ResetNewsFeedAsDay(0);
     }
     
     private void Update()
