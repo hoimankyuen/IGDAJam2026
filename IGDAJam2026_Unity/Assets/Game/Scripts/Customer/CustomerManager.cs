@@ -190,6 +190,8 @@ public class CustomerManager : MonoBehaviour
         yield return new WaitForSeconds(jamCheckDelay);
         
         speechManager.HideSpeech();
+
+        bool served = false;
         
         var request = _customers.First().requestData;
         List<string> response = new List<string>();
@@ -213,6 +215,7 @@ public class CustomerManager : MonoBehaviour
         {
             response.Add(request.SatisfiedResponse);
             CreditManager.Instance.ReceiveCredits(50);
+            served = true;
         }
         else
         {
@@ -224,10 +227,14 @@ public class CustomerManager : MonoBehaviour
         yield return new WaitForSeconds(customerLeaveDelay);
         
         ExitFirstCustomer();
-        TotalCustomersServed++; 
-        CustomersServed++;
-        CustomerServedChanged?.Invoke();
 
+        if (served)
+        {
+            TotalCustomersServed++; 
+            CustomersServed++;
+            CustomerServedChanged?.Invoke();
+        }
+        
         if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
         {
             TotalSickCustomers++;
