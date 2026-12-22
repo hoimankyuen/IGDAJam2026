@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using MoonlightTools.GeneralTools;
 using UnityEngine;
@@ -11,11 +12,12 @@ public class Jam : ManagedPooledObject<JamManager>
 
     [Header("Settings")]
     [SerializeField] private float initialScale;
-    [SerializeField] private Color redColour;
-    [SerializeField] private Color blueColour;
-    [SerializeField] private Color yellowColour;
-    [SerializeField] private Color mixedColour;
-    [SerializeField] private Color burntColour;
+    [SerializeField] private Sprite normalJamSprite;
+    [SerializeField] private Sprite overBlendedJamSprite;
+    [SerializeField] private Sprite underBlendedJamSprite;
+    [SerializeField] private JamColours jamColours;
+    [SerializeField] private float normalJamColliderSize;
+    [SerializeField] private float smallJamColliderSize;
     
     public bool IsHot { get; private set; }
     public bool IsCompleted { get; private set; }
@@ -44,15 +46,18 @@ public class Jam : ManagedPooledObject<JamManager>
         CauseSickness = causeSickness;
         Colour = colour;
 
-        spriteRenderer.color = IsBurnt ? burntColour : Colour switch
+        spriteRenderer.sprite = IsOverBlended ? overBlendedJamSprite : IsUnderBlended ? underBlendedJamSprite : normalJamSprite;
+        spriteRenderer.color = IsBurnt ? jamColours.Burnt : Colour switch
             {
-                IngredientColour.Red => redColour,
-                IngredientColour.Blue => blueColour,
-                IngredientColour.Yellow => yellowColour,
-                IngredientColour.Other => mixedColour,
-                _ => mixedColour
+                IngredientColour.Red => jamColours.Red,
+                IngredientColour.Blue => jamColours.Blue,
+                IngredientColour.Yellow => jamColours.Yellow,
+                IngredientColour.Other => jamColours.Mixed,
+                IngredientColour.None => jamColours.None,
+                _ => jamColours.None
             };
-        //Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
+        collider.radius = IsOverBlended ? smallJamColliderSize : normalJamColliderSize;
+        Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
     }
     
     public void DespawnJam()

@@ -49,7 +49,7 @@ public class JamMachine : DraggableObject
     private LoopingSoundPlayer blendingSoundPlayer;
     private bool isBlending; 
     private float pointerPosition; 
-    private bool isUnderBlended;
+    private bool isNicelyBlended;
     private bool isOverBlended;
     
     // simmering
@@ -165,7 +165,7 @@ public class JamMachine : DraggableObject
         
         isBlending = false;
         pointerPosition = 0f;
-        isUnderBlended = false;
+        isNicelyBlended = false;
         isOverBlended = false;
         
         blender.SetToDefault();
@@ -191,7 +191,7 @@ public class JamMachine : DraggableObject
         
         lever.SetToDefault();
         
-        DetermineCurrentColour();
+        DetermineIngredientConditions();
     }
 
     private void ResetMachineWithinDay()
@@ -209,15 +209,16 @@ public class JamMachine : DraggableObject
     
     // ======== Jam ingredients ========
 
-    public void AddIngredient(IngredientData data){
+    public void AddIngredient(IngredientData data)
+    {
         jamIngredients.Add(data);
         blender.SetFilled(true);
-        DetermineCurrentColour();
+        DetermineIngredientConditions();
         blenderButton.SetCovered(false);    
         CreditManager.Instance.ConsumeCredits((int)data.Price);
     }
 
-    private void DetermineCurrentColour()
+    private void DetermineIngredientConditions()
     {
         CurrentIngredientColour = IngredientColour.None;
         CurrentHasVolume = false;
@@ -252,6 +253,8 @@ public class JamMachine : DraggableObject
                 CurrentCauseSickness = true;
             }
         }
+        
+        blender.SetColour(CurrentIngredientColour);
     }
     
     // ======== Blending Mini Game ========
@@ -293,8 +296,13 @@ public class JamMachine : DraggableObject
 
         blenderDisplay.SetProgress(pointerPosition);
 
+        if (pointerPosition >= blendingDonePercentage)
+        {
+            isNicelyBlended = true;
+        }
         if (pointerPosition >= blendingOverPercentage)
         {
+            isOverBlended = true;
             UpperOverlay.StartBlinking();
         }
     }
@@ -305,11 +313,11 @@ public class JamMachine : DraggableObject
             return;
         
         isBlending = false; 
+        
         if (pointerPosition >= blendingOverPercentage)
         {
-            isOverBlended = true;
+            UpperOverlay.StartBlinking();
             AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
-            
         } 
         else if (pointerPosition >= blendingDonePercentage)
         {
@@ -317,7 +325,6 @@ public class JamMachine : DraggableObject
         } 
         else
         {
-            isUnderBlended = true;
             UpperOverlay.StartBlinking();
             AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
         }
@@ -467,7 +474,7 @@ public class JamMachine : DraggableObject
             
             bool isHot = currentTemperature > coolPercentage;
             bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
-            JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isUnderBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
+            JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, !isNicelyBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
         }
         
         dispenseTimer += Time.deltaTime;

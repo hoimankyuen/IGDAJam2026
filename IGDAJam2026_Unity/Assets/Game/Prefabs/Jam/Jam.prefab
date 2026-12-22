@@ -29,9 +29,9 @@ Transform:
   m_GameObject: {fileID: 8753701005654733175}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.11, y: -2.78, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -50,12 +50,19 @@ MonoBehaviour:
   rigidBody: {fileID: 2502190321712447961}
   collider: {fileID: 7102497824765374462}
   spriteRenderer: {fileID: 2585855792742879014}
-  initialScale: 0.4
+  initialScale: 0.7
+  normalJamSprite: {fileID: 21300000, guid: b3310a35b28eb4241af782fd8a3e5487, type: 3}
+  overBlendedJamSprite: {fileID: 21300000, guid: 7c79a55f70ae140499201455b6c2471d, type: 3}
+  underBlendedJamSprite: {fileID: 21300000, guid: 120eec9c82cffeb4c9b2e6830bb549c8, type: 3}
+  jamColours: {fileID: 11400000, guid: 7201943c159228e48a9493a0e24046cf, type: 2}
+  noneColour: {r: 0.92941177, g: 0.92941177, b: 0.92941177, a: 1}
   redColour: {r: 0.6784314, g: 0.3647059, b: 0.3529412, a: 1}
   blueColour: {r: 0.26666668, g: 0.48627454, b: 0.6627451, a: 1}
   yellowColour: {r: 0.6666667, g: 0.4666667, b: 0.30980393, a: 1}
   mixedColour: {r: 0.3490566, g: 0.28601453, b: 0.23544855, a: 1}
   burntColour: {r: 0.23137257, g: 0.2509804, b: 0.33333334, a: 1}
+  normalJamColliderSize: 0.2
+  smallJamColliderSize: 0.15
 --- !u!212 &2585855792742879014
 SpriteRenderer:
   serializedVersion: 3
@@ -105,7 +112,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3310a35b28eb4241af782fd8a3e5487, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -151,7 +158,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.3
+  m_Radius: 0.2
 --- !u!50 &2502190321712447961
 Rigidbody2D:
   serializedVersion: 5

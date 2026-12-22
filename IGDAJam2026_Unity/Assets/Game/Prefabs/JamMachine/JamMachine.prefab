@@ -2834,10 +2834,10 @@ MonoBehaviour:
   dustEffect: {fileID: 5295234622215300595}
   steamEffect: {fileID: 5118146933791785081}
   blendingFullDuration: 4
-  blendingDonePercentage: 0.65
+  blendingDonePercentage: 0.6
   blendingOverPercentage: 0.9
-  simmeringFullDuration: 6
-  simmeringDonePercentage: 0.55
+  simmeringFullDuration: 7
+  simmeringDonePercentage: 0.45
   simmeringOverPercentage: 0.9
   hotPercentage: 0.67
   coolPercentage: 0.33

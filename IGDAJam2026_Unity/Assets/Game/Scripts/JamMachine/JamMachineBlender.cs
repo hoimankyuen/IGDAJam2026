@@ -13,10 +13,10 @@ public class JamMachineBlender : IngredientDropTarget
     [Header("Components")]
     [SerializeField] private SpriteRenderer coverSpriteRenderer;
     [SerializeField] private SpriteRenderer bodySpriteRenderer;
+    [SerializeField] private SpriteRenderer fillSpriteRenderer;
 
     [Header("Settings")]
-    [SerializeField] private Sprite emptySprite;
-    [SerializeField] private Sprite filledSprite;
+    [SerializeField] private JamColours jamColours;
     [SerializeField] private bool defaultIsCovered;
     [SerializeField] private bool defaultIsFilled;
 
@@ -25,6 +25,8 @@ public class JamMachineBlender : IngredientDropTarget
     public bool IsCovered { get; private set; }
     
     public bool IsFilled { get; private set; }
+    
+    public IngredientColour Colour { get; private set; }
     
     private Coroutine _shakeCoroutine;
     
@@ -40,7 +42,16 @@ public class JamMachineBlender : IngredientDropTarget
     private void RefreshAppearance()
     {
         coverSpriteRenderer.enabled = IsCovered;
-        bodySpriteRenderer.sprite = IsFilled ? filledSprite : emptySprite;
+        fillSpriteRenderer.enabled = IsFilled;
+        fillSpriteRenderer.color = Colour switch
+        {
+            IngredientColour.Red => jamColours.Red,
+            IngredientColour.Blue => jamColours.Blue,
+            IngredientColour.Yellow => jamColours.Yellow,
+            IngredientColour.Other => jamColours.Mixed,
+            IngredientColour.None => jamColours.None,
+            _ => jamColours.None
+        };
     }
     
     // ======== Functionalities ========
@@ -49,6 +60,7 @@ public class JamMachineBlender : IngredientDropTarget
     {
         IsCovered = defaultIsCovered;
         IsFilled = defaultIsFilled;
+        Colour = IngredientColour.None;
         SetShaking(false);
         RefreshAppearance();
     }
@@ -62,6 +74,12 @@ public class JamMachineBlender : IngredientDropTarget
     public void SetCovered(bool covered)
     {
         IsCovered = covered;
+        RefreshAppearance();
+    }
+
+    public void SetColour(IngredientColour colour)
+    {
+        Colour = colour;
         RefreshAppearance();
     }
 
