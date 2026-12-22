@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8299765001638309569}
-  - component: {fileID: 3724304368737648205}
+  - component: {fileID: 9009948752080337404}
   - component: {fileID: 6058961182530117135}
   - component: {fileID: 3703851530710044099}
   m_Layer: 0
@@ -34,7 +34,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3724304368737648205
+--- !u!114 &9009948752080337404
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,18 +43,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 9029574397302863913}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3381f8d2a5556e4981bd2bdab23f388, type: 3}
+  m_Script: {fileID: 11500000, guid: fac8fc8fba552924e93d9e46831c3716, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineButton
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineLever
   buttonCollider: {fileID: 3703851530710044099}
   jamMachine: {fileID: 0}
   buttonSpriteRenderer: {fileID: 6058961182530117135}
-  coverSpriteRenderer: {fileID: 0}
   buttonOnSprite: {fileID: 21300000, guid: cf80df11c3dfcbe4abd7cbe1c42cf190, type: 3}
   buttonOffSprite: {fileID: 21300000, guid: 747460e25f716994a8f4ccfe65c61a47, type: 3}
-  coverOnSprite: {fileID: 0}
-  coverOffSprite: {fileID: 0}
-  defaultIsCovered: 0
 --- !u!212 &6058961182530117135
 SpriteRenderer:
   serializedVersion: 3

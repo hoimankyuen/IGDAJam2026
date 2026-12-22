@@ -49,6 +49,7 @@ public class JamMachineBlender : IngredientDropTarget
     {
         IsCovered = defaultIsCovered;
         IsFilled = defaultIsFilled;
+        SetShaking(false);
         RefreshAppearance();
     }
 

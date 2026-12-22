@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using  System.Collections.Generic;
 using MoonlightTools.AudioSystem;
@@ -9,7 +10,7 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineButton blenderButton;
     [SerializeField] private JamMachineButton heaterButton;
     [SerializeField] private JamMachineButton freezerButton;
-    [SerializeField] private JamMachineButton lever;
+    [SerializeField] private JamMachineLever lever;
     [SerializeField] private JamMachineProgressDisplay blenderDisplay;
     [SerializeField] private JamMachineProgressDisplay simmerDisplay;
     [SerializeField] private JamMachineTemperatureDisplay temperatureDisplay;
@@ -18,12 +19,12 @@ public class JamMachine : DraggableObject
     [SerializeField] private ParticleSystem dustEffect;
     [SerializeField] private ParticleSystem steamEffect;
     
-    [Header("Settings")] 
+    [Header("Blending Settings")]
     [SerializeField] private float blendingFullDuration;
     [SerializeField] private float blendingDonePercentage;
     [SerializeField] private float blendingOverPercentage;
 
-    [Space]
+    [Header("Simmering Settings")]
     [SerializeField] private float simmeringFullDuration;
     [SerializeField] private float simmeringDonePercentage;
     [SerializeField] private float simmeringOverPercentage;
@@ -31,16 +32,9 @@ public class JamMachine : DraggableObject
     [Space]
     [SerializeField] private float hotPercentage;
     [SerializeField] private float coolPercentage;
-
-    [Space]
-    [Header("Blending Settings")] 
-    [SerializeField] private float baseSpeed = 0.5f;
-    
-    [Space]
-    [Header("Simmering Settings")]
-    [SerializeField] private float heatRate = 0.15f;
-    [SerializeField] private float freezeRate = 0.15f;
-    [SerializeField] private float coolRate = 0.05f;
+    [SerializeField] private float heatRate;
+    [SerializeField] private float freezeRate;
+    [SerializeField] private float coolRate;
     
     [Header("Dispensing Settings")]
     [SerializeField] private Transform dispensePosition;
@@ -53,27 +47,25 @@ public class JamMachine : DraggableObject
     
     // blending
     private LoopingSoundPlayer blendingSoundPlayer;
-    private bool isBlending = false; 
-    private bool isUnderBlended = false;
-    private bool isOverBlended = false;
-    private float pointerPosition = 0f; 
-    private float currentSpeed;
+    private bool isBlending; 
+    private float pointerPosition; 
+    private bool isUnderBlended;
+    private bool isOverBlended;
     
     // simmering
     private LoopingSoundPlayer simmeringSoundPlayer;
-    private bool isSimmering = false;
-    private bool isBurnt = false;
-    private bool isJamDone = false;
+    private bool isSimmering;
     private float currentTemperature; 
-    private float simmeringProgress = 0f; 
+    private float simmeringProgress; 
+    private bool isBurnt;
     
     // dispensing
     private LoopingSoundPlayer dispensingSoundPlayer;
-    private bool _dispensingJam;
-    private float _lastDispenseTime = 0;
-    private float dispenseTimer = 0f ;
+    private bool isDispensing;
+    private float dispenseTimer;
+    private float lastJamDropletDispenseTime;
     
-    public bool IsEmpty => jamIngredients.Count == 0 ;
+    public bool IsEmpty => jamIngredients.Count == 0;
     public IngredientColour CurrentIngredientColour { get; private set; }
     public bool CurrentHasVolume { get; private set; }
     public bool CurrentHasSweetening { get; private set; }
@@ -102,13 +94,13 @@ public class JamMachine : DraggableObject
 
         if (blenderButton != null)
         {
-            blenderButton.IsOnChanged += StartBlendingIfOn;
+            blenderButton.IsOnChanged += OnBlenderButtonIsOnChanged;
             blenderButton.SetCovered(true);
         }
 
         if (lever != null)
         {
-            lever.IsOnChanged += LeverIsOnChanged;
+            lever.IsPulledChanged += OnLeverIsPulledChanged;
         }
         
         blendingSoundPlayer = AudioManager.Instance.GetLoopingSoundEffectPlayer(gameObject, 
@@ -131,12 +123,12 @@ public class JamMachine : DraggableObject
         
         if (blenderButton != null)
         {
-            blenderButton.IsOnChanged -= StartBlendingIfOn;
+            blenderButton.IsOnChanged -= OnBlenderButtonIsOnChanged;
         }
         
         if (lever != null)
         {
-            lever.IsOnChanged -= LeverIsOnChanged;
+            lever.IsPulledChanged -= OnLeverIsPulledChanged;
         }
     }
     
@@ -145,8 +137,9 @@ public class JamMachine : DraggableObject
         base.Update();
 
         BlendingUpdate();
-        DispensingTimer();
-        UpdateTemperature();
+        SimmeringUpdate();
+        TemperatureUpdate();
+        DispensingUpdate();
     }
 
     // ======== Drag Drop Messages ========
@@ -161,6 +154,57 @@ public class JamMachine : DraggableObject
         base.OnEndDrag(releasePosition);
         
         AudioManager.Instance.PlaySoundEffect("sfx_machine_putdown");
+    }
+    
+    
+    // ======== Resetting ========
+
+    public void ResetMachineForDay()
+    {
+        jamIngredients.Clear();
+        
+        isBlending = false;
+        pointerPosition = 0f;
+        isUnderBlended = false;
+        isOverBlended = false;
+        
+        blender.SetToDefault();
+        blenderDisplay.SetProgress(0f);
+        blenderButton.SetToDefault();
+        dustEffect.Stop();
+        UpperOverlay.StopBlinking();
+        
+        isSimmering = false;
+        // currentTemperature = 0f; // do not reset temperature here
+        simmeringProgress = 0f;
+        isBurnt = false;
+        
+        simmerDisplay.SetProgress(0f);
+        heaterButton.SetToDefault();
+        freezerButton.SetToDefault();
+        steamEffect.Stop();
+        LowerOverlay.StopBlinking();
+
+        isDispensing = false;
+        dispenseTimer = 0f;
+        lastJamDropletDispenseTime = 0f;
+        
+        lever.SetToDefault();
+        
+        DetermineCurrentColour();
+    }
+
+    private void ResetMachineWithinDay()
+    {
+        ResetMachineForDay();       
+        
+        currentTemperature = 0f;
+        temperatureDisplay.SetValue(0);
+    }
+
+    public void ResetPosition()
+    {
+        transform.position = initialPosition;
     }
     
     // ======== Jam ingredients ========
@@ -210,161 +254,116 @@ public class JamMachine : DraggableObject
         }
     }
     
-    // ======== Blending Minigame ========
-
-    // TODO: We need the core jam machine mini-games logic here
-
+    // ======== Blending Mini Game ========
     
-    //Minigames 
-
-    //Blending mini game 
-    private void StartBlendingIfOn(){
-        if(jamIngredients.Count == 0 ){ return ; }
-        if(blenderButton.IsOn && !isBlending){
-            blender.SetCovered(true);
+    private void OnBlenderButtonIsOnChanged()
+    {
+        if (jamIngredients.Count == 0)
+            return;
+        
+        if (blenderButton.IsOn)
+        {
             StartBlending();
-            blender.SetShaking(true);
-            dustEffect.Play();
-            blendingSoundPlayer.Play();
-            AudioManager.Instance.PlaySoundEffect("sfx_blender_start");
+        }
+        else
+        {
+            StopBlending();
         }
     }
-
+    
+    private void StartBlending()
+    {
+        isBlending = true;
+        pointerPosition = 0f; 
+        
+        blender.SetCovered(true);
+        blender.SetShaking(true);
+        dustEffect.Play();
+        blendingSoundPlayer.Play();
+        AudioManager.Instance.PlaySoundEffect("sfx_blender_start");
+    }
+    
     private void BlendingUpdate()
     {
-       
-
-        if(isBlending){
-
-            pointerPosition = pointerPosition + ( currentSpeed * Time.deltaTime);
-            pointerPosition = Mathf.Clamp01(pointerPosition);
-
-            blenderDisplay.SetProgress(pointerPosition);
-
-            if(pointerPosition >= blendingOverPercentage){
-                UpperOverlay.StartBlinking();
-            }
-            if(!blenderButton.IsOn){
-                StopBlending();
-            }
-       
-        }
-       
-        if(isSimmering){
-            Simmering();
-        }
-
-    }
-
-    private void StartBlending(){
-        isBlending = true ;
-        pointerPosition = 0f; 
-        currentSpeed = baseSpeed ;
+        if (!isBlending)
+            return;
         
+        pointerPosition += 1f / blendingFullDuration * Time.deltaTime;
+        pointerPosition = Mathf.Clamp01(pointerPosition);
 
+        blenderDisplay.SetProgress(pointerPosition);
+
+        if (pointerPosition >= blendingOverPercentage)
+        {
+            UpperOverlay.StartBlinking();
+        }
     }
-
-    private void StopBlending(){
-
-        if (!isBlending){ return; }
-        isBlending = false ; 
-        if( pointerPosition >= blendingOverPercentage){
+    
+    private void StopBlending()
+    {
+        if (!isBlending) 
+            return;
+        
+        isBlending = false; 
+        if (pointerPosition >= blendingOverPercentage)
+        {
             isOverBlended = true;
             AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
             
-        } else if(pointerPosition >= blendingDonePercentage){
+        } 
+        else if (pointerPosition >= blendingDonePercentage)
+        {
             AudioManager.Instance.PlaySoundEffect("sfx_blend_good");
-        } else
+        } 
+        else
         {
             isUnderBlended = true;
             UpperOverlay.StartBlinking();
             AudioManager.Instance.PlaySoundEffect("sfx_blend_bad");
         }
+        
         blenderButton.SetCovered(true);
         blender.SetShaking(false);
         dustEffect.Stop();
         blendingSoundPlayer.Stop();
         AudioManager.Instance.PlaySoundEffect("sfx_blender_stop");
+        
         StartSimmering();
     }
 
+    // ======== Simmering Mini Game ========
     
-    //Simmering mini game 
-
-    private void PreSimmerTempControl(){
-        
-    }
-    
-    public void StartSimmering(){
-
-        isSimmering = true ;
+    private void StartSimmering()
+    {
+        isSimmering = true;
         simmeringProgress = 0f;
     }
 
-    private void Simmering(){
-
-    
-        UpdateSimmeringProgress();
-
-    }
-
-    private void UpdateTemperature(){
-
-        if(heaterButton.IsOn){
-            currentTemperature += heatRate * Time.deltaTime ;
-        }
-
-        if(freezerButton.IsOn){
-            currentTemperature -= freezeRate * Time.deltaTime;
-        }
-
-        if(!heaterButton.IsOn && !freezerButton.IsOn || heaterButton.IsOn && freezerButton.IsOn){ 
-            if(_dispensingJam ){
-                return;
-            } else {
-                currentTemperature -= coolRate *Time.deltaTime ;
-            }
-            
-
-        }
-
-        currentTemperature = Mathf.Clamp01(currentTemperature);
-        temperatureDisplay.SetValue(currentTemperature);
-    }
-
-    private void UpdateSimmeringProgress(){
-        if(!isSimmering){ return ; }
-
-        if((simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage )&& !heaterButton.IsOn){
-
-            StopSimmering();
-
-        } else if ( (simmeringProgress >= simmeringOverPercentage && !heaterButton.IsOn)&& !heaterButton.IsOn){
-            isBurnt = true ;
-            StopSimmering();
-        } else if( (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f)  &&  !heaterButton.IsOn){
-
-            //StopSimmering();
-        }
-
-        if( heaterButton.IsOn && freezerButton.IsOn){
-            freezerButton.SetIsOn(false);
-        }
-       
-        float speed = 1f/simmeringFullDuration;
-        bool simmeringTemp = currentTemperature >= hotPercentage;
+    private void SimmeringUpdate()
+    {
+        if (!isSimmering)
+            return;
 
         /*
-        if( heaterButton.IsOn && simmeringTemp ){
-            simmeringProgress += speed * Time.deltaTime ;
-
-        } else if ( freezerButton.IsOn && !heaterButton.IsOn){
-            simmeringProgress -=speed * Time.deltaTime ;
+        if (simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage && !heaterButton.IsOn)
+        {
+            //StopSimmering();
+        }
+        else if (simmeringProgress >= simmeringOverPercentage && !heaterButton.IsOn && !heaterButton.IsOn)
+        {
+            isBurnt = true;
+            //StopSimmering();
+        } 
+        else if (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f && !heaterButton.IsOn)
+        {
+            //StopSimmering();
         }
         */
-        if (simmeringTemp)
+        
+        if (currentTemperature >= hotPercentage)
         {
-            simmeringProgress += speed * Time.deltaTime;
+            simmeringProgress += 1f / simmeringFullDuration * Time.deltaTime;
+            
             if (!steamEffect.isPlaying)
             {
                 steamEffect.Play();
@@ -379,113 +378,109 @@ public class JamMachine : DraggableObject
                 simmeringSoundPlayer.Stop();
             }
         }
+        
+        if (simmeringProgress >= hotPercentage)
+        {
+            isBurnt = true;
+        }
 
-        if(simmeringProgress >= simmeringOverPercentage && isSimmering){
+        if(simmeringProgress >= simmeringOverPercentage && isSimmering)
+        {
             LowerOverlay.StartBlinking();
         }
 
         simmeringProgress = Mathf.Clamp01(simmeringProgress);
         simmerDisplay.SetProgress(simmeringProgress);
-
     }
-
     
     private void StopSimmering()
     {
         isSimmering = false;
-        isJamDone = true ; 
         steamEffect.Stop();
         simmeringSoundPlayer.Stop();
-        Debug.Log("Simmering stopped");
-       
-
-       
     }
+    
+    // ======== Temperature ========
 
-   
+    private void TemperatureUpdate()
+    {
+        if(heaterButton.IsOn == freezerButton.IsOn)
+        {
+            currentTemperature -= coolRate * Time.deltaTime;
+        }
+        else if(heaterButton.IsOn)
+        {
+            currentTemperature += heatRate * Time.deltaTime;
+        }
+        else if(freezerButton.IsOn)
+        {
+            currentTemperature -= freezeRate * Time.deltaTime;
+        }
+
+        currentTemperature = Mathf.Clamp01(currentTemperature);
+        temperatureDisplay.SetValue(currentTemperature);
+    }
     
     // ======== Dispensing ========
 
-    private void LeverIsOnChanged()
+    private void OnLeverIsPulledChanged()
     {
-        _dispensingJam = lever.IsOn;
-    }
-
-    private void DispenseJam()
-    {
-        if (!_dispensingJam)
+        if (isDispensing)
             return;
-        
-        if (Time.time - _lastDispenseTime < 1 / dispenseJamRate)
-            return;
-        
-        // retrieve info
-        bool isHot = currentTemperature > coolPercentage;
-        bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
-        JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isUnderBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
-        _lastDispenseTime = Time.time;
-    }
 
-    private void DispensingTimer(){
-        if(!isJamDone){ return; }
-        if(!lever.IsOn){ return; }
-        
-        DispenseJam();
-        if (!dispensingSoundPlayer.AudioSource.isPlaying)
-        {
-            dispensingSoundPlayer.Play();
-        }
-        
-        dispenseTimer += Time.deltaTime ;
-        if(dispenseTimer >= dispenseDuration ){
+        if (!lever.IsPulled)
+            return;
             
-            lever.SetIsOn(false);
-            dispenseTimer = 0f;
-            dispensingSoundPlayer.Stop();
-            ResetMachine();
+        if (jamIngredients.Count == 0)
+        {
+            StartCoroutine(DelayedReturnLever());
         }
-
-        
+        else
+        {
+            StartDispensing();
+        }
     }
 
-    //Resting Jam Machine
-
-    public void ResetMachine()
+    private IEnumerator DelayedReturnLever()
     {
-        blender.SetCovered(false);
-        blender.SetFilled(false);
-        
-        isBlending = false;
-        isUnderBlended = false;
-        isOverBlended = false;
-        pointerPosition = 0f;
-        blenderDisplay.SetProgress(0f);
-        blenderButton.SetCovered(true);
-        blenderButton.SetIsOn(false);
-        blender.SetShaking(false);
-        dustEffect.Stop();
-        UpperOverlay.StopBlinking();
-        
-        isSimmering = false;
-        isBurnt = false;
-        isJamDone = false;
-        simmeringProgress = 0f;
-        currentTemperature = 0f;
-        simmeringProgress = 0f;
-        simmerDisplay.SetProgress(0f);
-        temperatureDisplay.SetValue(0.5f);
-        steamEffect.Stop();
-        LowerOverlay.StopBlinking();
-
-  
-        isJamDone = false; 
-        jamIngredients.Clear();
-        
-        DetermineCurrentColour();
+        yield return new WaitForSeconds(0.25f);
+        StopDispensing();
     }
 
-    public void ResetPosition()
+    private void StartDispensing()
     {
-        transform.position = initialPosition;
+        StopBlending();
+        StopSimmering();
+        
+        isDispensing = true;
+        dispensingSoundPlayer.Play();
     }
+    
+    private void DispensingUpdate()
+    {
+        if(!isDispensing)
+            return;
+        
+        if (Time.time - lastJamDropletDispenseTime >= 1 / dispenseJamRate)
+        {
+            lastJamDropletDispenseTime = Time.time;
+            
+            bool isHot = currentTemperature > coolPercentage;
+            bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
+            JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, isUnderBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
+        }
+        
+        dispenseTimer += Time.deltaTime;
+        if (dispenseTimer >= dispenseDuration)
+        {
+            StopDispensing();
+        }
+    }
+
+    private void StopDispensing()
+    {
+        isDispensing = false;
+        dispensingSoundPlayer.Stop();
+        ResetMachineWithinDay();
+    }   
 }

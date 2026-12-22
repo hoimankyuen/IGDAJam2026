@@ -2825,7 +2825,7 @@ MonoBehaviour:
   blenderButton: {fileID: 3496342023828501596}
   heaterButton: {fileID: 5836806909165666752}
   freezerButton: {fileID: 7182432086156382104}
-  lever: {fileID: 4009869631713516519}
+  lever: {fileID: 8719897550307138646}
   blenderDisplay: {fileID: 8745773586154291283}
   simmerDisplay: {fileID: 2527212452794091399}
   temperatureDisplay: {fileID: 3480567197846958438}
@@ -2833,7 +2833,7 @@ MonoBehaviour:
   LowerOverlay: {fileID: 2038137462550110209}
   dustEffect: {fileID: 5295234622215300595}
   steamEffect: {fileID: 5118146933791785081}
-  blendingFullDuration: 5
+  blendingFullDuration: 4
   blendingDonePercentage: 0.65
   blendingOverPercentage: 0.9
   simmeringFullDuration: 6
@@ -2841,9 +2841,8 @@ MonoBehaviour:
   simmeringOverPercentage: 0.9
   hotPercentage: 0.67
   coolPercentage: 0.33
-  baseSpeed: 0.5
   heatRate: 0.25
-  freezeRate: 0.25
+  freezeRate: 0.4
   coolRate: 0.1
   dispensePosition: {fileID: 4481736413346313534}
   dispenseJamRate: 15
@@ -5267,22 +5266,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f978a152d2d42c4f80d44758c8e3f60, type: 3}
---- !u!114 &4009869631713516519 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3724304368737648205, guid: 4f978a152d2d42c4f80d44758c8e3f60, type: 3}
-  m_PrefabInstance: {fileID: 291194900150740394}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3381f8d2a5556e4981bd2bdab23f388, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JamMachineButton
 --- !u!4 &8585048858499550059 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8299765001638309569, guid: 4f978a152d2d42c4f80d44758c8e3f60, type: 3}
   m_PrefabInstance: {fileID: 291194900150740394}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8719897550307138646 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9009948752080337404, guid: 4f978a152d2d42c4f80d44758c8e3f60, type: 3}
+  m_PrefabInstance: {fileID: 291194900150740394}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac8fc8fba552924e93d9e46831c3716, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JamMachineLever
 --- !u!1001 &444581019936864604
 PrefabInstance:
   m_ObjectHideFlags: 0

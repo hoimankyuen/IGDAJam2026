@@ -42,31 +42,22 @@ public class JamMachineButton : WorldPressableObject
     {
         if (IsCovered)
             return;
-        if (gameObject.name == "Lever")
-        {
-            AudioManager.Instance.PlaySoundEffect("sfx_lever_pull");
-        }
-        else
-        {
-            AudioManager.Instance.PlaySoundEffect("sfx_machine_button_on");
-        }
 
         SetIsOn(!IsOn);
-    }
-
-    protected override void OnReleased()
-    {
-        // do nothing as this is a toggle
-        if (gameObject.name == "Lever")
+        if (IsOn)
         {
-            AudioManager.Instance.PlaySoundEffect("sfx_lever_pull");
+            AudioManager.Instance.PlaySoundEffect("sfx_machine_button_on");
         }
         else
         {
             AudioManager.Instance.PlaySoundEffect("sfx_machine_button_off");
         }
     }
-    
+
+    protected override void OnReleased()
+    {
+    }
+
     // ======== Appearance ========
 
     private void RefreshAppearance()
