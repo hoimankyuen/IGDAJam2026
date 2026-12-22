@@ -24,7 +24,7 @@ public class DraggableIngredient : DraggableObject
     protected override void OnStartDrag(Vector3 pressPosition)
     {
         base.OnStartDrag(pressPosition);
-        AudioManager.Instance.PlaySoundEffect($"sfx_ing_pickup_0{Random.Range(0, 3)}");
+        AudioManager.Instance.PlaySoundEffect($"sfx_ing_pickup_0{Random.Range(1, 4)}");
     }
     
     protected override void OnEndDrag(Vector3 releasePosition)
@@ -32,7 +32,7 @@ public class DraggableIngredient : DraggableObject
         base.OnEndDrag(releasePosition);
         
         OnDropped?.Invoke(this, releasePosition, ingredientData);
-        AudioManager.Instance.PlaySoundEffect($"sfx_ing_drop_0{Random.Range(0, 3)}");
+        AudioManager.Instance.PlaySoundEffect($"sfx_ing_drop_0{Random.Range(1, 4)}");
     }
 
     public void DespawnIngredient()

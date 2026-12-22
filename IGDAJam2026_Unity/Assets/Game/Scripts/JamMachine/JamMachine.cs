@@ -18,12 +18,6 @@ public class JamMachine : DraggableObject
     [SerializeField] private ParticleSystem dustEffect;
     [SerializeField] private ParticleSystem steamEffect;
     
-    [Space]
-    [SerializeField] private AudioSource blenderLoopSound;
-    [SerializeField] private AudioSource heatLoopSound;
-    [SerializeField] private AudioSource pourLoopSound;
-
-
     [Header("Settings")] 
     [SerializeField] private float blendingFullDuration;
     [SerializeField] private float blendingDonePercentage;
@@ -39,40 +33,46 @@ public class JamMachine : DraggableObject
     [SerializeField] private float coolPercentage;
 
     [Space]
-    [Header("Blending Minigame Settings")] 
+    [Header("Blending Settings")] 
     [SerializeField] private float baseSpeed = 0.5f;
- 
+    
+    [Space]
+    [Header("Simmering Settings")]
+    [SerializeField] private float heatRate = 0.15f;
+    [SerializeField] private float freezeRate = 0.15f;
+    [SerializeField] private float coolRate = 0.05f;
+    
+    [Header("Dispensing Settings")]
+    [SerializeField] private Transform dispensePosition;
+    [SerializeField] private float dispenseJamRate;
+    [SerializeField] private float dispenseDuration ;
+    
+    // core
+    private readonly List<IngredientData> jamIngredients = new List<IngredientData>();
+    private Vector3 initialPosition;
+    
+    // blending
+    private LoopingSoundPlayer blendingSoundPlayer;
     private bool isBlending = false; 
     private bool isUnderBlended = false;
     private bool isOverBlended = false;
     private float pointerPosition = 0f; 
     private float currentSpeed;
     
-    [Space]
-    [Header("Simmering Minigame Settings")]
-    [SerializeField] private float heatRate = 0.15f;
-    [SerializeField] private float freezeRate = 0.15f;
-    [SerializeField] private float coolRate = 0.05f;
-    
+    // simmering
+    private LoopingSoundPlayer simmeringSoundPlayer;
     private bool isSimmering = false;
     private bool isBurnt = false;
     private bool isJamDone = false;
     private float currentTemperature; 
     private float simmeringProgress = 0f; 
     
-
+    // dispensing
+    private LoopingSoundPlayer dispensingSoundPlayer;
     private bool _dispensingJam;
     private float _lastDispenseTime = 0;
-
-    [Header("Dispense Settings")]
-    [SerializeField] private Transform dispensePosition;
-    [SerializeField] private float dispenseJamRate;
-    [SerializeField] private float dispenseDuration ;
     private float dispenseTimer = 0f ;
     
-    private readonly List<IngredientData> jamIngredients = new List<IngredientData>();
-    private Vector3 initialPosition;
-
     public bool IsEmpty => jamIngredients.Count == 0 ;
     public IngredientColour CurrentIngredientColour { get; private set; }
     public bool CurrentHasVolume { get; private set; }
@@ -110,6 +110,19 @@ public class JamMachine : DraggableObject
         {
             lever.IsOnChanged += LeverIsOnChanged;
         }
+        
+        blendingSoundPlayer = AudioManager.Instance.GetLoopingSoundEffectPlayer(gameObject, 
+            "sfx_blender_loop",
+            "sfx_blender_start", 
+            "sfx_blender_stop");
+        simmeringSoundPlayer = AudioManager.Instance.GetLoopingSoundEffectPlayer(gameObject, 
+            "sfx_heat_loop",
+            "sfx_heat_on", 
+            "sfx_heat_off");
+        dispensingSoundPlayer = AudioManager.Instance.GetLoopingSoundEffectPlayer(gameObject, 
+            "sfx_jam_pour_loop",
+            "sfx_jam_pour_start", 
+            "sfx_jam_pour_stop");
     }
 
     protected override void OnDestroy()
@@ -212,7 +225,7 @@ public class JamMachine : DraggableObject
             StartBlending();
             blender.SetShaking(true);
             dustEffect.Play();
-            blenderLoopSound.Play();
+            blendingSoundPlayer.Play();
             AudioManager.Instance.PlaySoundEffect("sfx_blender_start");
         }
     }
@@ -270,7 +283,7 @@ public class JamMachine : DraggableObject
         blenderButton.SetCovered(true);
         blender.SetShaking(false);
         dustEffect.Stop();
-        blenderLoopSound.Stop();
+        blendingSoundPlayer.Stop();
         AudioManager.Instance.PlaySoundEffect("sfx_blender_stop");
         StartSimmering();
     }
@@ -355,7 +368,7 @@ public class JamMachine : DraggableObject
             if (!steamEffect.isPlaying)
             {
                 steamEffect.Play();
-                heatLoopSound.Play();
+                simmeringSoundPlayer.Play();
             }
         }
         else
@@ -363,7 +376,7 @@ public class JamMachine : DraggableObject
             if (steamEffect.isPlaying)
             {
                 steamEffect.Stop();
-                heatLoopSound.Stop();
+                simmeringSoundPlayer.Stop();
             }
         }
 
@@ -382,7 +395,7 @@ public class JamMachine : DraggableObject
         isSimmering = false;
         isJamDone = true ; 
         steamEffect.Stop();
-        heatLoopSound.Stop();
+        simmeringSoundPlayer.Stop();
         Debug.Log("Simmering stopped");
        
 
@@ -418,9 +431,9 @@ public class JamMachine : DraggableObject
         if(!lever.IsOn){ return; }
         
         DispenseJam();
-        if (!pourLoopSound.isPlaying)
+        if (!dispensingSoundPlayer.AudioSource.isPlaying)
         {
-            pourLoopSound.Play();
+            dispensingSoundPlayer.Play();
         }
         
         dispenseTimer += Time.deltaTime ;
@@ -428,7 +441,7 @@ public class JamMachine : DraggableObject
             
             lever.SetIsOn(false);
             dispenseTimer = 0f;
-            pourLoopSound.Stop();
+            dispensingSoundPlayer.Stop();
             ResetMachine();
         }
 

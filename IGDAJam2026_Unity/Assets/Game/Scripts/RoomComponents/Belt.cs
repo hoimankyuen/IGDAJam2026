@@ -8,7 +8,6 @@ public class Belt : MonoBehaviour
     [Header("Components")]
     [SerializeField] private List<BeltSection> beltSections;
     [SerializeField] private BeltButton beltButton;
-    [SerializeField] private AudioSource loopSound;
     
     [Header("Components")] 
     [SerializeField] private float slowMovingSpeed;
@@ -21,18 +20,25 @@ public class Belt : MonoBehaviour
     private readonly HashSet<DraggableIngredient> _collidingIngredients = new HashSet<DraggableIngredient>();
     private readonly HashSet<Jam> _collidingJams = new HashSet<Jam>();
     
+    private LoopingSoundPlayer _loopingSoundPlayer;
+    
     // ======== Unity Message ========
 
     private void Awake()
     {
-        _isFast = false;
-        StartSectionsMoving(false);
-
         if (beltButton != null)
         {
             beltButton.Pressed += OnButtonPressed;
             beltButton.Released += OnButtonReleased;
         }
+    }
+
+    private void Start()
+    {
+        _loopingSoundPlayer = AudioManager.Instance.GetLoopingSoundEffectPlayer(gameObject, "sfx_belt_motor_loop");
+        
+        _isFast = false;
+        StartSectionsMoving(false);
     }
 
     private void OnDestroy()
@@ -109,11 +115,11 @@ public class Belt : MonoBehaviour
     {
         if (isFast)
         {
-            loopSound.Play();
+            _loopingSoundPlayer.Play();
         }
         else
         {
-            loopSound.Stop();
+            _loopingSoundPlayer.Stop();
         }
         
         foreach (BeltSection beltSection in beltSections)

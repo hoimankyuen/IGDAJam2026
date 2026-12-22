@@ -37,6 +37,9 @@ MonoBehaviour:
   - name: sfx_belt_button_press
     clip: {fileID: 8300000, guid: f90f2a158e0baf744a698111e7d8a4cc, type: 3}
     volumeScale: 1
+  - name: sfx_belt_motor_loop
+    clip: {fileID: 8300000, guid: 8505d841a361dac4698f269f9a8a5573, type: 3}
+    volumeScale: 1
   - name: sfx_ing_pickup_01
     clip: {fileID: 8300000, guid: 6b9c63fdfec059345bb2e7b6674e2aef, type: 3}
     volumeScale: 1
@@ -60,7 +63,7 @@ MonoBehaviour:
     volumeScale: 1
   - name: sfx_ing_into_bin
     clip: {fileID: 8300000, guid: 36c9a05453010904495d33e7eda481c5, type: 3}
-    volumeScale: 1
+    volumeScale: 0.6
   - name: sfx_machine_putdown
     clip: {fileID: 8300000, guid: 0e3510b84097b0c459ab1bca6307e915, type: 3}
     volumeScale: 1
@@ -70,17 +73,23 @@ MonoBehaviour:
   - name: sfx_machine_button_off
     clip: {fileID: 8300000, guid: 7d26c1f038b17e048a2eaf5b79a7aa43, type: 3}
     volumeScale: 1
+  - name: sfx_blender_loop
+    clip: {fileID: 8300000, guid: 81456d4956c442b44852e80bd898a28a, type: 3}
+    volumeScale: 1
   - name: sfx_blender_start
-    clip: {fileID: 8300000, guid: 2e17ed86bbb0da34684a295a8c8a93f6, type: 3}
+    clip: {fileID: 8300000, guid: 5c2eaa03df8191044931f3f0f782a849, type: 3}
     volumeScale: 1
   - name: sfx_blender_stop
-    clip: {fileID: 8300000, guid: 5b99cae6897181a45a6fde97e215f8ce, type: 3}
+    clip: {fileID: 8300000, guid: 3a42e90225928ef42bfcef82ca62c8bb, type: 3}
     volumeScale: 1
   - name: sfx_blend_good
     clip: {fileID: 8300000, guid: 9cb01a96631a9104c82ce63141c66e09, type: 3}
     volumeScale: 1
   - name: sfx_blend_bad
     clip: {fileID: 8300000, guid: 25a664be963f8dd4390afdd9c4ea8802, type: 3}
+    volumeScale: 1
+  - name: sfx_heat_loop
+    clip: {fileID: 8300000, guid: 7394d509180489a4a957e578d65a521e, type: 3}
     volumeScale: 1
   - name: sfx_heat_on
     clip: {fileID: 8300000, guid: 1892c502762d7f04bad75e287aa0f805, type: 3}
@@ -96,6 +105,9 @@ MonoBehaviour:
     volumeScale: 1
   - name: sfx_lever_pull
     clip: {fileID: 8300000, guid: ffb74e32ec3e5784385852f9085affdd, type: 3}
+    volumeScale: 1
+  - name: sfx_jam_pour_loop
+    clip: {fileID: 8300000, guid: 657e4c68b894c4c48816df793055d23b, type: 3}
     volumeScale: 1
   - name: sfx_jam_pour_start
     clip: {fileID: 8300000, guid: 018aa161324103e43af8cb05c1f9b039, type: 3}
@@ -226,14 +238,14 @@ MonoBehaviour:
   - name: vox_burn_woman_mother_03
     clip: {fileID: 8300000, guid: a6b6f33a06f174d4babf4ae36649a912, type: 3}
     volumeScale: 1
-  - name: vox_mysterious_girl_01
-    clip: {fileID: 8300000, guid: c31af8dd98a747b4c8f2559f1f5c2166, type: 3}
+  - name: vox_burn_mysterious_girl_01
+    clip: {fileID: 8300000, guid: e59c862e7ac47e446961719edcfdeae0, type: 3}
     volumeScale: 1
-  - name: vox_mysterious_girl_02
-    clip: {fileID: 8300000, guid: 205ac0fdd956ae043bc5032f7cbe9fb3, type: 3}
+  - name: vox_burn_mysterious_girl_02
+    clip: {fileID: 8300000, guid: cabec4925899bbe449240444610a6a95, type: 3}
     volumeScale: 1
-  - name: vox_mysterious_girl_03
-    clip: {fileID: 8300000, guid: 384982a0d72f5474db43a7831364e0d6, type: 3}
+  - name: vox_burn_mysterious_girl_03
+    clip: {fileID: 8300000, guid: 9123676e0ffc31a4f93585eaa2ffcfe0, type: 3}
     volumeScale: 1
   - name: sfx_pay_good
     clip: {fileID: 8300000, guid: 09422862498cb3245b47cd9e60893217, type: 3}
