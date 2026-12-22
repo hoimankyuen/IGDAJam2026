@@ -52,8 +52,7 @@ public class Jam : ManagedPooledObject<JamManager>
                 IngredientColour.Other => mixedColour,
                 _ => mixedColour
             };
-        
-        Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
+        //Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
     }
     
     public void DespawnJam()
