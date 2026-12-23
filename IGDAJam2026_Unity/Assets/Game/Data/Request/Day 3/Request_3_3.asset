@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: Request_3_3
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - Blueberry...
-  SatisfiedResponse: mmmmm. yeah
+  - Strawberry.
+  SatisfiedResponse: '*slurps up jam*'
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?
   OverBlendedResponse: That's got not texture. How long did you blend it?
   BurntResponse: You burnt it!
   WrongOrderResponse: That's not what I ordered! It's the wrong colour.
-  IngredientColour: 1
+  IngredientColour: 0
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 3978167909002975575, guid: 35a70883450bf884ba4f7f3fd74011f1, type: 3}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: d73074e8ddc7e9344935d4e73f3f29d6, type: 3}

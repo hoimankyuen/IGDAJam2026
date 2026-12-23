@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Request_4_0
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "I don\u2019t have DSA. What the hell? "
-  - "Give me my Blueberry Jam or I\u2019ll fucking strangle you. "
-  SatisfiedResponse: uhhhgn that's good, oh
+  - 'Give me Blueberry. '
+  - "You don\u2019t give me good product. You are disappointing my customer. "
+  - 'I know where you live. '
+  SatisfiedResponse: Fine.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?
@@ -26,4 +27,4 @@ MonoBehaviour:
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 3978167909002975575, guid: d60c918aac7950e45a95fd534507f0a9, type: 3}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: b18e7c0115492814094d7fe36a281276, type: 3}

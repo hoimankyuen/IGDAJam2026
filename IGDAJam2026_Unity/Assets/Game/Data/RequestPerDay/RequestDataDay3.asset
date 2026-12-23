@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RequestDataDay3
   m_EditorClassIdentifier: Assembly-CSharp::RequestDataPerDay
   RequestDatas:
-  - {fileID: 11400000, guid: 6c3a9c06413cc2940ac3934752fa48b3, type: 2}
-  - {fileID: 11400000, guid: a8ebf3fd68f63854d9e9627af586490b, type: 2}
-  - {fileID: 11400000, guid: c72c3a9f503ef9c459b9dcb0a5ac6079, type: 2}
-  - {fileID: 11400000, guid: 78716e7766f2c5f449713543408c0eef, type: 2}
+  - {fileID: 11400000, guid: b741752498c2da04289c45cd38db4b5f, type: 2}
+  - {fileID: 11400000, guid: b81fe9cc333f9c74eb4bb2676c615890, type: 2}
+  - {fileID: 11400000, guid: 7117a68154af55048bce9831c793edaa, type: 2}
+  - {fileID: 11400000, guid: 041479c2100443d4a95519b5a685d6df, type: 2}

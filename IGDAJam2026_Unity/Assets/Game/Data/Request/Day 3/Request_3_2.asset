@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: Request_3_2
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "Did you see the news?\r\nI don\u2019t know. My dad says DSA is made up. "
-  - "I left Marty at home. He\u2019ll be fine."
-  - "Can I get some Blueberry Jam? You know Marty. He\u2019s the Blueberry boy, haha."
-  SatisfiedResponse: Marty will love it!
+  - 'Apricot! Can you get that in your thick little skull? '
+  - "I\u2019ve got hammers in the back of my car."
+  - You know what I like to do with them?
+  SatisfiedResponse: That's mine.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?
   OverBlendedResponse: That's got not texture. How long did you blend it?
   BurntResponse: You burnt it!
   WrongOrderResponse: That's not what I ordered! It's the wrong colour.
-  IngredientColour: 1
+  IngredientColour: 2
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 3978167909002975575, guid: d60c918aac7950e45a95fd534507f0a9, type: 3}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: e76c1e1f9a353a346a8181b1d7bd1bc9, type: 3}

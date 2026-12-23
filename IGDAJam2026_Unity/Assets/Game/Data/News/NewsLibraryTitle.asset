@@ -10,9 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
-  m_Name: NewsLibrary 4
+  m_Name: NewsLibraryTitle
   m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
   News:
-  - 'JAM-a-LICIOUS introduces Consume Responsibly Program. Details Coming Soon!  '
-  - "Temperature outside: -16\xB0 Celcius."
-  - "BREAKING NEWS: DSA on the increase and linked to virus. Bulmer - \u2018DSA is a problem. Cases have tripled since October.\u2019"
+  - "Welcome to JAM-a-LICIOUS! We hope you\u2019re having a SWEET day!"

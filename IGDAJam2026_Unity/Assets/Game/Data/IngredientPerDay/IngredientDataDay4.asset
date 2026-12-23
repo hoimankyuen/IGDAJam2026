@@ -26,9 +26,9 @@ MonoBehaviour:
   - Value: {fileID: 11400000, guid: ce268c083957a194db51cc84103cd111, type: 2}
     Weight: 0.5
   - Value: {fileID: 11400000, guid: e61f903174f98d142ae3ffc1062100c7, type: 2}
-    Weight: 1
+    Weight: 3
   - Value: {fileID: 11400000, guid: edca253813420894094bd8b7acf03e94, type: 2}
-    Weight: 1
+    Weight: 3
   - Value: {fileID: 11400000, guid: 804d5d8df6d02d6458438dd48a5e51e6, type: 2}
     Weight: 5
   - Value: {fileID: 11400000, guid: 536f9d0c3f83284419201049725cd930, type: 2}
@@ -52,10 +52,10 @@ MonoBehaviour:
   - Value: {fileID: 11400000, guid: d3ab90ab5664b3c45a1cc67a549060da, type: 2}
     Weight: 1
   - Value: {fileID: 11400000, guid: 8b66a1921c5d1dd4ba9ba0508284b47a, type: 2}
-    Weight: 1
+    Weight: 0.4
   - Value: {fileID: 11400000, guid: 2137790886ccdf14394f0974bf599cae, type: 2}
     Weight: 1
   - Value: {fileID: 11400000, guid: c9a91eff4b9021c42a8ebb2322aeb6b0, type: 2}
-    Weight: 5
+    Weight: 3
   - Value: {fileID: 11400000, guid: d392f61f8add121498769eba3182f895, type: 2}
-    Weight: 5
+    Weight: 3

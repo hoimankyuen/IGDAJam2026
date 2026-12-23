@@ -36,26 +36,22 @@ MonoBehaviour:
   - Value: {fileID: 11400000, guid: 8fb61ce0f5bf86840ab22306b4993992, type: 2}
     Weight: 5
   - Value: {fileID: 11400000, guid: 43bc986c928df154c9740b82d7a21c3a, type: 2}
-    Weight: 2
+    Weight: 5
   - Value: {fileID: 11400000, guid: b1ec09c01fe6d924a99cc975cc825a50, type: 2}
-    Weight: 2
+    Weight: 5
   - Value: {fileID: 11400000, guid: 60ffdf1ce3c293e4aaffb29e243ee55c, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 21f4cc8ee066b26458022e7d3312e84f, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 792fdc05a5b4c5847bed1e509d831643, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 7b0a0b506637db445a4f25aff6ef2549, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: f3f68310b56fff5459cf2298918e7d17, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: d3ab90ab5664b3c45a1cc67a549060da, type: 2}
-    Weight: 1
+    Weight: 0.5
   - Value: {fileID: 11400000, guid: 8b66a1921c5d1dd4ba9ba0508284b47a, type: 2}
     Weight: 0.4
   - Value: {fileID: 11400000, guid: 2137790886ccdf14394f0974bf599cae, type: 2}
-    Weight: 1
-  - Value: {fileID: 11400000, guid: c9a91eff4b9021c42a8ebb2322aeb6b0, type: 2}
-    Weight: 3
-  - Value: {fileID: 11400000, guid: d392f61f8add121498769eba3182f895, type: 2}
-    Weight: 3
+    Weight: 0.5

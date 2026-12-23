@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
-  m_Name: Request_0_2
+  m_Name: Request_5_1
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "I\u2019m all about that Apricot Jam. "
-  - "You use actual apricots, right? I\u2019m not about those sketchy ingredients..."
-  SatisfiedResponse: Nice.
+  - "Ahhhhh\u2026. "
+  - Apricot.
+  - APRICOT.
+  SatisfiedResponse: oh yes. OH YES
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?

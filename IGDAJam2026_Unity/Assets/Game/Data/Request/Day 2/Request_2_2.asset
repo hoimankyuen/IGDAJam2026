@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: Request_2_2
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - 'Apricot! Can you get that in your thick little skull? '
-  - "I\u2019ve got hammers in the back of my car."
-  - You know what I like to do with them?
-  SatisfiedResponse: That's mine.
+  - "I don\u2019t think you gave me Apricot, yesterday. I want Apricot.  "
+  - It had some gritty flavour.
+  SatisfiedResponse: All right.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?

@@ -13,18 +13,16 @@ MonoBehaviour:
   m_Name: Request_3_1
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - I want the Apricot. Give it to me. I need it.
-  - "I know you\u2019re poisoning me, You all want to kill me."
-  - "You\u2019re all selfish. That\u2019s why this world\u2019s gone down the drain. You want to make money off me."
-  SatisfiedResponse: '*gorges on jam*'
+  - Can you just give me the blue one.
+  SatisfiedResponse: Great.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?
   OverBlendedResponse: That's got not texture. How long did you blend it?
   BurntResponse: You burnt it!
   WrongOrderResponse: That's not what I ordered! It's the wrong colour.
-  IngredientColour: 2
+  IngredientColour: 1
   RequireSouringAgent: 1
   RequireSweetener: 1
   RequireFruit: 1
-  AssociatedCustomer: {fileID: 3978167909002975575, guid: e76c1e1f9a353a346a8181b1d7bd1bc9, type: 3}
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: ae11606207ce2654c93ff52584b29a3e, type: 3}

@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
-  m_Name: Request_0_1
+  m_Name: Request_5_0
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - Girl, you look TOO cute. Like, actually, STOPP.
-  - "So Marty wants Blueberry Jam again.\r\nI\u2019m like \u2018Babes, you had it yesterday.\u2019"
-  - "It\u2019s literally his birthday tomorrow. He\u2019s going to be 3. Can you believe it?"
-  SatisfiedResponse: Thanks, babes!
+  - "I don\u2019t have DSA. What the hell? "
+  - "Give me my Blueberry Jam or I\u2019ll fucking strangle you. "
+  SatisfiedResponse: uhhhgn that's good, oh
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?

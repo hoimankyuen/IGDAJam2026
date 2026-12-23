@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
-  m_Name: NewsLibrary 2
+  m_Name: NewsLibraryDay2
   m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
   News:
   - Are you enjoying the Christmas Season? Here at JAM-a-LICIOUS we love to get cosy and treat ourselves to a delectable jam bonanza!

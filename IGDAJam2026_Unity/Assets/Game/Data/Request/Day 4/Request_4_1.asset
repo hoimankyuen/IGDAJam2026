@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Request_4_1
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "Ahhhhh\u2026. "
-  - Apricot.
-  - APRICOT.
-  SatisfiedResponse: oh yes. OH YES
+  - I want the Apricot. Give it to me. I need it.
+  - "I know you\u2019re poisoning me, You all want to kill me."
+  - "You\u2019re all selfish. That\u2019s why this world\u2019s gone down the drain. You want to make money off me."
+  SatisfiedResponse: '*gorges on jam*'
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?

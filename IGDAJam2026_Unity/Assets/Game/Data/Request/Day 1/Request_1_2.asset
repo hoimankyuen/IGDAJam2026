@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Request_1_2
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
-  - "I don\u2019t think you gave me Apricot, yesterday. I want Apricot.  "
-  - It had some gritty flavour.
-  SatisfiedResponse: All right.
+  - "I\u2019m all about that Apricot Jam. "
+  - "You use actual apricots, right? I\u2019m not about those sketchy ingredients..."
+  SatisfiedResponse: Nice.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?
   UnderBlendedResponse: That's almost solid. Is this even blended?

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca39d968f6be8cd4caeb13aefedebcf4, type: 3}
-  m_Name: NewsLibrary 1
+  m_Name: NewsLibraryDay3
   m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
   News:
-  - "Welcome to JAM-a-LICIOUS! We hope you\u2019re having a SWEET day!"
-  - "Temperature outside: -3\xB0 Celcius."
-  - 'BREAKING NEWS: Bulmer promises the spread will be contained by March. Crop yields expected to increase in the coming year.'
+  - 'The Festive Season continues with our exciting CHRISTMAS RAFFLE. Ticket holders stand to win a LIFETIME membership to our JAM-a-LICIOUS DAILY DISCOUNTS subscription. '
+  - "Temperature outside: -13\xB0 Celcius."
+  - "BREAKING NEWS: Bulmer - \u2018There may be side effects. Search for vaccine is nation\u2019s highest priority.\u2019"
