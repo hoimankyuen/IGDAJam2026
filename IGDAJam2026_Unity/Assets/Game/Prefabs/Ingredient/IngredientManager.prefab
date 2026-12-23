@@ -213,6 +213,7 @@ MonoBehaviour:
   - {fileID: 8830959305460992682}
   - {fileID: 6187485343096796840}
   ingredientDatasPerDay:
+  - {fileID: 11400000, guid: 5ddf177b4749c814a82f582995279add, type: 2}
   - {fileID: 11400000, guid: b23d4282685b2ba4485ba3c6d3cc3d1a, type: 2}
   - {fileID: 11400000, guid: 0af15d9992b19874caea4dd0f14a1d98, type: 2}
   - {fileID: 11400000, guid: 6c906b335a9ed614c9224bf724e21196, type: 2}

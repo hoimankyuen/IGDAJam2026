@@ -50,6 +50,7 @@ MonoBehaviour:
   customerPrefab: {fileID: 8485698555971698491}
   hand: {fileID: 0}
   requestDataPerDays:
+  - {fileID: 11400000, guid: 6370fda082a059b43b0823671f47ea52, type: 2}
   - {fileID: 11400000, guid: 11c7ef371ecd9914eaf7ad89874cb7a2, type: 2}
   - {fileID: 11400000, guid: 715330ba0e46112449d6505b624d0ce3, type: 2}
   - {fileID: 11400000, guid: 110d1f9e57fe5af498d0ebaf89f5a3f9, type: 2}

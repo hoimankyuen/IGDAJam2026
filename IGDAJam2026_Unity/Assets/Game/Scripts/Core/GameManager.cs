@@ -68,9 +68,9 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         creditManager.ResetWithCredits(initialCredits);
         
         // progress each day
-        for (int i = 0; i < totalDays; i++)
+        for (int i = 1; i < totalDays + 1; i++)
         {
-            yield return DayProgress(i, i >= totalDays - 1);
+            yield return DayProgress(i, i >= totalDays);
             if (creditManager.NoEnoughCredits)
             {
                 gameOverScreen.Show(true);
@@ -106,7 +106,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         newsFeed.ResetNewsFeedAsDay(0);
 
         // change music
-        AudioManager.Instance.PlayMusicCrossFade($"music_day{Day + 1}");
+        AudioManager.Instance.PlayMusicCrossFade($"music_day1");
         
         // done with day change
         uiEffectFader.FadeTo(0f, 1f);
@@ -171,7 +171,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         newsFeed.ResetNewsFeedAsDay(day);
 
         // change music
-        AudioManager.Instance.PlayMusicCrossFade($"music_day{Day + 1}");
+        AudioManager.Instance.PlayMusicCrossFade($"music_day{Day}");
         
         // done with day change
         uiEffectFader.FadeTo(0f, 1f);

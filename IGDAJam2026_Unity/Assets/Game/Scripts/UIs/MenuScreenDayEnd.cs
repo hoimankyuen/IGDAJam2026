@@ -27,7 +27,7 @@ public class MenuScreenDayEnd : MenuScreen
     
     protected override void OnShow()
     {
-        dayText.text = $"Day {GameManager.Instance.Day + 1} Completed";
+        dayText.text = $"Day {GameManager.Instance.Day} Completed";
         int timeElapsed = Mathf.CeilToInt(gameManager.TimeElapsed);
         timeText.text = $"Time used: {(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
         customerText.text = $"Customers served: {customerManager.CustomersServed}";

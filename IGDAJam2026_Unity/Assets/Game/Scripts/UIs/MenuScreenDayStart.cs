@@ -15,7 +15,7 @@ public class MenuScreenDayStart : MenuScreen
     
     protected override void OnShow()
     {
-        dayText.text = $"Day {gameManager.Day + 1}";
+        dayText.text = $"Day {gameManager.Day}";
         StartCoroutine(DelayedClose());
     }
 

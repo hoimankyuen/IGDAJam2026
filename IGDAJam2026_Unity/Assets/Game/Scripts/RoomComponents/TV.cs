@@ -74,7 +74,7 @@ public class TV : MonoBehaviour
 
     private void OnDayChanged()
     {
-        dayText.text = $"Day {gameManager.Day + 1}";
+        dayText.text = $"Day {gameManager.Day}";
     }
 
     private void OnTimeElapsedChanged()
