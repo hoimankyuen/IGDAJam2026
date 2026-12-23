@@ -56,8 +56,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 051860308fa80a14996cedec29d9940d, type: 2}
   - {fileID: 11400000, guid: a51dc049c1f5ca148b45033d74f6276e, type: 2}
   maxCustomerInQueue: 3
-  shuffleCustomerRequests: 0
-  jamCheckDelay: 2
+  shuffleCustomerRequests: 1
+  jamCheckDelay: 0.5
+  customerLeaveDelay: 2
   requiredJams: 35
   requiredCorrectJams: 25
 --- !u!1 &3800561753189682321

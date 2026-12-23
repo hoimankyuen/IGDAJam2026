@@ -1046,14 +1046,6 @@ PrefabInstance:
       propertyPath: hand
       value: 
       objectReference: {fileID: 4676200675451229144}
-    - target: {fileID: 2947507702614966189, guid: 88b9a7246fde59e4d97c08dafd4f673f, type: 3}
-      propertyPath: jamCheckDelay
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2947507702614966189, guid: 88b9a7246fde59e4d97c08dafd4f673f, type: 3}
-      propertyPath: customerLeaveDelay
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 3159018622495588165, guid: 88b9a7246fde59e4d97c08dafd4f673f, type: 3}
       propertyPath: m_Name
       value: CustomerManager

@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: NewsLibraryTitle
   m_EditorClassIdentifier: Assembly-CSharp::NewsLibrary
   News:
-  - "Welcome to JAM-a-LICIOUS! We hope you\u2019re having a SWEET day!"
+  - Welcome to JAM-a-LICIOUS!
+  - Employee wanted. It's your one-in-a-lifetime oppotunity!
