@@ -10,9 +10,11 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
     
     [Header("Settings")]
     [SerializeField] private List<IngredientDataPerDay> ingredientDatasPerDay = new List<IngredientDataPerDay>();
+    [SerializeField] private int preventRepeatsCount;
     
     private readonly List<IngredientDropTarget> _ingredientDropTargets =  new List<IngredientDropTarget>();
     private readonly List<DraggableIngredient> _ingredients = new List<DraggableIngredient>();
+    private readonly Queue<IngredientData> _ingredientSpawnedQueue = new Queue<IngredientData>();
 
     private int _currentDay;
     
@@ -81,8 +83,26 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
     
     private void SpawnIngredient(Transform spawningPoint)
     {
-        IngredientData ingredientData = ingredientDatasPerDay[_currentDay].GetNextIngredientData();
-        Instantiate(ingredientData.Prefab, spawningPoint.position, spawningPoint.rotation, transform);
+        IngredientData ingredientData = null;
+        for (int i = 0; i < 50; i++)
+        {
+            ingredientData = ingredientDatasPerDay[_currentDay].GetNextIngredientData();
+            if (!_ingredientSpawnedQueue.Contains(ingredientData))
+            {
+                _ingredientSpawnedQueue.Enqueue(ingredientData);
+                if (_ingredientSpawnedQueue.Count > preventRepeatsCount)
+                {
+                    _ingredientSpawnedQueue.Dequeue();
+                }
+                break;
+            }
+        }
+
+        if (ingredientData != null)
+        {
+            Instantiate(ingredientData.Prefab, spawningPoint.position, spawningPoint.rotation, transform);
+
+        }
     }
 
     private void DespawnAllExistingIngredients()
@@ -93,6 +113,8 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
             Destroy(ingredient.gameObject);
         }
         _ingredients.Clear();
+
+        _ingredientSpawnedQueue.Clear();
     }
     
     private void HandleIngredientDropped(DraggableIngredient ingredient , Vector3 releasePoint, IngredientData Data){
