@@ -66,6 +66,7 @@ public class CustomerManager : MonoBehaviour
         FillCustomerToCapacity();
         
         // test
+        /*
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             ExitFirstCustomer();
@@ -76,10 +77,27 @@ public class CustomerManager : MonoBehaviour
             indexForTesting++;
             SetupRequestData(indexForTesting);
         }
+        */
     }
     
     // ======== Resetting ========
 
+    public void ResetCustomersToStart()
+    {
+        _requestDatas.Clear();
+        ExitAllCustomer();
+        SetupRequestData(0);
+        
+        TotalCustomersServed = 0;
+
+        CustomersServed = 0;
+        CustomerServedChanged?.Invoke();
+
+        SickCustomers = 0;
+        
+        _customerEntering = false;
+    }
+    
     public void ResetCustomersAsDay(int day)
     {
         _requestDatas.Clear();

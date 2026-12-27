@@ -6,63 +6,79 @@ using MoonlightTools.AudioSystem;
 using MoonlightTools.GeneralTools;
 using MoonlightTools.UIToolkit;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviourSingleton<GameManager>
 {
-    [Header("References")]
+    [Header("References (Actors)")] 
     [SerializeField] private List<JamMachine> jamMachines;
     [SerializeField] private JamManager jamManager;
     [SerializeField] private IngredientManager ingredientManager;
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CreditManager creditManager;
     [SerializeField] private NewsFeed newsFeed;
-    
-    [Space]
+
+    [Header("References (UIs)")] 
     [SerializeField] private UIEffectFader uiEffectFader;
     [SerializeField] private MenuScreen dayStartScreen;
     [SerializeField] private MenuScreen dayEndScreen;
     [SerializeField] private MenuScreen gameCompleteScreen;
     [SerializeField] private MenuScreen gameOverScreen;
-
-    [Space]
+    [SerializeField] private MenuScreenTutorialText tutorialTextScreen;
+    [SerializeField] private UIFocusingCircle uiFocusingCircle;
     [SerializeField] private GameObject blocker;
 
-    [Header("Settings")]
+    [Header("Settings (General)")]
     [SerializeField] private int totalDays;
     [SerializeField] private int initialCredits;
     [SerializeField] private int tutorialCredits;
+    
+    [Header("Settings (Tutorial)")]
+    [SerializeField] private Transform customerFocusPoint;
+    [SerializeField] private Transform ingredientFocusPoint;
+    [SerializeField] private Transform fastForwardFocusPoint;
+    [SerializeField] private Transform jamMachineFocusPoint;
+    [SerializeField] private Transform blenderFocusPoint;
+    [SerializeField] private Transform blenderModuleFocusPoint;
+    [SerializeField] private Transform simmerModuleFocusPoint;
+    [SerializeField] private Transform leverFocusPoint;
+    [SerializeField] private Transform handFocusPoint;
+    [SerializeField] private Transform creditFocusPoint;
+    [SerializeField] private Transform binFocusPoint;
+    
+    public bool IsTutorialPaused { get; private set; }
 
     public bool IsPauseAllowed { get; private set; }
     public event Action IsPauseAllowedChanged;
-    
+
     public bool IsPaused { get; private set; }
     public event Action IsPausedChanged;
-    
+
     public int Day { get; private set; }
     public event Action DayChanged;
 
     public float TotalTimeElapsed { get; private set; }
-    
+
     public float TimeElapsed { get; private set; }
     public event Action TimeElapsedChanged;
-    
-    
+
+
     // ======== Unity Messages ========
 
     private void Start()
     {
         StartCoroutine(MetaProgress());
     }
-    
+
     // ======== Meta Progress ========
 
     private IEnumerator MetaProgress()
     {
         // tutorial setup
-        //creditManager.ResetWithCredits(tutorialCredits);
+        creditManager.ResetWithCredits(tutorialCredits, true);
         
         // progress tutorial
-        //yield return TutorialProgress();
+        yield return TutorialProgress();
         
         // initial setup
         creditManager.ResetWithCredits(initialCredits);
@@ -81,7 +97,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // game complete
         gameCompleteScreen.Show(true);
     }
-
+    
     private IEnumerator TutorialProgress()
     {
         // resetting day time
@@ -111,11 +127,18 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // done with day change
         uiEffectFader.FadeTo(0f, 1f);
         yield return new WaitForSeconds(1f);
-
-        // show day
-        dayStartScreen.Show(true);
-        yield return new WaitUntil(() => !dayStartScreen.Showing);
-
+        
+        // show intro tutorial
+        uiEffectFader.FadeTo(0.75f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        yield return ShowTutorialText(
+            "Welcome to your employee training at Jam-A-Licious!");
+        yield return ShowTutorialText(
+            "Being a Jam-A-Licious product distribution associate,\nyour task is to serve our valuable customers with our jam.",
+            "Listen careful for the following simple steps,\nand you will be producing our signature jam blend in no time!");
+        uiEffectFader.FadeTo(0f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        
         // pre-warn customers
         yield return new WaitForSeconds(1f);
         customerManager.StartCustomerEntering();
@@ -124,27 +147,153 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // main game
         IsPauseAllowed = true;
         IsPauseAllowedChanged?.Invoke();
+        
+        // start tutorial sequence
+        uiEffectFader.FadeTo(0.75f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        TutorialPause();
+        
+        // show customer intro
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, customerFocusPoint.position, 1024f);
+        yield return ShowTutorialText(
+            "Here are your customers.\nPay attention to <accent>what they are asking for</accent>, and serve them their desired jam.",
+            "There are three types of jams and their respective colour:\nStrawberry - <accent1>Red</accent>\nApricot - <accent2>Yellow</accent>\nBlueberry - <accent3>Blue</accent>");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+
+        // show ingredient intro
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, ingredientFocusPoint.position, 1536f);
+        yield return ShowTutorialText(
+            "These are the <accent>ingredients</accent> for making the jam.",
+            "Our signature jam blend requires all of the followings qualities:\n<accent>Volume</accent>    <accent>Colour</accent>    <accent>Sweetening Agent</accent>    <accent>Souring Agent</accent>\nRepresented by the following icons:",
+            true);
+        yield return ShowTutorialText("Some ingredients has more than one qualities\nso make sure not to use more than necessary.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, fastForwardFocusPoint.position,256f);
+        yield return ShowTutorialText(
+            "If you don't see the ingredients you want, you can always <accent>call for more</accent>.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        
+        yield return new WaitForSecondsRealtime(0.5f);
+        
+        // show jam machine intro
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, jamMachineFocusPoint.position, 786f);
+        yield return ShowTutorialText(
+            "This is our patented Jam-A-Licious all in one jam maker.\nIt is all you need for make our signature jam blend.",
+            "Listen carefully for the following simple steps, and you will start making jam in no time!");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, blenderFocusPoint.position, 256f);
+        yield return ShowTutorialText(
+            "First, pull all required <accent>ingredients</accent> here into the <accent>blender</accent>.",
+            "Our blender blades are capable of breaking down the strongest of materials.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, blenderModuleFocusPoint.position, 256f);
+        yield return ShowTutorialText(
+                "Once all ingredients are acquired, <accent>turn on the blender</accent> to start blending.\nWait and turn it off until the progress indicator is at <accent>green</accent>.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, simmerModuleFocusPoint.position, 482f);
+        yield return ShowTutorialText(
+            "After that, <accent>simmer the jam</accent> by heating the mixture on high heat, indicated by <accent2>orange</accent> on the thermostat.",
+            "The jam is done when the progress indicator is again at <accent>green</accent>,\nremember not to overcook the jam though or they will taste burnt.");
+        yield return ShowTutorialText(
+            "<accent>Jam need to be cooled</accent> before dispensing to customer.\nThis is indicated by <accent3>blue</accent> on the thermostat.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, handFocusPoint.position);
+        yield return ShowTutorialText(
+            "Once everything is done, <accent>drag the jam maker</accent> directly above the customer's <accent>hands</accent>...");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, leverFocusPoint.position, 512f);
+        yield return ShowTutorialText(
+            "... and pull the <accent>lever</accent>!",
+            "This will empty all jams in the machine, and the machine can be used again.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, binFocusPoint.position);
+        yield return ShowTutorialText(
+            "If you've <accent>made any mistakes</accent> during the process, you can instead dispense the jam anytime into the <accent>recycle chute</accent>.",
+            "Everything that gone through it will be properly recycled, and that includes jam too.");
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        
+        yield return new WaitForSecondsRealtime(0.5f);
+        
+        // show credit intro
+        yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, new Vector3(-7.49f, 3.56f, 0f));
+        yield return ShowTutorialText(
+            "Remember using ingredients cost <accent>credits</accent>,\nwe will regretfully terminate your employment if your have <accent>no credits</accent> left.",
+            "Luckily our customer would not know if the jam is off.\nJust stick to the <accent>four qualities</accent> and everyone we be satisfied.\nHere's a reminder:"
+            , true);
+        yield return uiFocusingCircle.FocusOffCoroutine();
+        
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        yield return ShowTutorialText(
+            "This is all you need to know as a new employee at Jam-A-Licious!",
+            "Let's have a practice run with our health and safety volunteer here and see if you understand all that.");
+        
+        // stop tutorial sequence
+        TutorialResume();
+        uiEffectFader.FadeTo(0f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        
+        // continue on main game
         blocker.SetActive(false);
-        while (!creditManager.NoEnoughCredits && !customerManager.NoMoreCustomersInQueue)
+        while (customerManager.CustomersServed == 0)
         {
-            TotalTimeElapsed += Time.deltaTime;
-            TimeElapsed += Time.deltaTime;
-            TimeElapsedChanged?.Invoke();
-            yield return null;
+            while (!customerManager.NoMoreCustomersInQueue)
+            {
+                TotalTimeElapsed += Time.deltaTime;
+                TimeElapsed += Time.deltaTime;
+                TimeElapsedChanged?.Invoke();
+                yield return null;
+            }
+
+            if (customerManager.CustomersServed == 0)
+            {
+                customerManager.ResetCustomersAsDay(0);
+                yield return new WaitForSeconds(1f);
+                customerManager.StartCustomerEntering();
+                yield return new WaitForSeconds(2f);
+            }
         }
+       
         IsPauseAllowed = false;
         IsPauseAllowedChanged?.Invoke();
         blocker.SetActive(true);
 
-        if (!creditManager.NoEnoughCredits)
-        {
-            // scoring
-            yield return new WaitForSeconds(1f);
-            dayEndScreen.Show(true);
-            yield return new WaitUntil(() => !dayEndScreen.Showing);
-            creditManager.FinaliseCredits();
-            yield return new WaitForSeconds(0.5f);
-        }
+        // show intro ending
+        uiEffectFader.FadeTo(0.75f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        yield return ShowTutorialText(
+            "Congratulations, you've mastered the craft!");
+        yield return ShowTutorialText(
+            "This concludes our employee training.",
+            "We look forward to see your excellent performance from tomorrow onwards.");
+        uiEffectFader.FadeTo(0f, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        
+        uiEffectFader.FadeTo(1f, 1f);
+        yield return new WaitForSeconds(1f);
+        customerManager.ResetCustomersToStart();
+    }
+
+    private IEnumerator ShowTutorialText(string line1Text, string line2Text = "", bool showIcons = false)
+    {
+        line1Text = line1Text
+            .Replace("<accent>", "<color=#6AAD5A>")
+            .Replace("<accent1>", "<color=#AD5D5A>")
+            .Replace("<accent2>", "<color=#AA784F>")
+            .Replace("<accent3>", "<color=#457DA9>")
+            .Replace("</accent>", "</color>");
+        line2Text = line2Text
+            .Replace("<accent>", "<color=#6AAD5A>")
+            .Replace("<accent1>", "<color=#AD5D5A>")
+            .Replace("<accent2>", "<color=#AA784F>")
+            .Replace("<accent3>", "<color=#457DA9>")
+            .Replace("</accent>", "</color>");
+        tutorialTextScreen.SetText(line1Text, line2Text, showIcons);
+        tutorialTextScreen.Show(true);
+        yield return new WaitUntil(() => !tutorialTextScreen.Transitioning);
+        yield return new WaitUntil(() => Pointer.current.press.wasReleasedThisFrame);
+        tutorialTextScreen.Show(false);
+        yield return new WaitUntil(() => !tutorialTextScreen.Transitioning);
     }
 
     private IEnumerator DayProgress(int day, bool lastDay)
@@ -221,22 +370,32 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
     // ======== Pausing ========
 
+    private void TutorialPause()
+    {
+        IsTutorialPaused = true;
+        Time.timeScale = IsPaused || IsTutorialPaused ? 0f : 1f;
+    }
+
+    private void TutorialResume()
+    {
+        IsTutorialPaused = false;
+        Time.timeScale = IsPaused || IsTutorialPaused ? 0f : 1f;
+    }
+
     public void Pause()
     {
         if (!IsPauseAllowed)
             return;
         
-        Time.timeScale = 0f;
-        
         IsPaused = true;
+        Time.timeScale = IsPaused || IsTutorialPaused ? 0f : 1f;
         IsPausedChanged?.Invoke();
     }
     
     public void Resume()
     {
-        Time.timeScale = 1f;
-        
         IsPaused = false;
+        Time.timeScale = IsPaused || IsTutorialPaused ? 0f : 1f;
         IsPausedChanged?.Invoke();
     }
     

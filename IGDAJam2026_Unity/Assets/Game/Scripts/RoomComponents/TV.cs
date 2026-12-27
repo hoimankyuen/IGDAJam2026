@@ -74,7 +74,7 @@ public class TV : MonoBehaviour
 
     private void OnDayChanged()
     {
-        dayText.text = $"Day {gameManager.Day}";
+        dayText.text = $"Day {(creditManager.InTutorial ? "-" : gameManager.Day)}";
     }
 
     private void OnTimeElapsedChanged()
@@ -109,13 +109,13 @@ public class TV : MonoBehaviour
             });
         }
         
-        creditText.text = $"{creditManager.Credits}";
+        creditText.text = $"{(creditManager.InTutorial ? "-----" : creditManager.Credits)}";
         _previousCredits = creditManager.Credits;
     }
     
     private void OnCreditChangedSilent()
     {
-        creditText.text = $"{creditManager.Credits}";
+        creditText.text = $"{(creditManager.InTutorial ? "-----" : creditManager.Credits)}";
         _previousCredits = creditManager.Credits;
     }
 }

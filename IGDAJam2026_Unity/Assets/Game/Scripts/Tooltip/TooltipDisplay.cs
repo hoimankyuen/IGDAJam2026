@@ -139,7 +139,7 @@ public class TooltipDisplay : MonoBehaviour
         
         volumeGroup.gameObject.SetActive(data.Type == IngredientType.Fruit);
         
-        colourGroup.gameObject.SetActive(data.Colour != IngredientColour.Other);
+        colourGroup.gameObject.SetActive(data.Colour != IngredientColour.Other && data.Colour != IngredientColour.None);
         colourText.text = data.Colour switch
         {
             IngredientColour.Red => "Red",

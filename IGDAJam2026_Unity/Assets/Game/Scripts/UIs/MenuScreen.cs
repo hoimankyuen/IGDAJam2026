@@ -15,6 +15,7 @@ public class MenuScreen : MonoBehaviour
     [SerializeField] private float contentShowInterval;
 
     public bool Showing { get; private set; }
+    public bool Transitioning => _showCoroutine != null;
 
     private Coroutine _showCoroutine;
     private Coroutine _contentCoroutine;    
@@ -37,6 +38,7 @@ public class MenuScreen : MonoBehaviour
             StopCoroutine(_showCoroutine);
             _showCoroutine = null;
         }
+
         _showCoroutine = StartCoroutine(ShowSequence(show));
     }
 
@@ -59,12 +61,15 @@ public class MenuScreen : MonoBehaviour
         });
         if (show)
         {
+            /*
             if (_contentCoroutine != null)
             {
                 StopCoroutine(_contentCoroutine);
                 _contentCoroutine = null;
             }
             _contentCoroutine = StartCoroutine(ShowContents());
+            */
+            yield return ShowContents();
             OnShow();
         }
         else
@@ -77,13 +82,17 @@ public class MenuScreen : MonoBehaviour
             }
             Showing = false;
         }
+        
+        _showCoroutine = null;
     }
-    
 
     private IEnumerator ShowContents()
     {
         foreach (CanvasGroup contentCanvasGroup in contentCanvasGroups)
         {
+            if (!contentCanvasGroup.gameObject.activeInHierarchy)
+                continue;
+            
             StartCoroutine(CoroutineUtils.LerpWithUnscaledTime(contentShowDuration, t =>
             {
                 contentCanvasGroup.alpha = t;

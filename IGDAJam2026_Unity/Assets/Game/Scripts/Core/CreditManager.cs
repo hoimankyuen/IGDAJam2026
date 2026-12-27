@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CreditManager : MonoBehaviourSingleton<CreditManager>
 {
+    
     public int Savings { get; private set; }
     
     public int Earnings { get; private set; }
@@ -16,10 +17,13 @@ public class CreditManager : MonoBehaviourSingleton<CreditManager>
     
     public bool NoEnoughCredits { get; private set; }
     
+    public bool InTutorial { get; private set; }
+    
     // ======== Resetting ========
 
-    public void ResetWithCredits(int credits)
+    public void ResetWithCredits(int credits, bool inTutorial = false)
     {
+        InTutorial = inTutorial;
         Credits = credits;
         CreditsChangedSilent?.Invoke();
     }
