@@ -2821,6 +2821,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 791234c13a7258a45ab9f64a032eb74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JamMachine
+  dragArea:
+    serializedVersion: 2
+    x: -9.24
+    y: -3.46
+    width: 18.3
+    height: 10.8
+  objectArea:
+    serializedVersion: 2
+    x: -1.24
+    y: -3.33
+    width: 2.44
+    height: 8.38
   blender: {fileID: 8631398207412816802}
   blenderButton: {fileID: 3496342023828501596}
   heaterButton: {fileID: 5836806909165666752}

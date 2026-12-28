@@ -31,9 +31,10 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [Header("Settings (General)")]
     [SerializeField] private int totalDays;
     [SerializeField] private int initialCredits;
-    [SerializeField] private int tutorialCredits;
     
     [Header("Settings (Tutorial)")]
+    [SerializeField] private bool showTutorial;
+    [SerializeField] private int tutorialCredits;
     [SerializeField] private Transform customerFocusPoint;
     [SerializeField] private Transform ingredientFocusPoint;
     [SerializeField] private Transform fastForwardFocusPoint;
@@ -74,11 +75,14 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
     private IEnumerator MetaProgress()
     {
-        // tutorial setup
-        creditManager.ResetWithCredits(tutorialCredits, true);
+        if (showTutorial)
+        {
+            // tutorial setup
+            creditManager.ResetWithCredits(tutorialCredits, true);
         
-        // progress tutorial
-        yield return TutorialProgress();
+            // progress tutorial
+            yield return TutorialProgress();
+        }
         
         // initial setup
         creditManager.ResetWithCredits(initialCredits);

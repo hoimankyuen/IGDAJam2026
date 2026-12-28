@@ -1,8 +1,13 @@
+using System;
 using MoonlightTools.AudioSystem;
 using UnityEngine;
 
 public class DraggableObject : MonoBehaviour
 {
+    [SerializeField] private Rect dragArea;
+    [SerializeField] private Rect objectArea;
+
+    
     private bool beingDragged;
     private Vector3 draggingOffset;
 
@@ -39,12 +44,20 @@ public class DraggableObject : MonoBehaviour
     {
         HandleDrag();
     }
-    
+
+    protected void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(dragArea.center, dragArea.size);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireCube((Vector2)transform.position + objectArea.center, objectArea.size);
+    }
+
     // ========= Dragging ========
 
     public void EnableDrag(bool enable)
     {
-        DragEnabled = enabled;
+        DragEnabled = enable;
         if (beingDragged && !DragEnabled)
         {
             HandleUp();
@@ -53,12 +66,18 @@ public class DraggableObject : MonoBehaviour
 
     private void HandleDrag()
     {
-        if(!beingDragged)
+        if (!beingDragged)
             return;
         
-        if(beingDragged)
+        if (beingDragged)
         {
-            transform.position = PointerInput.Instance.PointerWorldPosition - draggingOffset;
+            Vector3 newPosition = PointerInput.Instance.PointerWorldPosition - draggingOffset;
+            if (dragArea.width > 0 && dragArea.height > 0)
+            {
+                newPosition.x = Mathf.Clamp(newPosition.x, dragArea.xMin - objectArea.xMin, dragArea.xMax - objectArea.xMax);
+                newPosition.y = Mathf.Clamp(newPosition.y, dragArea.yMin - objectArea.yMin, dragArea.yMax - objectArea.yMax);
+            }
+            transform.position = newPosition;
         } 
     }
 
