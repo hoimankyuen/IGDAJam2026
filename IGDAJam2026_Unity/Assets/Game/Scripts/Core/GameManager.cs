@@ -33,7 +33,6 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private int initialCredits;
     
     [Header("Settings (Tutorial)")]
-    [SerializeField] private bool showTutorial;
     [SerializeField] private int tutorialCredits;
     [SerializeField] private Transform customerFocusPoint;
     [SerializeField] private Transform ingredientFocusPoint;
@@ -75,7 +74,8 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
     private IEnumerator MetaProgress()
     {
-        if (showTutorial)
+        Debug.Log(CrossSceneData.Instance.ShowTutorial);
+        if (CrossSceneData.Instance.ShowTutorial)
         {
             // tutorial setup
             creditManager.ResetWithCredits(tutorialCredits, true);
@@ -410,6 +410,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         DOTween.KillAll();
         
         Time.timeScale = 1f;
+        CrossSceneData.Instance.ShowTutorial = true;
         SceneLoadingManager.Instance.GotoGame();
     }
     

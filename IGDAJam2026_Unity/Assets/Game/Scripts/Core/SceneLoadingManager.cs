@@ -11,7 +11,7 @@ public class SceneLoadingManager : MonoBehaviourPersistentSingleton<SceneLoading
     [SerializeField] private string gameSceneName;
     [SerializeField] private float loadSceneFaderDelay;
 
-    private bool loadingScene = false;
+    private bool _loadingScene = false;
 
     // ======== Functionalities ========
 
@@ -27,10 +27,10 @@ public class SceneLoadingManager : MonoBehaviourPersistentSingleton<SceneLoading
 
     private void LoadScene(string sceneName)
     {
-        if (loadingScene)
+        if (_loadingScene)
             return;
 
-        loadingScene = true;
+        _loadingScene = true;
 
         LoadingFader.Instance.Show(() =>
         {
@@ -44,7 +44,9 @@ public class SceneLoadingManager : MonoBehaviourPersistentSingleton<SceneLoading
         yield return new WaitForSecondsRealtime(loadSceneFaderDelay);
         LoadingFader.Instance.Hide(() =>
         {
-            loadingScene = false;
+            _loadingScene = false;
         });
     }
+    
+    
 }

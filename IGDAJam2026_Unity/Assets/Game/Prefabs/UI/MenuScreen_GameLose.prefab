@@ -68,8 +68,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Time used : 00:00'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
-  m_sharedMaterial: {fileID: 2914761930329517912, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
+  m_sharedMaterial: {fileID: 2914761930329517912, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -218,8 +218,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Final balance: 000 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
-  m_sharedMaterial: {fileID: 2914761930329517912, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
+  m_sharedMaterial: {fileID: 2914761930329517912, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -626,8 +626,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Customer served: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
-  m_sharedMaterial: {fileID: 2914761930329517912, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
+  m_sharedMaterial: {fileID: 2914761930329517912, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -776,8 +776,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Look at profit margins! Out the door you go!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
-  m_sharedMaterial: {fileID: 2914761930329517912, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
+  m_sharedMaterial: {fileID: 2914761930329517912, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1042,7 +1042,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Sick customers: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: aa5eb4e27cbab2146bea9cab4918f055, type: 2}
   m_sharedMaterial: {fileID: 2914761930329517912, guid: 5b82318e1b7f3934faca36903ef8e02b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1109,7 +1109,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!225 &8214668218188494475
