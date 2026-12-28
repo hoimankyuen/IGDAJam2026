@@ -14,10 +14,7 @@ public class TV : MonoBehaviour
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private TMP_Text customerText;
     [SerializeField] private TMP_Text creditText;
-
-    [Space] 
     [SerializeField] private GameObject popupPrefab;
-    [SerializeField] private Transform popupContainer;
 
     private int _previousCredits;
     
@@ -94,19 +91,8 @@ public class TV : MonoBehaviour
 
         if (difference != 0)
         {
-            GameObject popup = Instantiate(popupPrefab, popupContainer);
-            popup.GetComponentInChildren<TMP_Text>().text = $"{(Mathf.Sign(difference) > 0 ? '+' : '-')}{Mathf.Abs(difference)}";
-            popup.gameObject.SetActive(true);
-            RectTransform rectTransform = (RectTransform)popup.transform;
-            CanvasGroup canvasGroup = popup.GetComponent<CanvasGroup>();
-            
-            Sequence show = DOTween.Sequence();
-            show.Insert(0, rectTransform.DOAnchorPosY(rectTransform.anchoredPosition.y - 150f, 0.8f).SetEase(Ease.OutQuad));
-            show.Insert(0, rectTransform.DOScale(Vector3.one * 1.5f, 0.8f).SetEase(Ease.InQuad));
-            show.Append(canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InQuad)).OnComplete(() =>
-            {
-                Destroy(popup.gameObject);
-            });
+            CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
+            popup.SetupAndPlay(popupPrefab.transform.position, difference, -1);
         }
         
         creditText.text = $"{(creditManager.InTutorial ? "-----" : creditManager.Credits)}";

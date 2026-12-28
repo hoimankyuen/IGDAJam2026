@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 using MoonlightTools.AudioSystem;
+using Unity.VisualScripting;
 
 public class JamMachine : DraggableObject
 {
@@ -18,6 +19,7 @@ public class JamMachine : DraggableObject
     [SerializeField] private JamMachineOverlay LowerOverlay;
     [SerializeField] private ParticleSystem dustEffect;
     [SerializeField] private ParticleSystem steamEffect;
+    [SerializeField] private GameObject popupPrefab;
     
     [Header("Blending Settings")]
     [SerializeField] private float blendingFullDuration;
@@ -215,6 +217,9 @@ public class JamMachine : DraggableObject
         DetermineIngredientConditions();
         blenderButton.SetCovered(false);    
         CreditManager.Instance.ConsumeCredits((int)data.Price);
+        
+        CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
+        popup.SetupAndPlay(popupPrefab.transform.position, (int)data.Price * -1, 0);
     }
 
     private void DetermineIngredientConditions()

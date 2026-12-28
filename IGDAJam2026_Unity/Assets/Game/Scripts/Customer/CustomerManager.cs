@@ -4,16 +4,17 @@ using System.Collections.Generic;
 using System.Linq;
 using MoonlightTools.AudioSystem;
 using MoonlightTools.MathTools;
-using UnityEditor.Compilation;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CustomerManager : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private Hand hand;
+    
     [Header("Components")]
     [SerializeField] private SpeechManager speechManager;
     [SerializeField] private GameObject customerPrefab;
-    [SerializeField] private Hand hand;
+    [SerializeField] private GameObject popupPrefab;
     
     [Header("Settings")]
     [SerializeField] List<RequestDataPerDay> requestDataPerDays = new List<RequestDataPerDay>();
@@ -25,6 +26,10 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private float customerLeaveDelay;
     [SerializeField] private int requiredJams;
     [SerializeField] private int requiredCorrectJams;
+    
+    [Space]
+    [SerializeField] private int creditRewardedForHotJam;
+    [SerializeField] private int creditRewardedForPerfectJam;
     
     public int TotalCustomersServed { get; private set; }
     
@@ -218,13 +223,8 @@ public class CustomerManager : MonoBehaviour
         
         var request = _customers.First().requestData;
         List<string> response = new List<string>();
-        if (jams.Count(x => x.IsHot) > requiredCorrectJams)
-        {
-            response.Add(request.HotResponse);
-            var clipNumber = UnityEngine.Random.Range(1, 3);
-            AudioManager.Instance.PlaySoundEffect("vox_burn_female_0" + clipNumber);
-        }
-        else if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
+       
+        if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
         {
             response.Add(request.OverBlendedResponse);
         }
@@ -240,11 +240,27 @@ public class CustomerManager : MonoBehaviour
         {
             response.Add(request.IncompleteResponse);
         }
+        else if (jams.Count(x => x.IsHot) > requiredCorrectJams)
+        {
+            response.Add(request.HotResponse);
+            CreditManager.Instance.ReceiveCredits(creditRewardedForHotJam);
+            
+            CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
+            popup.SetupAndPlay(popupPrefab.transform.position, creditRewardedForHotJam, 1);
+            
+            int clipNumber = UnityEngine.Random.Range(1, 3);
+            AudioManager.Instance.PlaySoundEffect("vox_burn_female_0" + clipNumber);
+        }
         else if (jams.Count(x => x.Colour == request.IngredientColour) > requiredCorrectJams)
         {
             response.Add(request.SatisfiedResponse);
-            CreditManager.Instance.ReceiveCredits(50);
+            CreditManager.Instance.ReceiveCredits(creditRewardedForPerfectJam);
+            
+            CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
+            popup.SetupAndPlay(popupPrefab.transform.position, creditRewardedForPerfectJam, 1);
+            
             AudioManager.Instance.PlaySoundEffect("sfx_pay_good");
+            
             served = true;
         }
         else
