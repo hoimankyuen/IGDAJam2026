@@ -57,7 +57,7 @@ public class Jam : ManagedPooledObject<JamManager>
                 _ => jamColours.None
             };
         collider.radius = IsOverBlended ? smallJamColliderSize : normalJamColliderSize;
-        Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
+        //Debug.Log($"IsHot: {IsHot}, IsCompleted: {IsCompleted}, IsOverBlended: {IsOverBlended}, IsUnderBlended: {IsUnderBlended}, IsBurnt: {IsBurnt}, Colour: {Colour}");
     }
     
     public void DespawnJam()

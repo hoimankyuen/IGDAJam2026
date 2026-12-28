@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using  System.Collections.Generic;
+using System.Collections.Generic;
 using MoonlightTools.AudioSystem;
 
 public class JamMachine : DraggableObject
@@ -155,7 +155,6 @@ public class JamMachine : DraggableObject
         
         AudioManager.Instance.PlaySoundEffect("sfx_machine_putdown");
     }
-    
     
     // ======== Resetting ========
 
@@ -351,22 +350,6 @@ public class JamMachine : DraggableObject
         if (!isSimmering)
             return;
 
-        /*
-        if (simmeringProgress >= simmeringDonePercentage && simmeringProgress <= simmeringOverPercentage && !heaterButton.IsOn)
-        {
-            //StopSimmering();
-        }
-        else if (simmeringProgress >= simmeringOverPercentage && !heaterButton.IsOn && !heaterButton.IsOn)
-        {
-            isBurnt = true;
-            //StopSimmering();
-        } 
-        else if (simmeringProgress < simmeringDonePercentage && simmeringProgress > 0.1f && !heaterButton.IsOn)
-        {
-            //StopSimmering();
-        }
-        */
-        
         if (currentTemperature >= hotPercentage)
         {
             simmeringProgress += 1f / simmeringFullDuration * Time.deltaTime;
@@ -386,13 +369,9 @@ public class JamMachine : DraggableObject
             }
         }
         
-        if (simmeringProgress >= hotPercentage)
+        if(simmeringProgress >= simmeringOverPercentage && isSimmering && !isBurnt)
         {
             isBurnt = true;
-        }
-
-        if(simmeringProgress >= simmeringOverPercentage && isSimmering)
-        {
             LowerOverlay.StartBlinking();
         }
 
@@ -460,6 +439,7 @@ public class JamMachine : DraggableObject
         StopSimmering();
         
         isDispensing = true;
+        lastJamDropletDispenseTime = Time.time;
         dispensingSoundPlayer.Play();
     }
     
@@ -468,13 +448,20 @@ public class JamMachine : DraggableObject
         if(!isDispensing)
             return;
         
-        if (Time.time - lastJamDropletDispenseTime >= 1 / dispenseJamRate)
+        float nextFrameTime = 1f / dispenseJamRate;
+
+        int spawnedCount = 0;
+        while (Time.time - lastJamDropletDispenseTime >= nextFrameTime)
         {
-            lastJamDropletDispenseTime = Time.time;
-            
             bool isHot = currentTemperature > coolPercentage;
             bool isCompleted = CurrentHasVolume && CurrentHasSweetening && CurrentHasSouring;
             JamManager.Instance.SpawnJam(dispensePosition.position, isHot, isCompleted, isOverBlended, !isNicelyBlended, isBurnt, CurrentCauseSickness, CurrentIngredientColour);
+
+            lastJamDropletDispenseTime += nextFrameTime;
+            spawnedCount++;
+
+            if (spawnedCount > 5)
+                break;
         }
         
         dispenseTimer += Time.deltaTime;
