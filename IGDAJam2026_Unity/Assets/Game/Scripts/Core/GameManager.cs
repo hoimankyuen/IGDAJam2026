@@ -283,13 +283,13 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         line1Text = line1Text
             .Replace("<accent>", "<color=#6AAD5A>")
             .Replace("<accent1>", "<color=#AD5D5A>")
-            .Replace("<accent2>", "<color=#AA784F>")
+            .Replace("<accent2>", "<color=#ADA25A>")
             .Replace("<accent3>", "<color=#457DA9>")
             .Replace("</accent>", "</color>");
         line2Text = line2Text
             .Replace("<accent>", "<color=#6AAD5A>")
             .Replace("<accent1>", "<color=#AD5D5A>")
-            .Replace("<accent2>", "<color=#AA784F>")
+            .Replace("<accent2>", "<color=#ADA25A>")
             .Replace("<accent3>", "<color=#457DA9>")
             .Replace("</accent>", "</color>");
         tutorialTextScreen.SetText(line1Text, line2Text, showIcons);
