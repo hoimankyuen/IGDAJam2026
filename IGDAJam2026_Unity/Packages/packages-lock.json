@@ -5,7 +5,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "a240d6aaa4c8869b7faa56e9cd0d98d832f88d95"
+      "hash": "2d1af577bf16a268cf5d4f1c595c5247082929f6"
     },
     "com.unity.2d.animation": {
       "version": "16.0.1",
