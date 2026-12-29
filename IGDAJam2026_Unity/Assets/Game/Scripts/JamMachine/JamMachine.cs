@@ -378,7 +378,7 @@ public class JamMachine : DraggableObject
 
         if (previousSimmeringProgress < simmeringDonePercentage && simmeringProgress >= simmeringDonePercentage)
         {
-            AudioManager.Instance.PlaySoundEffect("sfx_simmer_done ");
+            AudioManager.Instance.PlaySoundEffect("sfx_simmer_done");
         }
         
         if(simmeringProgress >= simmeringOverPercentage && isSimmering && !isBurnt)

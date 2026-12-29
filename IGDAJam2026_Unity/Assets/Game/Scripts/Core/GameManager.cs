@@ -74,7 +74,6 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
 
     private IEnumerator MetaProgress()
     {
-        Debug.Log(CrossSceneData.Instance.ShowTutorial);
         if (CrossSceneData.Instance.ShowTutorial)
         {
             // tutorial setup
