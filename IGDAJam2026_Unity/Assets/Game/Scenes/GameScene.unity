@@ -1434,7 +1434,6 @@ MonoBehaviour:
   blocker: {fileID: 461688047}
   totalDays: 5
   initialCredits: 125
-  showTutorial: 0
   tutorialCredits: 99999
   customerFocusPoint: {fileID: 1968164160}
   ingredientFocusPoint: {fileID: 1479621617}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6951302965631061423}
   - component: {fileID: 3009200694390149240}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: ColourIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 6662739224867080012}
   - component: {fileID: 6274963302611823171}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: SouringIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -448,15 +448,23 @@ MonoBehaviour:
   titleText: {fileID: 1079367115631617043}
   titleSpacer: {fileID: 4692194048079940062}
   volumeGroup: {fileID: 2599653933497813555}
+  volumeIcon: {fileID: 188762001959667869}
+  volumeText: {fileID: 2309811526687971762}
   colourGroup: {fileID: 4319755272259444493}
+  colourIcon: {fileID: 6951302965631061423}
   colourText: {fileID: 2929669144999820906}
   sweeteningGroup: {fileID: 2422386358646562936}
+  sweeteningIcon: {fileID: 3554349835376266896}
   sweeteningText: {fileID: 2551116809306090555}
   souringButton: {fileID: 3596260576193171330}
+  souringIcon: {fileID: 6662739224867080012}
   souringText: {fileID: 4950356345201414554}
   priceGroup: {fileID: 5004841758924903981}
   priceText: {fileID: 6550783200909199399}
   priceSpacer: {fileID: 1716996037677557165}
+  jamColours: {fileID: 11400000, guid: 7201943c159228e48a9493a0e24046cf, type: 2}
+  normalColor: {r: 0.12941177, g: 0.16470589, b: 0.20392159, a: 1}
+  missingColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
 --- !u!114 &327072700119152691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1674,7 +1682,7 @@ GameObject:
   - component: {fileID: 3554349835376266896}
   - component: {fileID: 7997985699665941728}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: SweeteningIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1909,7 +1917,7 @@ GameObject:
   - component: {fileID: 188762001959667869}
   - component: {fileID: 3512753153372520638}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: VolumeIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2007,7 +2015,7 @@ GameObject:
   - component: {fileID: 2675425959961882059}
   - component: {fileID: 816759102620397474}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: PriceIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

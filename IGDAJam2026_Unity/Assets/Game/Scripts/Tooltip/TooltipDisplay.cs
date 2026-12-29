@@ -1,7 +1,6 @@
-using DG.Tweening;
-using MoonlightTools.GeneralTools;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TooltipDisplay : MonoBehaviour
 {
@@ -16,23 +15,33 @@ public class TooltipDisplay : MonoBehaviour
     
     [Space]
     [SerializeField] private GameObject volumeGroup;
+    [SerializeField] private Image volumeIcon;
+    [SerializeField] private TMP_Text volumeText;
     
     [Space]
     [SerializeField] private GameObject colourGroup;
+    [SerializeField] private Image colourIcon;
     [SerializeField] private TMP_Text colourText;
-
     [Space]
+    
     [SerializeField] private GameObject sweeteningGroup;
+    [SerializeField] private Image sweeteningIcon;
     [SerializeField] private TMP_Text sweeteningText;
     
     [Space]
     [SerializeField] private GameObject souringButton;
+    [SerializeField] private Image souringIcon;
     [SerializeField] private TMP_Text souringText;
 
     [Space]
     [SerializeField] private GameObject priceGroup;
     [SerializeField] private TMP_Text priceText;
     [SerializeField] private GameObject priceSpacer;
+
+    [Header("Settings")] 
+    [SerializeField] private JamColours jamColours;
+    [SerializeField] private Color normalColor;
+    [SerializeField] private Color missingColor;
 
     private int _xFlip = 1;
     private int _yFlip = 1;
@@ -129,6 +138,32 @@ public class TooltipDisplay : MonoBehaviour
         canvasGroup.alpha = Mathf.Clamp01(canvasGroup.alpha + (1f / 0.3f) * (_isShowing ? 1f : -1f) * Time.deltaTime);
     }
 
+    private Color GetColour(IngredientColour ingredientColour)
+    {
+        return ingredientColour switch
+        {
+            IngredientColour.None => missingColor,
+            IngredientColour.Red => jamColours.Red,
+            IngredientColour.Blue => jamColours.Blue,
+            IngredientColour.Yellow => jamColours.Yellow,
+            IngredientColour.Other => jamColours.Mixed,
+            _ => jamColours.Mixed
+        };
+    }
+
+    private string GetColourName(IngredientColour ingredientColour)
+    {
+        return ingredientColour switch
+        {
+            IngredientColour.None => "None",
+            IngredientColour.Red => "Red",
+            IngredientColour.Blue => "Blue",
+            IngredientColour.Yellow => "Yellow",
+            IngredientColour.Other => "Mixed",
+            _ => "Mixed"
+        };
+    }
+
     private void PopulateTooltip(DraggableIngredient ingredient)
     {
         IngredientData data = ingredient.Data;
@@ -138,21 +173,28 @@ public class TooltipDisplay : MonoBehaviour
         titleSpacer.gameObject.SetActive(true);
         
         volumeGroup.gameObject.SetActive(data.Type == IngredientType.Fruit);
+        volumeIcon.color = normalColor;
+        volumeText.color = normalColor;
+        volumeText.text = "Has Volume";
+        volumeText.fontStyle = FontStyles.Normal;
         
         colourGroup.gameObject.SetActive(data.Colour != IngredientColour.Other && data.Colour != IngredientColour.None);
-        colourText.text = data.Colour switch
-        {
-            IngredientColour.Red => "Red",
-            IngredientColour.Blue => "Blue",
-            IngredientColour.Yellow => "Yellow",
-            _ => "None"
-        };
+        colourIcon.color = GetColour(data.Colour);
+        colourText.color = GetColour(data.Colour);
+        colourText.text = GetColourName(data.Colour);
+        colourText.fontStyle = FontStyles.Normal;
         
         sweeteningGroup.gameObject.SetActive(data.Type == IngredientType.Sweetener);
+        sweeteningIcon.color = normalColor;
+        sweeteningText.color = normalColor;
         sweeteningText.text = "Is sweetening";
+        sweeteningText.fontStyle = FontStyles.Normal;
         
         souringButton.gameObject.SetActive(data.Type == IngredientType.SouringAgent);
+        souringIcon.color = normalColor;
+        souringText.color = normalColor;
         souringText.text = "Is souring";
+        sweeteningText.fontStyle = FontStyles.Normal;
         
         priceGroup.gameObject.SetActive(true);
         priceText.text = data.Price.ToString();
@@ -164,25 +206,31 @@ public class TooltipDisplay : MonoBehaviour
     {
         titleText.gameObject.SetActive(true);
         titleText.text = jamMachine.IsEmpty ? "Empty" : "Jam in progress";
-        titleSpacer.gameObject.SetActive(!jamMachine.IsEmpty);
+        titleSpacer.gameObject.SetActive(true);
         
-        volumeGroup.gameObject.SetActive(jamMachine.CurrentHasVolume);
+        volumeGroup.gameObject.SetActive(true);
+        volumeIcon.color = jamMachine.CurrentHasVolume ? normalColor : missingColor;
+        volumeText.color = jamMachine.CurrentHasVolume ? normalColor : missingColor;
+        volumeText.text = jamMachine.CurrentHasVolume ? "Has Volume" : "No Volume";
+        volumeText.fontStyle = jamMachine.CurrentHasVolume ? FontStyles.Normal : FontStyles.Strikethrough;
         
-        colourGroup.gameObject.SetActive(jamMachine.CurrentIngredientColour != IngredientColour.None);
-        colourText.text = jamMachine.CurrentIngredientColour switch
-        {
-            IngredientColour.Red => "Red",
-            IngredientColour.Blue => "Blue",
-            IngredientColour.Yellow => "Yellow",
-            IngredientColour.Other => "Mixed",
-            _ => "None"
-        };
+        colourGroup.gameObject.SetActive(true);
+        colourIcon.color = GetColour(jamMachine.CurrentIngredientColour);
+        colourText.color = GetColour(jamMachine.CurrentIngredientColour);
+        colourText.text = GetColourName(jamMachine.CurrentIngredientColour);
+        colourText.fontStyle = jamMachine.CurrentIngredientColour != IngredientColour.None ? FontStyles.Normal : FontStyles.Strikethrough;
         
-        sweeteningGroup.gameObject.SetActive(jamMachine.CurrentHasSweetening);
-        sweeteningText.text = "Has sweetening";
+        sweeteningGroup.gameObject.SetActive(true);
+        sweeteningIcon.color = jamMachine.CurrentHasSweetening ? normalColor : missingColor;
+        sweeteningText.color = jamMachine.CurrentHasSweetening ? normalColor : missingColor;
+        sweeteningText.text = jamMachine.CurrentHasSweetening ? "Has sweetening" : "No sweetening";
+        sweeteningText.fontStyle = jamMachine.CurrentHasSweetening ? FontStyles.Normal : FontStyles.Strikethrough;
         
-        souringButton.gameObject.SetActive(jamMachine.CurrentHasSouring);
-        souringText.text = "Has souring";
+        souringButton.gameObject.SetActive(true);
+        souringIcon.color = jamMachine.CurrentHasSouring ? normalColor : missingColor;
+        souringText.color = jamMachine.CurrentHasSouring ? normalColor : missingColor;
+        souringText.text = jamMachine.CurrentHasSouring ? "Has souring" : "No souring";
+        souringText.fontStyle = jamMachine.CurrentHasSouring ? FontStyles.Normal : FontStyles.Strikethrough;
         
         priceGroup.gameObject.SetActive(false);
         priceText.text = "0";
