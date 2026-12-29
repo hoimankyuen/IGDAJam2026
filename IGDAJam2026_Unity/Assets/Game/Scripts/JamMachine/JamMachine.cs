@@ -234,7 +234,7 @@ public class JamMachine : DraggableObject
         {
             if (ingredient.Colour != IngredientColour.None)
             {
-                CurrentIngredientColour = CurrentIngredientColour == IngredientColour.None ? ingredient.Colour : IngredientColour.Other;
+                CurrentIngredientColour = CurrentIngredientColour == IngredientColour.None || CurrentIngredientColour == ingredient.Colour ? ingredient.Colour : IngredientColour.Other;
             }
 
             if (ingredient.Type == IngredientType.Fruit)
@@ -408,7 +408,7 @@ public class JamMachine : DraggableObject
         {
             currentTemperature -= coolRate * Time.deltaTime;
         }
-        else if(heaterButton.IsOn)
+        else if (heaterButton.IsOn)
         {
             currentTemperature += heatRate * Time.deltaTime;
         }
@@ -416,7 +416,7 @@ public class JamMachine : DraggableObject
         {
             currentTemperature -= freezeRate * Time.deltaTime;
         }
-
+        
         if (lastTemperature > coolPercentage && currentTemperature <= coolPercentage)
         {
             AudioManager.Instance.PlaySoundEffect("sfx_freeze_blast");

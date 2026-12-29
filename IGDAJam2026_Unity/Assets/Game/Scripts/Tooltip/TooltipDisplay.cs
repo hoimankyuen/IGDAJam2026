@@ -194,7 +194,7 @@ public class TooltipDisplay : MonoBehaviour
         souringIcon.color = normalColor;
         souringText.color = normalColor;
         souringText.text = "Is souring";
-        sweeteningText.fontStyle = FontStyles.Normal;
+        souringText.fontStyle = FontStyles.Normal;
         
         priceGroup.gameObject.SetActive(true);
         priceText.text = data.Price.ToString();

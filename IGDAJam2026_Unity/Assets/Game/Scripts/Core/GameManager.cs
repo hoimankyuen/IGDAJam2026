@@ -137,8 +137,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         yield return ShowTutorialText(
             "Welcome to your employee training at Jam-A-Licious!");
         yield return ShowTutorialText(
-            "Being a Jam-A-Licious product distribution associate,\nyour task is to serve our valuable customers with our jam.",
-            "Listen careful for the following simple steps,\nand you will be producing our signature jam blend in no time!");
+            "Being a Jam-A-Licious product distribution associate,\nyour task is to serve our valuable customers with our jam.");
         uiEffectFader.FadeTo(0f, 0.5f);
         yield return new WaitForSeconds(0.5f);
         
@@ -167,7 +166,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, ingredientFocusPoint.position, 1536f);
         yield return ShowTutorialText(
             "These are the <accent>ingredients</accent> for making the jam.",
-            "Our signature jam blend requires all of the followings qualities:\n<accent>Volume</accent>    <accent>Colour</accent>    <accent>Sweetening Agent</accent>    <accent>Souring Agent</accent>\nRepresented by the following icons:",
+            "Our signature jam blend requires <accent>all</accent> of the followings qualities:",
             true);
         yield return ShowTutorialText("Some ingredients has more than one qualities\nso make sure not to use more than necessary.");
         yield return uiFocusingCircle.FocusOffCoroutine();
@@ -182,7 +181,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, jamMachineFocusPoint.position, 786f);
         yield return ShowTutorialText(
             "This is our patented Jam-A-Licious all in one jam maker.\nIt is all you need for make our signature jam blend.",
-            "Listen carefully for the following simple steps, and you will start making jam in no time!");
+            "Just follow these simple steps, and you will start making jam in no time!");
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, blenderFocusPoint.position, 256f);
         yield return ShowTutorialText(
@@ -191,23 +190,23 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, blenderModuleFocusPoint.position, 256f);
         yield return ShowTutorialText(
-                "Once all ingredients are acquired, <accent>turn on the blender</accent> to start blending.\nWait and turn it off until the progress indicator is at <accent>green</accent>.");
+                "Once all ingredients are acquired, <accent>turn on the blender</accent> to start blending.\nWait and turn it off until the progress indicator is at <accent4>green</accent>.");
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, simmerModuleFocusPoint.position, 482f);
         yield return ShowTutorialText(
-            "After that, <accent>simmer the jam</accent> by heating the mixture on high heat, indicated by <accent2>orange</accent> on the thermostat.",
-            "The jam is done when the progress indicator is again at <accent>green</accent>,\nremember not to overcook the jam though or they will taste burnt.");
+            "After that, <accent>simmer the jam</accent> by heating the mixture on high heat, indicated by <accent5>orange</accent> on the thermostat.",
+            "The jam is done when the progress indicator is again at <accent4>green</accent>,\n<accent>remember not to overcook</accent> the jam though or they will taste burnt.");
         yield return ShowTutorialText(
-            "<accent>Jam need to be cooled</accent> before dispensing to customer.\nThis is indicated by <accent3>blue</accent> on the thermostat.");
+            "Jam need to be <accent>cooled</accent> before dispensing to customer.\nThis is indicated by <accent3>blue</accent> on the thermostat.");
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, handFocusPoint.position);
         yield return ShowTutorialText(
-            "Once everything is done, <accent>drag the jam maker</accent> directly above the customer's <accent>hands</accent>...");
+            "Once everything is done,\n<accent>drag the jam maker</accent> directly above the customer's <accent>hands</accent>...");
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, leverFocusPoint.position, 512f);
         yield return ShowTutorialText(
             "... and pull the <accent>lever</accent>!",
-            "This will empty all jams in the machine, and the machine can be used again.");
+            "This will <accent>empty all jams</accent> in the machine, and the machine can be used again.");
         yield return uiFocusingCircle.FocusOffCoroutine();
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, binFocusPoint.position);
         yield return ShowTutorialText(
@@ -220,7 +219,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // show credit intro
         yield return uiFocusingCircle.FocusOnCoroutine(Camera.main, new Vector3(-7.49f, 3.56f, 0f));
         yield return ShowTutorialText(
-            "Remember using ingredients cost <accent>credits</accent>,\nwe will regretfully terminate your employment if your have <accent>no credits</accent> left.",
+            "Remember using ingredients cost <accent>credits</accent>,\nwe will regretfully  <accent>terminate your employment</accent> if your have <accent>no credits</accent> left.",
             "Luckily our customer would not know if the jam is off.\nJust stick to the <accent>four qualities</accent> and everyone we be satisfied.\nHere's a reminder:"
             , true);
         yield return uiFocusingCircle.FocusOffCoroutine();
@@ -280,16 +279,20 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     private IEnumerator ShowTutorialText(string line1Text, string line2Text = "", bool showIcons = false)
     {
         line1Text = line1Text
-            .Replace("<accent>", "<color=#6AAD5A>")
+            .Replace("<accent>", "<color=#A08EAF>")
             .Replace("<accent1>", "<color=#AD5D5A>")
             .Replace("<accent2>", "<color=#ADA25A>")
             .Replace("<accent3>", "<color=#457DA9>")
+            .Replace("<accent4>", "<color=#6AAD5A>")
+            .Replace("<accent5>", "<color=#AA784F>")
             .Replace("</accent>", "</color>");
         line2Text = line2Text
-            .Replace("<accent>", "<color=#6AAD5A>")
+            .Replace("<accent>", "<color=#A08EAF>")
             .Replace("<accent1>", "<color=#AD5D5A>")
             .Replace("<accent2>", "<color=#ADA25A>")
             .Replace("<accent3>", "<color=#457DA9>")
+            .Replace("<accent4>", "<color=#6AAD5A>")
+            .Replace("<accent5>", "<color=#AA784F>")
             .Replace("</accent>", "</color>");
         tutorialTextScreen.SetText(line1Text, line2Text, showIcons);
         tutorialTextScreen.Show(true);
