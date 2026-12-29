@@ -27,3 +27,4 @@ MonoBehaviour:
   RequireSweetener: 1
   RequireFruit: 1
   AssociatedCustomer: {fileID: 3978167909002975575, guid: b18e7c0115492814094d7fe36a281276, type: 3}
+  AssociatedCustomerAudioName: mafia

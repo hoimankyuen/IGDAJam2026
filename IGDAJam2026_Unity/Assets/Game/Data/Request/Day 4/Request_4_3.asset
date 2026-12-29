@@ -26,3 +26,4 @@ MonoBehaviour:
   RequireSweetener: 1
   RequireFruit: 1
   AssociatedCustomer: {fileID: 3978167909002975575, guid: 35a70883450bf884ba4f7f3fd74011f1, type: 3}
+  AssociatedCustomerAudioName: mysterious_girl

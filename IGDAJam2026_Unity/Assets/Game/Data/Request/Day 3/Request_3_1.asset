@@ -26,3 +26,4 @@ MonoBehaviour:
   RequireSweetener: 1
   RequireFruit: 1
   AssociatedCustomer: {fileID: 3978167909002975575, guid: ae11606207ce2654c93ff52584b29a3e, type: 3}
+  AssociatedCustomerAudioName: male

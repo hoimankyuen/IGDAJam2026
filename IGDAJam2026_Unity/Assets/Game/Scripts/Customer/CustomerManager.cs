@@ -221,7 +221,7 @@ public class CustomerManager : MonoBehaviour
 
         bool served = false;
         
-        var request = _customers.First().requestData;
+        var request = _customers.First().RequestData;
         List<string> response = new List<string>();
        
         if (jams.Count(x => x.IsOverBlended) > requiredCorrectJams)
@@ -249,7 +249,7 @@ public class CustomerManager : MonoBehaviour
             popup.SetupAndPlay(popupPrefab.transform.position, creditRewardedForHotJam, 1);
             
             int clipNumber = UnityEngine.Random.Range(1, 3);
-            AudioManager.Instance.PlaySoundEffect("vox_burn_female_0" + clipNumber);
+            AudioManager.Instance.PlaySoundEffect($"vox_burn_{_customers.First().RequestData.AssociatedCustomerAudioName}_0{clipNumber}");
         }
         else if (jams.Count(x => x.Colour == request.IngredientColour) > requiredCorrectJams)
         {
@@ -259,6 +259,8 @@ public class CustomerManager : MonoBehaviour
             CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
             popup.SetupAndPlay(popupPrefab.transform.position, creditRewardedForPerfectJam, 1);
             
+            int clipNumber = UnityEngine.Random.Range(1, 3);
+            AudioManager.Instance.PlaySoundEffect($"vox_{_customers.First().RequestData.AssociatedCustomerAudioName}_0{clipNumber}");
             AudioManager.Instance.PlaySoundEffect("sfx_pay_good");
             
             served = true;

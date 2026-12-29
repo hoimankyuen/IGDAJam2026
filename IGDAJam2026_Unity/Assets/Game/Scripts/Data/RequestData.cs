@@ -17,6 +17,7 @@ public class RequestData : ScriptableObject
     public bool RequireSouringAgent = true;
     public bool RequireSweetener = true;
     public bool RequireFruit = true;
-    [Space]
+    [Space] 
     public GameObject AssociatedCustomer;
+    public string AssociatedCustomerAudioName;
 }

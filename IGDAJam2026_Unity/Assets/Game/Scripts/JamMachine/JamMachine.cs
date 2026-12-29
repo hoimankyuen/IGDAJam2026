@@ -355,6 +355,8 @@ public class JamMachine : DraggableObject
         if (!isSimmering)
             return;
 
+        float previousSimmeringProgress = simmeringProgress;
+        
         if (currentTemperature >= hotPercentage)
         {
             simmeringProgress += 1f / simmeringFullDuration * Time.deltaTime;
@@ -372,6 +374,11 @@ public class JamMachine : DraggableObject
                 steamEffect.Stop();
                 simmeringSoundPlayer.Stop();
             }
+        }
+
+        if (previousSimmeringProgress < simmeringDonePercentage && simmeringProgress >= simmeringDonePercentage)
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_simmer_done ");
         }
         
         if(simmeringProgress >= simmeringOverPercentage && isSimmering && !isBurnt)
@@ -395,6 +402,8 @@ public class JamMachine : DraggableObject
 
     private void TemperatureUpdate()
     {
+        float lastTemperature = currentTemperature;
+        
         if(heaterButton.IsOn == freezerButton.IsOn)
         {
             currentTemperature -= coolRate * Time.deltaTime;
@@ -406,6 +415,11 @@ public class JamMachine : DraggableObject
         else if(freezerButton.IsOn)
         {
             currentTemperature -= freezeRate * Time.deltaTime;
+        }
+
+        if (lastTemperature > coolPercentage && currentTemperature <= coolPercentage)
+        {
+            AudioManager.Instance.PlaySoundEffect("sfx_freeze_blast");
         }
 
         currentTemperature = Mathf.Clamp01(currentTemperature);

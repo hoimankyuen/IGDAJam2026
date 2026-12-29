@@ -16,9 +16,9 @@ public class Customer : MonoBehaviour
     [SerializeField] private float queuePositionXOffset;
     [SerializeField] private float queuePositionScaleOffset;
 
+    public RequestData RequestData { get; private set; }
+    
     private CustomerManager _manager;
-
-    public RequestData requestData;
     
     private Vector3 _startingPosition;
     private Vector3 _startingScale;
@@ -76,7 +76,7 @@ public class Customer : MonoBehaviour
         _startingPosition = position;
         _startingScale = scale;
 
-        this.requestData = requestData;
+        this.RequestData = requestData;
         
         if (randomise)
         {
@@ -113,7 +113,7 @@ public class Customer : MonoBehaviour
             if (_queuePosition == 0)
             {
                 _manager.ShowHand();
-                _manager.ShowSpeech(requestData.Dialogue);
+                _manager.ShowSpeech(RequestData.Dialogue);
             }
         });
     }
