@@ -14,7 +14,7 @@ public class SpeechManager : MonoBehaviour
     private List<Transform> speechBubbles = new List<Transform>();
     private Sequence _sequence;
 
-    public void ShowSpeech(List<string> speech)
+    public void ShowSpeech(List<string> speech, string customerAudioName)
     {
         for (int i = 0; i < speech.Count; i++)
         {
@@ -27,17 +27,10 @@ public class SpeechManager : MonoBehaviour
             speechBubbles[i].GetComponentInChildren<TextMeshProUGUI>().text = speech[i];
         }
 
-        AnimateSpeech(speech);
-        //StartCoroutine(DelayedAnimateSpeech(speech));
-    }
-
-    private IEnumerator DelayedAnimateSpeech(List<string> speech)
-    {
-        yield return null;
-        AnimateSpeech(speech);
+        AnimateSpeech(speech, customerAudioName);
     }
     
-    private void AnimateSpeech(List<string> speech)
+    private void AnimateSpeech(List<string> speech, string customerAudioName)
     {
         if (_sequence != null) _sequence.Kill();
         _sequence = DOTween.Sequence();
@@ -60,7 +53,13 @@ public class SpeechManager : MonoBehaviour
             show.Insert(0, bubble.DOScale(1.1f, 0.2f)
                 .SetEase(Ease.InOutSine).SetLoops(2, LoopType.Yoyo));
 
-            show.InsertCallback(0, () => AudioManager.Instance.PlaySoundEffect("sfx_speech_bubble_pop"));
+            show.InsertCallback(0, () =>
+            {
+                int clipNumber = UnityEngine.Random.Range(1, 3);
+                AudioManager.Instance.PlaySoundEffect($"vox_{customerAudioName}_0{clipNumber}");
+                
+                AudioManager.Instance.PlaySoundEffect("sfx_speech_bubble_pop");
+            });
 
             foreach (Transform b in usedBubbles)
             {

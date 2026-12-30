@@ -160,9 +160,7 @@ public class CustomerManager : MonoBehaviour
         
         Customer firstCustomer = _customers.Dequeue();
         firstCustomer.ExitQueue();
-
-        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
-
+        
         foreach (Customer customer in _customers)
         {
             customer.MoveForward();
@@ -171,8 +169,6 @@ public class CustomerManager : MonoBehaviour
 
     private void ExitAllCustomer()
     {
-        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
-
         foreach (Customer customer in _customers)
         {
             customer.ExitQueue();
@@ -259,8 +255,6 @@ public class CustomerManager : MonoBehaviour
             CreditPopup popup = Instantiate(popupPrefab, popupPrefab.transform.parent).GetComponent<CreditPopup>();
             popup.SetupAndPlay(popupPrefab.transform.position, creditRewardedForPerfectJam, 1);
             
-            int clipNumber = UnityEngine.Random.Range(1, 3);
-            AudioManager.Instance.PlaySoundEffect($"vox_{_customers.First().RequestData.AssociatedCustomerAudioName}_0{clipNumber}");
             AudioManager.Instance.PlaySoundEffect("sfx_pay_good");
             
             served = true;
@@ -270,7 +264,7 @@ public class CustomerManager : MonoBehaviour
             response.Add(request.WrongOrderResponse);
         } 
 
-        speechManager.ShowSpeech(response);
+        speechManager.ShowSpeech(response, request.AssociatedCustomerAudioName);
 
         yield return new WaitForSeconds(customerLeaveDelay);
         
@@ -294,9 +288,9 @@ public class CustomerManager : MonoBehaviour
 
     // ======== Speech ========
     
-    public void ShowSpeech(List<string> speech)
+    public void ShowSpeech(List<string> speech, string customerAudioName)
     {
-        speechManager.ShowSpeech(speech);
+        speechManager.ShowSpeech(speech, customerAudioName);
     }
 
     public void HideSpeech()

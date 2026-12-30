@@ -77,7 +77,7 @@ public class TV : MonoBehaviour
     private void OnTimeElapsedChanged()
     {
         int timeElapsed = Mathf.CeilToInt(gameManager.TimeElapsed);
-        timeText.text = gameManager.InTutorial || gameManager.InEnding ? "--:--" : $"{(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
+        timeText.text = $"{(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
     }
 
     private void OnCustomerServedChanged()

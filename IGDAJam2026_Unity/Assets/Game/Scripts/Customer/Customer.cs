@@ -1,5 +1,6 @@
 using System.Collections;
 using DG.Tweening;
+using MoonlightTools.AudioSystem;
 using UnityEngine;
 
 public class Customer : MonoBehaviour
@@ -117,7 +118,7 @@ public class Customer : MonoBehaviour
                 {
                     _manager.ShowHand();
                 }
-                _manager.ShowSpeech(RequestData.Dialogue);
+                _manager.ShowSpeech(RequestData.Dialogue, RequestData.AssociatedCustomerAudioName);
                 
                 if (RequestData.IsDialogueOnly)
                 {
@@ -125,6 +126,8 @@ public class Customer : MonoBehaviour
                 }
             }
         });
+        
+        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
     }
 
     private IEnumerator WaitForDialogueOnly()
@@ -149,6 +152,8 @@ public class Customer : MonoBehaviour
         {
             Destroy(gameObject);
         });
+
+        AudioManager.Instance.PlaySoundEffect("sfx_customer_step");
 
     }
 }

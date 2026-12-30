@@ -80,9 +80,6 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     {
         if (CrossSceneData.Instance.ShowTutorial)
         {
-            // tutorial setup
-            creditManager.ResetWithCredits(tutorialCredits, true);
-        
             // progress tutorial
             yield return TutorialProgress();
         }
@@ -111,6 +108,9 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     private IEnumerator TutorialProgress()
     {
         InTutorial = true;
+        
+        // resetting credits
+        creditManager.ResetWithCredits(tutorialCredits, true);
         
         // resetting day time
         Day = 0;

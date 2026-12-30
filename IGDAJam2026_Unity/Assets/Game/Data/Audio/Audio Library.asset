@@ -157,6 +157,15 @@ MonoBehaviour:
   - name: vox_mafia_03
     clip: {fileID: 8300000, guid: def92c10130535f4e81eae9381fc27f7, type: 3}
     volumeScale: 1
+  - name: vox_male_01
+    clip: {fileID: 8300000, guid: 3505942f05875214c910ec090444ea24, type: 3}
+    volumeScale: 1
+  - name: vox_male_02
+    clip: {fileID: 8300000, guid: 231a335f416dc384ebf5dc3ad36114c0, type: 3}
+    volumeScale: 1
+  - name: vox_male_03
+    clip: {fileID: 8300000, guid: def92c10130535f4e81eae9381fc27f7, type: 3}
+    volumeScale: 1
   - name: vox_old_man_01
     clip: {fileID: 8300000, guid: 0b10082a0dc7e0b4f9632fa386138a55, type: 3}
     volumeScale: 1
