@@ -5455,6 +5455,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: buttonsInGroup.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: 'buttonsInGroup.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5836806909165666752}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: 'buttonsInGroup.Array.data[1]'
+      value: 
+      objectReference: {fileID: 7182432086156382104}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5764,6 +5776,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: buttonsInGroup.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: 'buttonsInGroup.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5836806909165666752}
+    - target: {fileID: 6281387748610422940, guid: beb6b2ec6d75b344290a22bad5a1b017, type: 3}
+      propertyPath: 'buttonsInGroup.Array.data[1]'
+      value: 
+      objectReference: {fileID: 7182432086156382104}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,5 +1,6 @@
 using MoonlightTools.AudioSystem;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class JamMachineButton : WorldPressableObject
@@ -19,6 +20,9 @@ public class JamMachineButton : WorldPressableObject
     
     [Space]
     [SerializeField] private bool defaultIsCovered;
+
+    [Space] 
+    [SerializeField] private List<JamMachineButton> buttonsInGroup;
     
     public JamMachine JamMachine { get; private set; }
     
@@ -89,6 +93,17 @@ public class JamMachineButton : WorldPressableObject
         IsOnChanged?.Invoke();
         
         RefreshAppearance();
+
+        if (IsOn)
+        {
+            foreach (JamMachineButton button in buttonsInGroup)
+            {
+                if (button != this)
+                {
+                    button.SetIsOn(false);
+                }
+            }
+        }
     }
     
     public void SetCovered(bool covered)

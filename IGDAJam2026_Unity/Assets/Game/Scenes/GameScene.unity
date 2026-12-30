@@ -1454,7 +1454,7 @@ MonoBehaviour:
   uiFocusingCircle: {fileID: 1933733132}
   blocker: {fileID: 461688047}
   totalDays: 5
-  initialCredits: 125
+  initialCredits: 150
   tutorialCredits: 99999
   customerFocusPoint: {fileID: 1968164160}
   ingredientFocusPoint: {fileID: 1479621617}
