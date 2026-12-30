@@ -68,20 +68,6 @@ public class CustomerManager : MonoBehaviour
     private void Update()
     {
         FillCustomerToCapacity();
-        
-        // test
-        /*
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            ExitFirstCustomer();
-        }
-
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
-        {
-            indexForTesting++;
-            SetupRequestData(indexForTesting);
-        }
-        */
     }
     
     // ======== Resetting ========
@@ -95,7 +81,7 @@ public class CustomerManager : MonoBehaviour
     public void ResetCustomersAsDay(int day)
     {
         _requestDatas.Clear();
-        ExitAllCustomer();
+        ExitAllCustomers();
         SetupRequestData(day);
 
         CustomersServed = 0;
@@ -158,7 +144,7 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    private void ExitAllCustomer()
+    public void ExitAllCustomers()
     {
         foreach (Customer customer in _customers)
         {

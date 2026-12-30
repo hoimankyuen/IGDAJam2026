@@ -103,6 +103,9 @@ MonoBehaviour:
   - name: sfx_simmer_done
     clip: {fileID: 8300000, guid: 3cf5ee7c2fa07544dbc97d805a3946f4, type: 3}
     volumeScale: 1
+  - name: sfx_shutter_fall
+    clip: {fileID: 8300000, guid: 0308eebf9d97b1f42ab45e823666a10f, type: 3}
+    volumeScale: 1
   - name: sfx_lever_pull
     clip: {fileID: 8300000, guid: ffb74e32ec3e5784385852f9085affdd, type: 3}
     volumeScale: 1

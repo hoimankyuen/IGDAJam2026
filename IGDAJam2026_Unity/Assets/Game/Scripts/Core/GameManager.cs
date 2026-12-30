@@ -8,6 +8,7 @@ using MoonlightTools.SaveDataSystem;
 using MoonlightTools.UIToolkit;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviourSingleton<GameManager>
 {
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CreditManager creditManager;
     [SerializeField] private NewsFeed newsFeed;
+    [SerializeField] private Shutter shutter;
 
     [Header("References (UIs)")] 
     [SerializeField] private UIEffectFader uiEffectFader;
@@ -27,6 +29,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private MenuScreen gameOverScreen;
     [SerializeField] private MenuScreenTutorialText tutorialTextScreen;
     [SerializeField] private UIFocusingCircle uiFocusingCircle;
+    [SerializeField] private Image alarmOverlay;
     [SerializeField] private GameObject blocker;
 
     [Header("Settings (General)")]
@@ -110,6 +113,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
             // game over
             if (creditManager.NoEnoughCredits)
             {
+                yield return GameOverProgress();
                 gameOverScreen.Show(true);
                 ClearSaveData();
                 yield break;
@@ -418,6 +422,32 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         SaveDataManager.Instance.Save(SaveDataCategory.Shared);
     }
 
+    private IEnumerator GameOverProgress()
+    {
+        AudioManager.Instance.PlaySoundEffect("sfx_day_end_bell");
+
+        Coroutine alarmCoroutine = StartCoroutine(AlarmSequence());
+        customerManager.ExitAllCustomers();
+        yield return new WaitForSeconds(0.5f);
+        
+        AudioManager.Instance.PlaySoundEffect("sfx_shutter_fall");
+        shutter.Close();
+        yield return new WaitForSeconds(1.5f);
+        StopCoroutine(alarmCoroutine);
+        alarmOverlay.enabled = false;
+    }
+
+    private IEnumerator AlarmSequence()
+    {
+        while (true)
+        {
+            alarmOverlay.enabled = true;
+            yield return new WaitForSeconds(0.3f);
+            alarmOverlay.enabled = false;
+            yield return new WaitForSeconds(0.3f);
+        }
+    }
+    
     // ======== Meta Progress (Endings) ========
 
     private IEnumerator EndingProgress()
