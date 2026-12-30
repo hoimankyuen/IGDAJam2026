@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using MoonlightTools.AudioSystem;
 using MoonlightTools.GeneralTools;
+using MoonlightTools.SaveDataSystem;
 using MoonlightTools.UIToolkit;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -85,15 +86,32 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         }
         
         // initial setup
-        creditManager.ResetWithCredits(initialCredits);
+        int dayFrom = 1;
+        if (CrossSceneData.Instance.FromContinue)
+        {
+            dayFrom = SaveDataManager.Instance.GetInt(SaveDataCategory.Shared, "Day");
+            int totalCustomerServed = SaveDataManager.Instance.GetInt(SaveDataCategory.Shared, "TotalCustomerServed");
+            int totalSickCustomers = SaveDataManager.Instance.GetInt(SaveDataCategory.Shared, "TotalSickCustomers");
+            int credits = SaveDataManager.Instance.GetInt(SaveDataCategory.Shared, "Credits");
+            customerManager.ResetTotalCustomersTo(totalCustomerServed, totalSickCustomers);
+            creditManager.ResetWithCredits(credits);
+        }
+        else
+        {
+            customerManager.ResetTotalCustomersTo(0, 0);
+            creditManager.ResetWithCredits(initialCredits);
+        }
         
         // progress each day
-        for (int i = 1; i < totalDays + 1; i++)
+        for (int day = dayFrom; day < totalDays + 1; day++)
         {
-            yield return DayProgress(i);
+            yield return DayProgress(day);
+            
+            // game over
             if (creditManager.NoEnoughCredits)
             {
                 gameOverScreen.Show(true);
+                ClearSaveData();
                 yield break;
             }
         }
@@ -101,6 +119,7 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // game complete
         yield return EndingProgress();
         gameCompleteScreen.Show(true);
+        ClearSaveData();
     }
     
     // ======== Meta Progress (Tutorial) ========
@@ -280,11 +299,17 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         uiEffectFader.FadeTo(0f, 0.5f);
         yield return new WaitForSeconds(0.5f);
         
-        customerManager.ResetCustomersToStart();
-        
         // prepare for day change
         uiEffectFader.FadeTo(1f, 1f);
         yield return new WaitForSeconds(2f);
+        
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TutorialWatched", 1);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "CanContinue", 1);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Day", 1);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalCustomerServed", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalSickCustomers", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Credits", initialCredits);
+        SaveDataManager.Instance.Save(SaveDataCategory.Shared);
         
         InTutorial = false;
     }
@@ -384,6 +409,13 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
             uiEffectFader.FadeTo(1f, 1f);
             yield return new WaitForSeconds(2f);
         }
+        
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "CanContinue", 1);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Day", day + 1);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalCustomerServed", customerManager.TotalCustomersServed);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalSickCustomers", customerManager.TotalSickCustomers);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Credits", creditManager.Credits);
+        SaveDataManager.Instance.Save(SaveDataCategory.Shared);
     }
 
     // ======== Meta Progress (Endings) ========
@@ -464,6 +496,18 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         IsPaused = false;
         Time.timeScale = IsPaused || IsTutorialPaused ? 0f : 1f;
         IsPausedChanged?.Invoke();
+    }
+    
+    // ======== Saving ========
+
+    private void ClearSaveData()
+    {
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "CanContinue", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Day", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalCustomerServed", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "TotalSickCustomers", 0);
+        SaveDataManager.Instance.SetInt(SaveDataCategory.Shared, "Credits", 0);
+        SaveDataManager.Instance.Save(SaveDataCategory.Shared);
     }
     
     // ======== Quitting ========

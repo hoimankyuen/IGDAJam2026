@@ -86,21 +86,11 @@ public class CustomerManager : MonoBehaviour
     }
     
     // ======== Resetting ========
-
-    public void ResetCustomersToStart()
+    
+    public void ResetTotalCustomersTo(int totalCustomersServed, int totalSickCustomers)
     {
-        _requestDatas.Clear();
-        ExitAllCustomer();
-        SetupRequestData(0);
-        
-        TotalCustomersServed = 0;
-
-        CustomersServed = 0;
-        CustomerServedChanged?.Invoke();
-
-        SickCustomers = 0;
-        
-        _customerEntering = false;
+        TotalCustomersServed = totalCustomersServed;
+        TotalSickCustomers = totalSickCustomers;
     }
     
     public void ResetCustomersAsDay(int day)
@@ -124,7 +114,9 @@ public class CustomerManager : MonoBehaviour
         _requestDatas.Clear();
         _requestDatas.AddRange(requestDataPerDays[day].RequestDatas);
         if (shuffleCustomerRequests)
+        {
             _requestDatas.Shuffle();
+        }
     }
 
     public void StartCustomerEntering()
