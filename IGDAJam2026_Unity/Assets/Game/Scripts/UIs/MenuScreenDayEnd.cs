@@ -5,27 +5,32 @@ using UnityEngine.UI;
 
 public class MenuScreenDayEnd : MenuScreen
 {
-    [Header("Day End References")]
-    [SerializeField] private GameManager gameManager;
+    [Header("Day End References")] [SerializeField]
+    private GameManager gameManager;
+
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CreditManager creditManager;
-    
-    [Header("Day End Components")]
-    [SerializeField] private TMP_Text dayText;
+
+    [Header("Day End Components")] [SerializeField]
+    private TMP_Text dayText;
+
     [SerializeField] private TMP_Text timeText;
     [SerializeField] private TMP_Text customerText;
     [SerializeField] private TMP_Text sickText;
-    
-    [Space]
-    [SerializeField] private TMP_Text savingText;
+
+    [Space] [SerializeField] private TMP_Text savingText;
     [SerializeField] private TMP_Text earningText;
     [SerializeField] private TMP_Text expenseText;
     [SerializeField] private TMP_Text balanceText;
+
+    [Space] [SerializeField] private Button continueButton;
+
+    private void Start()
+    {
+        continueButton.onClick.AddListener(Continue);
+    }
     
-    [Space]
-    [SerializeField] private Button continueButton;
-    
-    protected override void OnShow()
+    protected override void OnBeforeShow()
     {
         dayText.text = $"Day {GameManager.Instance.Day} Completed";
         int timeElapsed = Mathf.CeilToInt(gameManager.TimeElapsed);
@@ -37,8 +42,6 @@ public class MenuScreenDayEnd : MenuScreen
         earningText.text = $"Earnings: {creditManager.Earnings}";
         expenseText.text = $"Expenses: {creditManager.Expenses}";
         balanceText.text = $"Latest balance: {creditManager.Credits}";
-        
-        continueButton.onClick.AddListener(Continue);
     }
 
     private void Continue()

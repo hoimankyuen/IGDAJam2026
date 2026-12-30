@@ -71,13 +71,13 @@ public class TV : MonoBehaviour
 
     private void OnDayChanged()
     {
-        dayText.text = $"Day {(creditManager.InTutorial ? "-" : gameManager.Day)}";
+        dayText.text = $"Day {(gameManager.InTutorial || gameManager.InEnding ? "-" : gameManager.Day)}";
     }
 
     private void OnTimeElapsedChanged()
     {
         int timeElapsed = Mathf.CeilToInt(gameManager.TimeElapsed);
-        timeText.text = $"{(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
+        timeText.text = gameManager.InTutorial || gameManager.InEnding ? "--:--" : $"{(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
     }
 
     private void OnCustomerServedChanged()
@@ -95,13 +95,13 @@ public class TV : MonoBehaviour
             popup.SetupAndPlay(popupPrefab.transform.position, difference, -1);
         }
         
-        creditText.text = $"{(creditManager.InTutorial ? "-----" : creditManager.Credits)}";
+        creditText.text = $"{(gameManager.InTutorial ? "-----" : creditManager.Credits)}";
         _previousCredits = creditManager.Credits;
     }
     
     private void OnCreditChangedSilent()
     {
-        creditText.text = $"{(creditManager.InTutorial ? "-----" : creditManager.Credits)}";
+        creditText.text = $"{(gameManager.InTutorial ? "-----" : creditManager.Credits)}";
         _previousCredits = creditManager.Credits;
     }
 }

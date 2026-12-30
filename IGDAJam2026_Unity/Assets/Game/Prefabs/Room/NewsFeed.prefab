@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4e231905333bc9e4ba9b47f72aa9f13b, type: 2}
   - {fileID: 11400000, guid: 9654f9477f342064b88095d54248aa56, type: 2}
   - {fileID: 11400000, guid: 10f5da8659fbc4a41982671c6d21ec21, type: 2}
+  - {fileID: 11400000, guid: f7284864f2bbff54382e74fb86e1fba7, type: 2}
   textCharacterCount: 28
   textDotCount: 6
   spacesBetweenNews: 8

@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Data/RequestData", fileName = "new RequestData")]
 public class RequestData : ScriptableObject
 {
-    [TextArea, Tooltip("Show accent using <accent></accent>")]
+    [TextArea]
     public List<string> Dialogue;
     public string SatisfiedResponse = "...";
     public string HotResponse = "OWWW! That's hot!";
@@ -13,6 +13,12 @@ public class RequestData : ScriptableObject
     public string OverBlendedResponse = "That's got not texture. How long did you blend it?";
     public string BurntResponse = "You burnt it!";
     public string WrongOrderResponse = "That's not what I ordered! It's the wrong colour.";
+
+    [Space]
+    public bool IsDialogueOnly;
+    public float DialogueOnlyWait;
+    
+    [Space]
     public IngredientColour IngredientColour;
     public bool RequireSouringAgent = true;
     public bool RequireSweetener = true;

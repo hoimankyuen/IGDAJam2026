@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
-  m_Name: Request_0_0
+  m_Name: Request_Tutorial_0
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
+  IsDialogueOnly: 0
   Dialogue:
-  - May I have the Strawberry Jam.
+  - I was told that I can get free jams here today.
+  - May I have the Strawberry Jam?
   SatisfiedResponse: Thank you.
   HotResponse: OWWW! That's hot!
   IncompleteResponse: What is this trash?

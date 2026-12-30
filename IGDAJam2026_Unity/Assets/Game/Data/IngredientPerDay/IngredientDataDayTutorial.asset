@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 076849b9a9195544c88c77baedc040dd, type: 3}
-  m_Name: IngredientDataDay0
+  m_Name: IngredientDataDayTutorial
   m_EditorClassIdentifier: Assembly-CSharp::IngredientDataPerDay
   IngredientDatas:
   - Value: {fileID: 11400000, guid: 31ebcce6b0a6dfb4ca6a844b57d314cc, type: 2}

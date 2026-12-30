@@ -9,10 +9,10 @@ using UnityEngine;
 public class CustomerManager : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private SpeechManager speechManager;
     [SerializeField] private Hand hand;
     
     [Header("Components")]
-    [SerializeField] private SpeechManager speechManager;
     [SerializeField] private GameObject customerPrefab;
     [SerializeField] private GameObject popupPrefab;
     
@@ -153,7 +153,7 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    private void ExitFirstCustomer()
+    public void ExitFirstCustomer()
     {
         if (_customers.Count <= 0)
             return;

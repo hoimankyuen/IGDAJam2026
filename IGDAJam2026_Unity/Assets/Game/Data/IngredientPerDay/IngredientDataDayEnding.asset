@@ -9,8 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65868ab53f53cb947b60561f7d80c340, type: 3}
-  m_Name: RequestDataDay0
-  m_EditorClassIdentifier: Assembly-CSharp::RequestDataPerDay
-  RequestDatas:
-  - {fileID: 11400000, guid: 54ad3592a4ec8084d8fc932b23563ecf, type: 2}
+  m_Script: {fileID: 11500000, guid: 076849b9a9195544c88c77baedc040dd, type: 3}
+  m_Name: IngredientDataDayEnding
+  m_EditorClassIdentifier: Assembly-CSharp::IngredientDataPerDay
+  IngredientDatas: []

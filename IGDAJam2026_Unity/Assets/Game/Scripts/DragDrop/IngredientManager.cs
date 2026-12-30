@@ -83,6 +83,9 @@ public class IngredientManager : MonoBehaviourSingleton<IngredientManager>
     
     private void SpawnIngredient(Transform spawningPoint)
     {
+        if (ingredientDatasPerDay[_currentDay].Count() <= 0)
+            return;
+        
         IngredientData ingredientData = null;
         for (int i = 0; i < 50; i++)
         {

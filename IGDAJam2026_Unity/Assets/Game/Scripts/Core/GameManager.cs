@@ -46,6 +46,10 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
     [SerializeField] private Transform creditFocusPoint;
     [SerializeField] private Transform binFocusPoint;
     
+    public bool InTutorial { get; private set; }
+    
+    public bool InEnding { get; private set; }
+    
     public bool IsTutorialPaused { get; private set; }
 
     public bool IsPauseAllowed { get; private set; }
@@ -89,20 +93,25 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         // progress each day
         for (int i = 1; i < totalDays + 1; i++)
         {
-            yield return DayProgress(i, i >= totalDays);
+            yield return DayProgress(i);
             if (creditManager.NoEnoughCredits)
             {
                 gameOverScreen.Show(true);
                 yield break;
             }
         }
-        
+     
         // game complete
+        yield return EndingProgress();
         gameCompleteScreen.Show(true);
     }
     
+    // ======== Meta Progress (Tutorial) ========
+    
     private IEnumerator TutorialProgress()
     {
+        InTutorial = true;
+        
         // resetting day time
         Day = 0;
         DayChanged?.Invoke();
@@ -271,9 +280,13 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         uiEffectFader.FadeTo(0f, 0.5f);
         yield return new WaitForSeconds(0.5f);
         
-        uiEffectFader.FadeTo(1f, 1f);
-        yield return new WaitForSeconds(1f);
         customerManager.ResetCustomersToStart();
+        
+        // prepare for day change
+        uiEffectFader.FadeTo(1f, 1f);
+        yield return new WaitForSeconds(2f);
+        
+        InTutorial = false;
     }
 
     private IEnumerator ShowTutorialText(string line1Text, string line2Text = "", bool showIcons = false)
@@ -301,8 +314,10 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
         tutorialTextScreen.Show(false);
         yield return new WaitUntil(() => !tutorialTextScreen.Transitioning);
     }
+    
+    // ======== Meta Progress (Normal Day) ========
 
-    private IEnumerator DayProgress(int day, bool lastDay)
+    private IEnumerator DayProgress(int day)
     {
         // resetting day time
         Day = day;
@@ -366,14 +381,60 @@ public class GameManager : MonoBehaviourSingleton<GameManager>
             yield return new WaitForSeconds(0.5f);
 
             // prepare for day change
-            if (!lastDay)
-            {
-                uiEffectFader.FadeTo(1f, 1f);
-                yield return new WaitForSeconds(1f);
-            }
+            uiEffectFader.FadeTo(1f, 1f);
+            yield return new WaitForSeconds(2f);
         }
     }
 
+    // ======== Meta Progress (Endings) ========
+
+    private IEnumerator EndingProgress()
+    {
+        InEnding = true;
+        
+         // resetting day time
+        Day = 6;
+        DayChanged?.Invoke();
+
+        TimeElapsed = 0f;
+        TimeElapsedChanged?.Invoke();
+        
+        // reset systems
+        foreach (JamMachine jamMachine in jamMachines)
+        {
+            jamMachine.ResetMachineForDay();
+            jamMachine.ResetPosition();
+        }
+
+        jamManager.ResetJams();
+        ingredientManager.ResetIngredientsAsDay(6);
+        customerManager.ResetCustomersAsDay(6);
+        newsFeed.ResetNewsFeedAsDay(6);
+
+        // change music
+        AudioManager.Instance.PlayMusicCrossFade($"music_day5");
+        
+        // done with day change
+        uiEffectFader.FadeTo(0f, 1f);
+        yield return new WaitForSeconds(1f);
+
+        // pre-warn customers
+        yield return new WaitForSeconds(1f);
+        customerManager.StartCustomerEntering();
+        yield return new WaitForSeconds(2f);
+        
+        // wait
+        while (!customerManager.NoMoreCustomersInQueue)
+        {
+            TotalTimeElapsed += Time.deltaTime;
+            TimeElapsed += Time.deltaTime;
+            TimeElapsedChanged?.Invoke();
+            yield return null;
+        }
+        
+        InEnding = false;
+    }
+    
     // ======== Pausing ========
 
     private void TutorialPause()

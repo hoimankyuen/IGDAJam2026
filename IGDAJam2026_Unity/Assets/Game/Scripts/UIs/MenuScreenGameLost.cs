@@ -21,8 +21,14 @@ public class MenuScreenGameLost : MenuScreen
     [Space]
     [SerializeField] private Button restartButton;
     [SerializeField] private Button backButton;
+
+    private void Start()
+    {
+        restartButton.onClick.AddListener(Restart);
+        backButton.onClick.AddListener(Back);
+    }
     
-    protected override void OnShow()
+    protected override void OnBeforeShow()
     {
         int timeElapsed = Mathf.CeilToInt(gameManager.TotalTimeElapsed);
         timeText.text = $"Time used: {(timeElapsed / 60):00}:{(timeElapsed % 60):00}";
@@ -30,9 +36,6 @@ public class MenuScreenGameLost : MenuScreen
         sickText.text = $"Customers served: {customerManager.TotalSickCustomers}";
 
         balanceText.text = $"Latest balance: {creditManager.Credits}";
-        
-        restartButton.onClick.AddListener(Restart);
-        backButton.onClick.AddListener(Back);
     }
 
     private void Restart()

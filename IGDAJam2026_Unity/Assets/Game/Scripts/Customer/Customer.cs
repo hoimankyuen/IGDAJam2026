@@ -1,3 +1,4 @@
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ public class Customer : MonoBehaviour
     [SerializeField] private CustomerAppearanceData appearanceData;
     [SerializeField] private float queuePositionXOffset;
     [SerializeField] private float queuePositionScaleOffset;
-
+        
     public RequestData RequestData { get; private set; }
     
     private CustomerManager _manager;
@@ -112,17 +113,34 @@ public class Customer : MonoBehaviour
         {
             if (_queuePosition == 0)
             {
-                _manager.ShowHand();
+                if (!RequestData.IsDialogueOnly)
+                {
+                    _manager.ShowHand();
+                }
                 _manager.ShowSpeech(RequestData.Dialogue);
+                
+                if (RequestData.IsDialogueOnly)
+                {
+                    StartCoroutine(WaitForDialogueOnly());
+                }
             }
         });
+    }
+
+    private IEnumerator WaitForDialogueOnly()
+    {
+        yield return new WaitForSeconds(RequestData.DialogueOnlyWait);
+        _manager.ExitFirstCustomer();
     }
     
     public void ExitQueue()
     {
         if (_queuePosition == 0)
         {
-            _manager.HideHand();
+            if (!RequestData.IsDialogueOnly)
+            {
+                _manager.HideHand();
+            }
             _manager.HideSpeech();
         }
         

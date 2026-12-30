@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d065421645cf97428afbcb9de39bdb1, type: 3}
+  m_Name: Request_Ending_0
+  m_EditorClassIdentifier: Assembly-CSharp::RequestData
+  Dialogue:
+  - 'Hello employee. Corporate would like to congraduate you on all your hard work. '
+  - Thanks to your dedication to the company, we have achieved record high revenue return in recent quarters.
+  - As a reward, we are happy to offer you a promotion. Please report to HQ tomorrow.
+  SatisfiedResponse: uhhhgn that's good, oh
+  HotResponse: OWWW! That's hot!
+  IncompleteResponse: What is this trash?
+  UnderBlendedResponse: That's almost solid. Is this even blended?
+  OverBlendedResponse: That's got not texture. How long did you blend it?
+  BurntResponse: You burnt it!
+  WrongOrderResponse: That's not what I ordered! It's the wrong colour.
+  IsDialogueOnly: 1
+  DialogueOnlyWait: 15
+  IngredientColour: 4
+  RequireSouringAgent: 0
+  RequireSweetener: 0
+  RequireFruit: 0
+  AssociatedCustomer: {fileID: 3978167909002975575, guid: 37bee5573e002b7408a7fca7815c192f, type: 3}
+  AssociatedCustomerAudioName: male

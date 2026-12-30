@@ -13,9 +13,13 @@ public class MenuScreenDayStart : MenuScreen
     [Header("Day Start Settings")]
     [SerializeField] private float showDuration;
     
-    protected override void OnShow()
+    protected override void OnBeforeShow()
     {
         dayText.text = $"Day {gameManager.Day}";
+    }
+    
+    protected override void OnShow()
+    {
         StartCoroutine(DelayedClose());
     }
 

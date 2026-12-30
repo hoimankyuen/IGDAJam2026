@@ -61,14 +61,7 @@ public class MenuScreen : MonoBehaviour
         });
         if (show)
         {
-            /*
-            if (_contentCoroutine != null)
-            {
-                StopCoroutine(_contentCoroutine);
-                _contentCoroutine = null;
-            }
-            _contentCoroutine = StartCoroutine(ShowContents());
-            */
+            OnBeforeShow();
             yield return ShowContents();
             OnShow();
         }
@@ -100,6 +93,8 @@ public class MenuScreen : MonoBehaviour
             yield return new WaitForSecondsRealtime(contentShowInterval);
         }
     }
+
+    protected virtual void OnBeforeShow() { }
 
     protected virtual void OnShow() {}
 }

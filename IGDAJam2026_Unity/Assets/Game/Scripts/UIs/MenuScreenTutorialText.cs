@@ -10,7 +10,6 @@ public class MenuScreenTutorialText : MenuScreen
     [SerializeField] private GameObject iconsSpacer;
     [SerializeField] private GameObject icons;
 
-
     public void SetText(string line1Text, string line2Text, bool showIcons = false)
     {
         line1.text = line1Text;

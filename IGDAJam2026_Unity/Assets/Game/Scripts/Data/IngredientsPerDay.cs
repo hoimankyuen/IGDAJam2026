@@ -6,6 +6,11 @@ using UnityEngine;
 public class IngredientDataPerDay : ScriptableObject
 {
     public List<WeightedRandomEntry<IngredientData>> IngredientDatas;
+
+    public int Count()
+    {
+        return IngredientDatas.Count;
+    }
     
     public IngredientData GetNextIngredientData()
     {
