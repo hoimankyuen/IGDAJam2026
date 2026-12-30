@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RequestData
   Dialogue:
   - 'Hello employee. Corporate would like to congraduate you on all your hard work. '
-  - Thanks to your dedication to the company, we have achieved record high revenue return in recent quarters.
+  - Thanks to your dedication to the company, we have achieved record high revenue returns in recent quarters.
   - As a reward, we are happy to offer you a promotion. Please report to HQ tomorrow.
   SatisfiedResponse: uhhhgn that's good, oh
   HotResponse: OWWW! That's hot!

@@ -19,7 +19,6 @@ public class CustomerManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] List<RequestDataPerDay> requestDataPerDays = new List<RequestDataPerDay>();
     [SerializeField] private int maxCustomerInQueue;
-    [SerializeField] private bool shuffleCustomerRequests;
 
     [Space] // can move these to customer later if we want per customer behaviour
     [SerializeField] private float jamCheckDelay;
@@ -113,7 +112,7 @@ public class CustomerManager : MonoBehaviour
     {
         _requestDatas.Clear();
         _requestDatas.AddRange(requestDataPerDays[day].RequestDatas);
-        if (shuffleCustomerRequests)
+        if (requestDataPerDays[day].ShuffleCustomerRequests)
         {
             _requestDatas.Shuffle();
         }

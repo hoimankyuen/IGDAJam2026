@@ -5,4 +5,5 @@ using UnityEngine;
 public class RequestDataPerDay : ScriptableObject
 {
     public List<RequestData> RequestDatas;
+    public bool ShuffleCustomerRequests;
 }

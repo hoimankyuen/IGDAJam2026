@@ -17,3 +17,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f40a9943ccd69d54a9d17da64a23ecb0, type: 2}
   - {fileID: 11400000, guid: 4eb21b401856ff74f9ef3ab37506c9a9, type: 2}
   - {fileID: 11400000, guid: c77a04f67399ed842a88a3df98d1c4fa, type: 2}
+  ShuffleCustomerRequests: 1
