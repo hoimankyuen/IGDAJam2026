@@ -6,11 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="31b1b51c-e007-42ae-8130-bba9aa59a9cc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.IGDAJam2026_Unity/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.IGDAJam2026_Unity/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Game/Prefabs/UI/MenuScreen_TutorialText.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Prefabs/UI/MenuScreen_TutorialText.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Core/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Core/GameManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/JamMachine/JamMachine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/JamMachine/JamMachine.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Tooltip/TooltipDisplay.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Tooltip/TooltipDisplay.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,9 +22,11 @@
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Data/JamColours.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Data/RequestData.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/JamMachine/JamMachineLever.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/RoomComponents/Shutter.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/UIs/MenuScreenTutorialText.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/UIs/PauseMenu.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.moonlight.moonlighttools@3b7320b46c56/MoonlightTools/AudioSystem/Scripts/LoopingSoundPlayer.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.moonlight.moonlighttools@2d1af577bf16/MoonlightTools/SaveDataSystem/Scripts/SaveDataManager.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.moonlight.moonlighttools@2d1af577bf16/MoonlightTools/UIToolkit/Script/UIEffectFader.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -104,7 +102,8 @@
       <workItem from="1797886111062" duration="23198000" />
       <workItem from="1798159061584" duration="6233000" />
       <workItem from="1798312219770" duration="30117000" />
-      <workItem from="1798557118010" duration="1466000" />
+      <workItem from="1798557118010" duration="2155000" />
+      <workItem from="1798639980003" duration="13636000" />
     </task>
     <servers />
   </component>
